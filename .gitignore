@@ -1,0 +1,37 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Next.js and builds
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+next-env.d.ts
+.turbo/
+
+# Environment: only the example is committed
+.env
+.env*.local
+.env.production
+
+# Tests
+coverage/
+playwright-report/
+test-results/
+blob-report/
+
+# Generated service worker (Serwist)
+apps/web/public/sw.js
+apps/web/public/sw.js.map
+apps/web/public/swe-worker-*.js
+
+# Worktrees of tasks
+.worktrees/
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
+*.log

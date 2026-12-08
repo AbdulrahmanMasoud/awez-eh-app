@@ -47,6 +47,83 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/auth/phone/start": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Start signing in with a phone number
+         * @description For a number with an account or not: whether it has one is not told. Answers what the app
+         *     does next. With `method` `code`, ask for a code of `length` digits (the platform's static
+         *     code until WhatsApp is set up) and send it to `auth/phone/verify`. With `method` `whatsapp`,
+         *     open `link` (a chat with our number and a ready message with a one-time code; it must be
+         *     sent from this number), then poll `GET auth/phone/challenges/{challenge_id}` until it
+         *     answers the token. A new start replaces an open one. Limits: 3 starts per number in 10
+         *     minutes and 10 a day, 20 per address an hour.
+         */
+        post: operations["postAuthPhoneStart"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/phone/verify": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Sign in with a phone number and its code
+         * @description Finishes a sign-in started with `method` `code`. The account is the one whose confirmed
+         *     number this is (Google linked or not), else a new one with the number already confirmed
+         *     (201). Signing in again under the same `device_name` replaces that device's token. Five
+         *     wrong codes end the sign-in.
+         */
+        post: operations["postAuthPhoneVerify"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/phone/challenges/{challenge}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                /**
+                 * @description The `challenge_id` the start answered.
+                 * @example 019b2a6e-1c4d-7e2f-9a3b-4c5d6e7f8a90
+                 */
+                challenge: string;
+            };
+            cookie?: never;
+        };
+        /**
+         * Wait for a WhatsApp sign-in
+         * @description Poll every few seconds after opening the WhatsApp link: 202 while the message has not
+         *     arrived, then the device's token, once only (201 for a new account). After that, or once
+         *     the challenge expired, `verification_code_expired`.
+         */
+        get: operations["getAuthPhoneChallengesChallenge"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/auth/sign-out": {
         parameters: {
             query?: never;
@@ -282,7 +359,7 @@ export interface paths {
             path: {
                 /**
                  * @description The ID of the property.
-                 * @example 01a21316-8a91-7547-8bba-081466da95a6
+                 * @example 01a21316-8aa4-7a56-9f40-640d90e4f1a1
                  */
                 id: string;
                 /**
@@ -321,7 +398,7 @@ export interface paths {
             path: {
                 /**
                  * @description The ID of the property.
-                 * @example 01a21316-8a91-7547-8bba-081466da95a6
+                 * @example 01a21316-8aa4-7a56-9f40-640d90e4f1a1
                  */
                 property_id: string;
                 /**
@@ -595,8 +672,11 @@ export interface paths {
          *     WhatsApp number (null when there is none), the app's own address, and `media`: the photo
          *     limits an admin sets, so the app can refuse a file or a photo too many before it uploads
          *     (`max_file_size_mb` per file, `photos` the most photos of a property, a craftsman's work, a
-         *     place, a used item, and a request or an urgent visit). The API still enforces them. Cached:
-         *     ask once per app start.
+         *     place, a used item, and a request or an urgent visit). The API still enforces them.
+         *     `sign_in` says which ways to sign in are on (show only those buttons: a method that is off
+         *     answers `sign_in_method_disabled`), and `push` whether notifications are sent to phones
+         *     (false: do not ask for notification permission; they still appear in the app's list).
+         *     Cached: ask once per app start.
          */
         get: operations["getAppConfig"];
         put?: never;
@@ -3157,6 +3237,357 @@ export interface operations {
             };
         };
     };
+    postAuthPhoneStart: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @example ar */
+                "Accept-Language"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /**
+                     * @description An Egyptian mobile number (010, 011, 012, 015), with or without +20; Arabic-Indic digits work too. On WhatsApp the code must be sent from this number. Must not be greater than 32 characters.
+                     * @example 01012345678
+                     */
+                    phone: string;
+                };
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data?: {
+                            /** @example code */
+                            method?: string;
+                            /** @example 2026-12-15T18:10:00Z */
+                            expires_at?: string;
+                            /** @example 6 */
+                            length?: number;
+                        };
+                    } | {
+                        data?: {
+                            /** @example whatsapp */
+                            method?: string;
+                            /** @example 2026-12-15T18:10:00Z */
+                            expires_at?: string;
+                            /** @example https://wa.me/201000000000?text=%D9%83%D9%88%D8%AF%20%D8%AF%D8%AE%D9%88%D9%84%20%D8%B9%D8%A7%D9%88%D8%B2%20%D8%A5%D9%8A%D9%87%3A%20483920 */
+                            link?: string;
+                            /** @example 019b2a6e-1c4d-7e2f-9a3b-4c5d6e7f8a90 */
+                            challenge_id?: string;
+                        };
+                    };
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example طريقة الدخول هذه متوقفة الآن. جرّب طريقة أخرى. */
+                        message?: string;
+                        /** @example sign_in_method_disabled */
+                        code?: string;
+                        errors?: Record<string, never>;
+                    } | {
+                        /** @example هذا الرقم غير مسموح له بالدخول الآن. */
+                        message?: string;
+                        /** @example phone_not_allowed */
+                        code?: string;
+                        errors?: Record<string, never>;
+                    };
+                };
+            };
+            /** @description phone_confirmation_unavailable */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example تأكيد الأرقام متوقف الآن. حاول مرة أخرى لاحقًا. */
+                        message?: string;
+                        /** @example phone_confirmation_unavailable */
+                        code?: string;
+                        errors?: Record<string, never>;
+                    };
+                };
+            };
+            /** @description too_many_attempts */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example محاولات كثيرة لتأكيد الرقم. حاول مرة أخرى بعد قليل. */
+                        message?: string;
+                        /** @example too_many_attempts */
+                        code?: string;
+                        errors?: Record<string, never>;
+                    };
+                };
+            };
+        };
+    };
+    postAuthPhoneVerify: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @example ar */
+                "Accept-Language"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /**
+                     * @description The number the sign-in was started for. Must not be greater than 32 characters.
+                     * @example 01012345678
+                     */
+                    phone: string;
+                    /**
+                     * @description The code: six digits, or the static code the platform gave (6 to 12 digits). Must be between 6 and 12 digits.
+                     * @example 483920
+                     */
+                    code: string;
+                    /**
+                     * @description Names the device's token: signing in again under the same name replaces it. Must not be greater than 255 characters.
+                     * @example Pixel 8 بتاع أحمد
+                     */
+                    device_name: string;
+                };
+            };
+        };
+        responses: {
+            /** @description a new account */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data?: {
+                            /** @example 1|q8Zt3vN0bYk2cW5rT7uE9iO1pA4sD6fG8hJ0kL2m */
+                            token?: string;
+                            user?: {
+                                /** @example 019abf3c-7d2e-7a41-9c5b-2f8e1d6a4b30 */
+                                id?: string;
+                                /** @example مستخدم أوز إيه */
+                                name?: string;
+                                /** @example null */
+                                email?: string | null;
+                                /** @example +201012345678 */
+                                phone?: string;
+                                /** @example 2026-12-15T18:01:00Z */
+                                phone_verified_at?: string;
+                                /** @example false */
+                                needs_phone?: boolean;
+                                /** @example null */
+                                avatar_url?: string | null;
+                                /** @example ar */
+                                locale?: string;
+                                /** @example null */
+                                district_id?: string | null;
+                                /** @example false */
+                                is_advertiser?: boolean;
+                                /** @example false */
+                                is_provider?: boolean;
+                                /** @example 0 */
+                                unread_notifications?: number;
+                                /** @example 2026-12-15T18:01:00Z */
+                                created_at?: string;
+                            };
+                            /** @example false */
+                            needs_phone?: boolean;
+                        };
+                    };
+                };
+            };
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example هذا الحساب موقوف. تواصل معنا لو تظن أن هذا خطأ. */
+                        message?: string;
+                        /** @example account_suspended */
+                        code?: string;
+                        errors?: Record<string, never>;
+                    } | {
+                        /** @example طريقة الدخول هذه متوقفة الآن. جرّب طريقة أخرى. */
+                        message?: string;
+                        /** @example sign_in_method_disabled */
+                        code?: string;
+                        errors?: Record<string, never>;
+                    };
+                };
+            };
+            /** @description phone_confirmation_unavailable */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example تأكيد الأرقام متوقف الآن. حاول مرة أخرى لاحقًا. */
+                        message?: string;
+                        /** @example phone_confirmation_unavailable */
+                        code?: string;
+                        errors?: Record<string, never>;
+                    };
+                };
+            };
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example كود التأكيد غير صحيح. */
+                        message?: string;
+                        /** @example verification_code_invalid */
+                        code?: string;
+                        errors?: Record<string, never>;
+                    } | {
+                        /** @example انتهت صلاحية كود التأكيد. اطلب كودًا جديدًا. */
+                        message?: string;
+                        /** @example verification_code_expired */
+                        code?: string;
+                        errors?: Record<string, never>;
+                    };
+                };
+            };
+        };
+    };
+    getAuthPhoneChallengesChallenge: {
+        parameters: {
+            query: {
+                /**
+                 * @description Names the device's token, as for the other sign-ins. Must not be greater than 255 characters.
+                 * @example Pixel 8 بتاع أحمد
+                 */
+                device_name: string;
+            };
+            header?: {
+                /** @example ar */
+                "Accept-Language"?: string;
+            };
+            path: {
+                /**
+                 * @description The `challenge_id` the start answered.
+                 * @example 019b2a6e-1c4d-7e2f-9a3b-4c5d6e7f8a90
+                 */
+                challenge: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description signed in, a new account */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data?: {
+                            /** @example 1|q8Zt3vN0bYk2cW5rT7uE9iO1pA4sD6fG8hJ0kL2m */
+                            token?: string;
+                            user?: {
+                                /** @example 019abf3c-7d2e-7a41-9c5b-2f8e1d6a4b30 */
+                                id?: string;
+                                /** @example مستخدم أوز إيه */
+                                name?: string;
+                                /** @example null */
+                                email?: string | null;
+                                /** @example +201012345678 */
+                                phone?: string;
+                                /** @example 2026-12-15T18:01:00Z */
+                                phone_verified_at?: string;
+                                /** @example false */
+                                needs_phone?: boolean;
+                                /** @example null */
+                                avatar_url?: string | null;
+                                /** @example ar */
+                                locale?: string;
+                                /** @example null */
+                                district_id?: string | null;
+                                /** @example false */
+                                is_advertiser?: boolean;
+                                /** @example false */
+                                is_provider?: boolean;
+                                /** @example 0 */
+                                unread_notifications?: number;
+                                /** @example 2026-12-15T18:01:00Z */
+                                created_at?: string;
+                            };
+                            /** @example false */
+                            needs_phone?: boolean;
+                        };
+                    };
+                };
+            };
+            /** @description waiting */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data?: {
+                            /** @example pending */
+                            status?: string;
+                            /** @example 2026-12-15T18:10:00Z */
+                            expires_at?: string;
+                        };
+                    };
+                };
+            };
+            /** @description not_found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example لم نجد ما تبحث عنه. */
+                        message?: string;
+                        /** @example not_found */
+                        code?: string;
+                        errors?: Record<string, never>;
+                    };
+                };
+            };
+            /** @description verification_code_expired */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @example انتهت صلاحية كود التأكيد. اطلب كودًا جديدًا. */
+                        message?: string;
+                        /** @example verification_code_expired */
+                        code?: string;
+                        errors?: Record<string, never>;
+                    };
+                };
+            };
+        };
+    };
     postAuthSignOut: {
         parameters: {
             query?: never;
@@ -3547,7 +3978,7 @@ export interface operations {
             content: {
                 "application/json": {
                     /**
-                     * @description The six-digit code. Must be 6 digits.
+                     * @description The code: six digits, or the static code the platform gave (6 to 12 digits). Must be between 6 and 12 digits.
                      * @example 483920
                      */
                     code: string;
@@ -4085,7 +4516,7 @@ export interface operations {
                 purpose?: "sale" | "rent" | null;
                 /**
                  * @example [
-                 *       "factory"
+                 *       "land"
                  *     ]
                  */
                 type?: ("apartment" | "villa" | "duplex" | "house" | "land" | "shop" | "office" | "warehouse" | "factory")[];
@@ -4686,7 +5117,7 @@ export interface operations {
             path: {
                 /**
                  * @description The ID of the property.
-                 * @example 01a21316-8a91-7547-8bba-081466da95a6
+                 * @example 01a21316-8aa4-7a56-9f40-640d90e4f1a1
                  */
                 id: string;
                 /**
@@ -4831,7 +5262,7 @@ export interface operations {
             path: {
                 /**
                  * @description The ID of the property.
-                 * @example 01a21316-8a91-7547-8bba-081466da95a6
+                 * @example 01a21316-8aa4-7a56-9f40-640d90e4f1a1
                  */
                 id: string;
                 /**
@@ -4846,7 +5277,7 @@ export interface operations {
             content: {
                 "application/json": {
                     /**
-                     * @example villa
+                     * @example apartment
                      * @enum {string}
                      */
                     type?: "apartment" | "villa" | "duplex" | "house" | "land" | "shop" | "office" | "warehouse" | "factory";
@@ -4888,7 +5319,7 @@ export interface operations {
                     /** @example false */
                     furnished?: boolean;
                     /**
-                     * @example unfinished
+                     * @example semi_finished
                      * @enum {string|null}
                      */
                     finishing?: "unfinished" | "semi_finished" | "finished" | "luxury" | null;
@@ -4919,7 +5350,7 @@ export interface operations {
                      */
                     photos?: string[];
                     /**
-                     * @example yearly
+                     * @example monthly
                      * @enum {string}
                      */
                     rent_period?: "monthly" | "yearly";
@@ -5099,7 +5530,7 @@ export interface operations {
             path: {
                 /**
                  * @description The ID of the property.
-                 * @example 01a21316-8a91-7547-8bba-081466da95a6
+                 * @example 01a21316-8aa4-7a56-9f40-640d90e4f1a1
                  */
                 property_id: string;
                 /**
@@ -6207,6 +6638,16 @@ export interface operations {
                                     request?: number;
                                 };
                             };
+                            sign_in?: {
+                                /** @example true */
+                                google?: boolean;
+                                /** @example false */
+                                apple?: boolean;
+                                /** @example true */
+                                phone?: boolean;
+                            };
+                            /** @example true */
+                            push?: boolean;
                         };
                     };
                 };
@@ -9485,7 +9926,7 @@ export interface operations {
                          */
                         price_to?: string | null;
                         /**
-                         * @example hour
+                         * @example job
                          * @enum {string}
                          */
                         unit?: "visit" | "hour" | "job" | "square_meter";
@@ -12288,7 +12729,7 @@ export interface operations {
             content: {
                 "application/json": {
                     /**
-                     * @example used_item
+                     * @example property
                      * @enum {string}
                      */
                     type: "property" | "provider" | "place" | "used_item";
@@ -12427,7 +12868,7 @@ export interface operations {
             query?: {
                 /**
                  * @example [
-                 *       "electronics"
+                 *       "mobiles"
                  *     ]
                  */
                 category?: ("furniture" | "appliances" | "electronics" | "mobiles" | "vehicles" | "clothes" | "kids" | "books" | "other")[];
@@ -13417,7 +13858,7 @@ export interface operations {
                      */
                     negotiable?: boolean;
                     /**
-                     * @example fair
+                     * @example like_new
                      * @enum {string}
                      */
                     condition?: "new" | "like_new" | "good" | "fair";
@@ -14941,12 +15382,12 @@ export interface operations {
                         weekday: number;
                         /**
                          * @description Must be a valid date in the format <code>H:i</code>.
-                         * @example 11:03
+                         * @example 16:42
                          */
                         opens_at: string;
                         /**
                          * @description Must be a valid date in the format <code>H:i</code>.
-                         * @example 11:03
+                         * @example 16:42
                          */
                         closes_at: string;
                     } | null)[];
@@ -15624,7 +16065,7 @@ export interface operations {
                      * @example h
                      */
                     whatsapp?: string | null;
-                    /** @example false */
+                    /** @example true */
                     delivers?: boolean;
                     /**
                      * @description An upload's id for a new logo (back to review), the current logo's id to keep it, or null to remove it. The same for `cover`.
@@ -17302,12 +17743,12 @@ export interface operations {
                         weekday: number;
                         /**
                          * @description Must be a valid date in the format <code>H:i</code>.
-                         * @example 11:03
+                         * @example 16:42
                          */
                         opens_at: string;
                         /**
                          * @description Must be a valid date in the format <code>H:i</code>.
-                         * @example 11:03
+                         * @example 16:42
                          */
                         closes_at: string;
                     }[];
@@ -17880,7 +18321,7 @@ export interface operations {
                     description?: string | null;
                     /**
                      * @description Must be a valid date.
-                     * @example 2026-12-08T11:03:38
+                     * @example 2026-12-08T16:42:55
                      */
                     starts_at?: string;
                     /**

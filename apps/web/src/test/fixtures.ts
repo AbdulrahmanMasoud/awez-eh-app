@@ -18,6 +18,8 @@ export const appConfig = {
   support: { whatsapp: '+201000000001', whatsapp_url: 'https://wa.me/201000000001' },
   app_url: 'https://app.awezeh.com',
   media: { max_file_size_mb: 10, photos: { property: 20, provider_work: 30, place: 20, used_item: 10, request: 3 } },
+  sign_in: { google: true, apple: false, phone: true },
+  push: true,
 } satisfies AppConfig;
 
 export const account = {
@@ -64,6 +66,10 @@ export const phone = {
   expiredCode: '000000',
   taken: '01000000000',
   confirmed: '+201012345678',
+  /** A number the static code does not let in. */
+  notAllowed: '01099999999',
+  /** The WhatsApp sign-in the mocked API opens. */
+  challenge: '019b2a6e-1c4d-7e2f-9a3b-4c5d6e7f8a90',
 } as const;
 
 /** A one-pixel picture, for an uploaded avatar's address. */
@@ -83,4 +89,6 @@ export const errors = {
   codeExpired: apiError('verification_code_expired', 'انتهت صلاحية كود التأكيد. اطلب كودًا جديدًا.'),
   invalidToken: apiError('invalid_identity_token', 'تعذّر التحقق من تسجيل الدخول. حاول مرة أخرى.'),
   lastSuperAdmin: apiError('last_super_admin', 'لازم يفضل مدير نظام واحد على الأقل.'),
+  phoneNotAllowed: apiError('phone_not_allowed', 'هذا الرقم غير مسموح له بالدخول الآن.'),
+  challengeExpired: apiError('verification_code_expired', 'انتهت صلاحية كود التأكيد. اطلب كودًا جديدًا.'),
 } as const;

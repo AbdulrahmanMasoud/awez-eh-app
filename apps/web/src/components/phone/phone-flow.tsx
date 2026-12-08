@@ -1,11 +1,11 @@
 'use client';
 
-import type { ApiError, PhoneConfirmationStart } from '@awez/api';
+import type { PhoneConfirmationStart } from '@awez/api';
 import { useAppConfig, useStartPhoneConfirmation } from '@awez/api/react';
 import { useI18n } from '@awez/i18n/react';
-import { type CodeValues, type PhoneValues, codeSchema, formatPhone, parseInstant, phoneSchema } from '@awez/logic';
+import { type CodeValues, type PhoneValues, codeSchema, formatPhone, phoneSchema } from '@awez/logic';
 import { CircleCheck, MessageCircle } from 'lucide-react';
-import { type ReactNode, useEffect, useMemo, useState } from 'react';
+import { type ReactNode, useCallback, useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
 
 import { ErrorState, failureOf } from '@/components/error-state';
@@ -18,8 +18,7 @@ import { zodResolver } from '@/lib/form';
 import { useSession } from '@/lib/session';
 import { useFieldMessage } from '@/lib/use-field-message';
 
-/** How often the screen asks whether the WhatsApp message arrived. */
-const pollEvery = 3000;
+import { CodeProblem, useExpired, usePoll } from './phone-parts';
 
 /** A confirmation the API opened, with the number it is for. */
 type Open = PhoneConfirmationStart & { readonly phone: string };
@@ -142,48 +141,15 @@ function Start({
   );
 }
 
-function expiryOf(open: Open): number {
-  return (open.expires_at ? parseInstant(open.expires_at)?.getTime() : undefined) ?? Number.POSITIVE_INFINITY;
-}
-
-function useExpired(open: Open): boolean {
-  const expiresAt = expiryOf(open);
-  const [expired, setExpired] = useState(() => Date.now() >= expiresAt);
-
-  useEffect(() => {
-    if (!Number.isFinite(expiresAt)) {
-      return undefined;
-    }
-
-    const timer = setTimeout(() => setExpired(true), Math.max(0, expiresAt - Date.now()));
-
-    return () => clearTimeout(timer);
-  }, [expiresAt]);
-
-  return expired;
-}
-
 function WhatsappWait({ open, onRestart }: { open: Open & { link?: string }; onRestart: () => void }): ReactNode {
   const { t } = useI18n();
   const session = useSession();
-  const expired = useExpired(open);
+  const expired = useExpired(open.expires_at);
   const { refetch } = session;
+  const ask = useCallback(() => void refetch(), [refetch]);
 
   // The API confirms the number when the message arrives; `GET me` then says `needs_phone: false`.
-  useEffect(() => {
-    if (expired) {
-      return undefined;
-    }
-
-    const timer = setInterval(() => {
-      // No point asking while the resident is in WhatsApp and this tab is hidden: it asks on return.
-      if (document.visibilityState === 'visible') {
-        void refetch();
-      }
-    }, pollEvery);
-
-    return () => clearInterval(timer);
-  }, [expired, refetch]);
+  usePoll(ask, expired);
 
   return (
     <div className="flex flex-col gap-4">
@@ -221,7 +187,7 @@ function CodeEntry({ open, onRestart }: { open: Open & { length?: number }; onRe
     resolver: zodResolver(schema),
     defaultValues: { code: '' },
   });
-  const expired = useExpired(open) || confirm.error?.code === 'verification_code_expired';
+  const expired = useExpired(open.expires_at) || confirm.error?.code === 'verification_code_expired';
 
   return (
     <form
@@ -256,18 +222,5 @@ function CodeEntry({ open, onRestart }: { open: Open & { length?: number }; onRe
         {t(expired ? 'phone.newCode' : 'phone.changeNumber')}
       </Button>
     </form>
-  );
-}
-
-/** The API's message, with the tries left when it counted them. */
-function CodeProblem({ error }: { error: ApiError }): ReactNode {
-  const { t } = useI18n();
-  const left = error.numberDetail('attempts_left');
-
-  return (
-    <ErrorNote>
-      {error.message || t('state.errorFallback')}
-      {left === undefined ? null : ` ${t('phone.attemptsLeft', { count: left })}`}
-    </ErrorNote>
   );
 }

@@ -8,8 +8,7 @@ import { type ReactNode, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { ErrorNote, StatusNote } from '@/components/ui/notice';
 import { promptPutOff, putOffPrompt } from '@/lib/push/push';
-import { usePushConfig } from '@/lib/push/config';
-import { type EnableResult, usePush } from '@/lib/push/use-push';
+import { type EnableResult, usePush, useSitePush } from '@/lib/push/use-push';
 import { useBrowserValue } from '@/lib/use-browser-value';
 
 const answers = {
@@ -21,7 +20,8 @@ const answers = {
 
 /**
  * "Shall we tell you?" at the moment it matters (a request waiting for replies, a booking or an
- * urgent request under way, the notifications screen): only when the site has push, the browser
+ * urgent request under way, the notifications screen): only when the site has push and the API
+ * sends to phones, the browser
  * has not been asked yet, and "not now" was not chosen in the last fourteen days.
  */
 export function PushPrompt(): ReactNode {
@@ -75,7 +75,7 @@ export function PushPrompt(): ReactNode {
 /** "This device" in the notification settings: whether push is on here, and turning it on. */
 export function DevicePush(): ReactNode {
   const { t } = useI18n();
-  const config = usePushConfig();
+  const config = useSitePush();
   const push = usePush();
   const [answer, setAnswer] = useState<EnableResult | null>(null);
 

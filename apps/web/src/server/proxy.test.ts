@@ -127,6 +127,8 @@ describe('forwardToApi', () => {
     ['an encoded slash', ['v1', 'me/../../admin']],
     ['the sign-in endpoint, whose answer carries the token', ['v1', 'auth', 'google']],
     ['the Apple sign-in endpoint', ['v1', 'auth', 'apple']],
+    ['the phone sign-in, whose code answers the token', ['v1', 'auth', 'phone', 'verify']],
+    ['the WhatsApp sign-in, whose challenge answers the token', ['v1', 'auth', 'phone', 'challenges', 'x']],
     ['the API sign-out, which must also drop the cookie', ['v1', 'auth', 'sign-out']],
   ])('answers 404 and reaches nothing for %s', async (_name, segments) => {
     const fetch = api();

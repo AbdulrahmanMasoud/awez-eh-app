@@ -35,6 +35,7 @@ export default defineConfig({
         'requests.spec.ts',
         'bookings.spec.ts',
         'notifications.spec.ts',
+        'sign-in.spec.ts',
       ],
     },
   ],

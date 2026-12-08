@@ -194,6 +194,28 @@ The look, words and flows follow `docs/design/demo/index.html`.
   - End-to-end on the production build: every page answers with the headers and a nonce that differs per request; the pages the suite visits raise no CSP violation; a thrown error in the browser reaches `/api/errors` and, with a DSN pointing at the stand-in, arrives at the stand-in's Sentry endpoint with no phone number, cookie or query string; with no DSN nothing is sent.
   - The image built and run locally with `docker run`, answering the home and the health check against `localhost:8020`.
   - Lighthouse (mobile) on the production build, scores in the report.
+- [x] **W9 Launch switches.** The sign-in screen offers what the backend turns on (`GET /app/config`'s `sign_in`): the phone form and/or Google; phone confirmation and push follow the server's choice; `docs/DEPLOY.md` says what a first deploy may leave unset. The backend's step 4.5 (`awez-eh` task 022).
+
+  **Acceptance (task 009)**
+
+  - **The sign-in screen (`/sign-in`) shows the methods `GET /app/config` turns on**, read on the server: the phone form when `sign_in.phone`, the Google button when `sign_in.google` and the site has its client id, both when both. None on: the existing "not available" note. The local fake form stays as it is (local only).
+  - **The phone form, as the approved design:** "ادخل برقم موبايلك", the number (Egyptian mobile, the shared schema), "ابعت الكود"; then, by the API's `method`:
+    - `code`: "اكتب الكود", the code of the API's `length` sent to `auth/phone/verify`; wrong codes show the API's message and the tries left; an expired or used-up sign-in offers a new code; "غيّر الرقم" goes back.
+    - `whatsapp`: the WhatsApp button (the API's `link`) and "waiting", the site asking `auth/phone/challenges/{id}` every few seconds while the tab is visible, until it answers the token; expired: start again.
+    - Refusals as the API says them: a number outside the static code's list (`phone_not_allowed`), the method turned off, too many tries (with when to try again), a suspended account.
+    - The design's name field is left out: the API's phone sign-in takes no name (the account's name is edited on the account screen).
+  - **Through the site's own route handlers** (`/api/auth/phone/start`, `/verify`, `/challenge`), as for Google: the Sanctum token goes only into the httpOnly session cookie, the page sees the account (`signed_in`, `created`); cross-site posts refused. A new account goes to the onboarding the Google path uses.
+  - **Phone confirmation in the account** keeps following `phone_confirmation` (code or WhatsApp) and the API's code length (the static code may be longer than 6).
+  - **Push follows the server:** when `GET /app/config` says `push: false`, no card asks, the settings have no device row (as when the site has no Firebase), and the token is never handed over, whatever the site's Firebase settings.
+  - **`docs/DEPLOY.md`:** the minimum for a first deploy (the API's and the site's addresses) and what may stay unset and be added later, in order: the Google client id, Firebase, Sentry, photo origins; and what turning each on needs on the backend's side.
+  - **Every screen:** Arabic right-to-left at 390 px and 1280 px and English left-to-right once; no critical axe violation; labels and 44 px targets.
+
+  **Verify**
+
+  - `pnpm check`, `pnpm build`, `pnpm test:e2e` green locally and in CI.
+  - Unit and route tests: the three phone routes (token only in the cookie, the account answered, the API's errors passed on, cross-site refused). Component tests: the sign-in screen per configuration (phone only, Google only, both, none), the phone form (code, wrong code, expired, WhatsApp waiting then signed in, refused number), the push card and device row with the server's push off.
+  - The stand-in API: phone sign-in with a code and with WhatsApp to the signed-in home; a refused number; push off hides the card.
+  - Real run against the backend's production-like stack (`APP_ENV=production`, static code, push `none`, no Google, WhatsApp or Firebase): an allow-listed number signs in on the website with the code; another is refused; no push card. Screenshots at 390 px and 1280 px in Arabic, and once in English.
 
 ## Phase M — the mobile app (after phase W)
 

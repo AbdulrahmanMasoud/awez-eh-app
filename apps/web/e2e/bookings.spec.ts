@@ -50,7 +50,7 @@ test('the bookings: mine and incoming, a visit cancelled with a reason, a viewin
 
   await page.goto(`/bookings/${myVisit.id}`);
   await expect(page.getByRole('heading', { level: 1, name: 'تفاصيل الحجز' })).toBeVisible();
-  await expect(page.getByText(craftsman.name)).toBeVisible();
+  await expect(page.getByText(craftsman.name, { exact: true })).toBeVisible();
   await expectAccessible(page);
 
   await page.getByRole('button', { name: 'ألغي الحجز' }).click();
@@ -136,7 +136,7 @@ test("craftsman mode: available with the browser's place, an offer on a job, and
   await page.getByRole('link', { name: 'وضع الصنايعي' }).click();
   await expect(page).toHaveURL(/\/me\/provider\/urgent$/);
   await expect(page.getByRole('heading', { name: 'انت مش متاح' })).toBeVisible();
-  await page.getByRole('switch', { name: 'متاح للطوارئ' }).check();
+  await page.getByRole('switch', { name: 'متاح للطوارئ' }).click();
   await expect(page.getByRole('heading', { name: 'انت متاح دلوقتي' })).toBeVisible();
   await expectAccessible(page);
 

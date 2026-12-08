@@ -94,7 +94,7 @@ The look, words and flows follow `docs/design/demo/index.html`.
   - Against the backend on `localhost:8020` (fake sign-in, the `log` confirmation driver) with a confirmed phone: add a property with two photos and send it, save a used item as a draft then send it from "my listings", add a place with hours, then an item and an offer, become a craftsman and ask for the badge, claim a published place, pause and resume or archive what the API allows; check each in "my listings" and in the API.
   - Screenshots of the add choices, each form, the photo uploader, my listings, the craftsman profile and the claim at 390 px and 1280 px in Arabic, and once in English.
 
-- [ ] **W5 Requests.** Write a request (area, trade or category, text, budget, place, photos; the contact-details filter's messages), my requests with replies, requests for me, reply and edit my reply, the public feed, requests I replied to.
+- [x] **W5 Requests.** Write a request (area, trade or category, text, budget, place, photos; the contact-details filter's messages), my requests with replies, requests for me, reply and edit my reply, the public feed, requests I replied to.
 
   **Acceptance (task 005)**
 

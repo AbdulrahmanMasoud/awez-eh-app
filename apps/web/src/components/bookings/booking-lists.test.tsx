@@ -27,7 +27,7 @@ describe('the bookings lists', () => {
 
     const viewing = card(myViewing.id);
 
-    expect(within(viewing).getByText('مع فريق عاوز إيه')).toBeInTheDocument();
+    expect(within(viewing).getByText('مع عاوز إيه')).toBeInTheDocument();
     expect(within(viewing).getByText('معاينة عقار')).toBeInTheDocument();
 
     expect(within(card(doneVisit.id)).getByText('مستني تقييمك')).toBeInTheDocument();

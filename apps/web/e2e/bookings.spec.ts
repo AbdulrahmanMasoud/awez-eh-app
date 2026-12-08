@@ -36,7 +36,7 @@ test('the bookings: mine and incoming, a visit cancelled with a reason, a viewin
   await page.goto('/bookings');
 
   await expect(page.getByRole('link', { name: 'حجوزاتي' }).first()).toBeVisible();
-  await expect(page.getByText('مع فريق عاوز إيه')).toBeVisible();
+  await expect(page.getByText('مع عاوز إيه')).toBeVisible();
   await expect(page.getByText('مستني تقييمك')).toBeVisible();
   await expectAccessible(page);
 
@@ -45,7 +45,7 @@ test('the bookings: mine and incoming, a visit cancelled with a reason, a viewin
   await expect(page.getByText('مستني تأكيد')).toBeVisible();
 
   await page.goto(`/bookings/${myViewing.id}`);
-  await expect(page.getByText('فريق عاوز إيه')).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'الطرف التاني' })).toBeVisible();
   await expect(page.locator('a[href^="tel:"], a[href*="wa.me"]')).toHaveCount(0);
 
   await page.goto(`/bookings/${myVisit.id}`);

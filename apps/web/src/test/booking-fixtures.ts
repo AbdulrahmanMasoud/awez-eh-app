@@ -23,7 +23,7 @@ export const craftsman = {
 export const platform = {
   is_platform: true,
   id: '',
-  name: 'فريق عاوز إيه',
+  name: 'عاوز إيه',
   avatar_url: null,
   member_since: '2026-01-01',
   has_confirmed_phone: true,

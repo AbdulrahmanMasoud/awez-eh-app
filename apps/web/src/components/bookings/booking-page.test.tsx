@@ -37,7 +37,8 @@ describe("a booking's page", () => {
   it('names the platform as the other side of a brokered viewing, never an owner', async () => {
     renderScreen(<BookingScreen id={myViewing.id} />);
 
-    expect(await screen.findByText('فريق عاوز إيه')).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'الطرف التاني' })).toBeInTheDocument();
+    expect(screen.getByText('عاوز إيه', { exact: true })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: myViewing.subject.title })).toHaveAttribute(
       'href',
       `/real-estate/${myViewing.subject.id}`,

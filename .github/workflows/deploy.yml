@@ -1,0 +1,106 @@
+name: deploy
+
+# The website's production image (docs/DEPLOY.md, Every deploy), as the backend's: built once,
+# here, from the commit CI tested on main, and pushed to GHCR. Nothing is deployed from here: the
+# owner presses Deploy in Dokploy, which pulls `latest`. A run by hand builds the chosen branch
+# and pushes test-<short sha> only, to check the build.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+# One build at a time, and none cut short: `latest` always ends as the newest commit's image.
+concurrency:
+  group: deploy-image
+  cancel-in-progress: false
+
+env:
+  IMAGE: ghcr.io/abdulrahmanmasoud/awez-eh-app
+
+jobs:
+  build:
+    name: build and push the image
+    # CI passed on a push to main (never on a pull request), or a run by hand.
+    if: >-
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+      || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout the commit CI tested
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          persist-credentials: false
+
+      # sha-<short sha> never moves; main is the newest build of main, latest what Dokploy pulls.
+      - name: Choose the tags
+        id: tags
+        env:
+          COMMIT: ${{ github.event.workflow_run.head_sha || github.sha }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          revision="${COMMIT::7}"
+          if [ "$EVENT" = "workflow_run" ]; then
+            tag="sha-${revision}"
+            tags="${IMAGE}:${tag},${IMAGE}:main,${IMAGE}:latest"
+          else
+            tag="test-${revision}"
+            tags="${IMAGE}:${tag}"
+          fi
+          {
+            echo "commit=${COMMIT}"
+            echo "tag=${tag}"
+            echo "tags=${tags}"
+            echo "created=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Set up Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      # The server is x86-64. AWEZ_REVISION names the offline page's cache and Sentry's release.
+      - name: Build and push
+        id: build
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64
+          build-args: |
+            AWEZ_REVISION=${{ steps.tags.outputs.commit }}
+          tags: ${{ steps.tags.outputs.tags }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.revision=${{ steps.tags.outputs.commit }}
+            org.opencontainers.image.created=${{ steps.tags.outputs.created }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          provenance: false
+          push: true
+
+      - name: Summary
+        env:
+          TAG: ${{ steps.tags.outputs.tag }}
+          DIGEST: ${{ steps.build.outputs.digest }}
+        run: |
+          {
+            echo "### Image pushed"
+            echo
+            echo "- Tag: \`${IMAGE}:${TAG}\`"
+            echo "- Digest: \`${DIGEST}\`"
+            echo
+            echo "Nothing was deployed. To deploy it: Dokploy → the website's application → Deploy (docs/DEPLOY.md, Every deploy)."
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -23,6 +23,12 @@ const state: { config: Mode } = { config: 'ok' };
 /** What the stand-in remembers. `POST /__control` with `reset` starts it again. */
 let world: World = newWorld();
 
+/**
+ * Sentry's envelopes, as the app's server sends them when its DSN points here
+ * (`http://public@localhost:8099/1`): `GET /__sentry` lists them, a reset forgets them.
+ */
+let sentryEnvelopes: string[] = [];
+
 const overrides: HttpHandler[] = [
   http.get('*/api/v1/app/config', async () => {
     if (state.config === 'error') {
@@ -65,6 +71,19 @@ createServer(async (incoming, outgoing) => {
   const url = `http://localhost:${port}${incoming.url ?? '/'}`;
   const body = Buffer.concat(chunks);
 
+  if (incoming.url?.startsWith('/api/1/envelope') && incoming.method === 'POST') {
+    sentryEnvelopes.push(body.toString());
+    outgoing.writeHead(200, { 'Content-Type': 'application/json' }).end('{}');
+
+    return;
+  }
+
+  if (incoming.url === '/__sentry' && incoming.method === 'GET') {
+    outgoing.writeHead(200, { 'Content-Type': 'application/json' }).end(JSON.stringify(sentryEnvelopes));
+
+    return;
+  }
+
   if (incoming.url === '/__control' && incoming.method === 'POST') {
     const control = JSON.parse(body.toString() || '{}') as {
       config?: Mode;
@@ -84,6 +103,7 @@ createServer(async (incoming, outgoing) => {
     if (control.reset) {
       world = newWorld();
       state.config = 'ok';
+      sentryEnvelopes = [];
     }
 
     if (control.config) {

@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from './zod';
 
 import { defined, located, message, optionalPounds, pin, text } from './publish-forms';
 

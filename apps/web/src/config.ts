@@ -40,6 +40,19 @@ export interface ServerConfig {
   readonly siteUrl: string;
   /** Web push: what the browser needs to ask Firebase for a token. Public by nature. */
   readonly push: PushConfig;
+  /**
+   * Where photos are served from besides the API itself (the backend's R2 public domain, a
+   * CDN): origins only, for the content security policy.
+   */
+  readonly mediaOrigins: readonly string[];
+  /** Error reports to Sentry (errors only, scrubbed), or none. */
+  readonly sentry: SentryConfig | null;
+}
+
+export interface SentryConfig {
+  /** The project's DSN. Not a secret in Sentry's sense, but kept on the server here. */
+  readonly dsn: string;
+  readonly environment: string;
 }
 
 /** The Firebase web app's public settings (Firebase console, project settings, "Web app"). */
@@ -80,6 +93,23 @@ function pushConfigOf(env: Readonly<Record<string, string | undefined>>): PushCo
   return env.AWEZ_PUSH_FAKE === 'true' ? { mode: 'fake' } : { mode: 'off' };
 }
 
+/** The origin of an http(s) address, or null for anything else. */
+function originOf(value: string): string | null {
+  try {
+    const url = new URL(value);
+
+    return url.protocol === 'https:' || url.protocol === 'http:' ? url.origin : null;
+  } catch {
+    return null;
+  }
+}
+
+function sentryConfigOf(env: Readonly<Record<string, string | undefined>>): SentryConfig | null {
+  const dsn = (env.AWEZ_SENTRY_DSN ?? '').trim();
+
+  return dsn === '' ? null : { dsn, environment: (env.AWEZ_SENTRY_ENVIRONMENT ?? '').trim() || 'production' };
+}
+
 /** Read at each call on the server: the image is built once and configured where it runs. */
 export function serverConfig(env: Readonly<Record<string, string | undefined>> = process.env): ServerConfig {
   return {
@@ -88,5 +118,35 @@ export function serverConfig(env: Readonly<Record<string, string | undefined>> =
     googleClientId: (env.AWEZ_GOOGLE_CLIENT_ID ?? '').trim(),
     siteUrl: (env.AWEZ_SITE_URL ?? 'http://localhost:3020').replace(/\/+$/, ''),
     push: pushConfigOf(env),
+    mediaOrigins: (env.AWEZ_MEDIA_ORIGINS ?? '')
+      .split(',')
+      .map((value) => originOf(value.trim()))
+      .filter((origin): origin is string => origin !== null),
+    sentry: sentryConfigOf(env),
   };
+}
+
+/**
+ * What a production server lacks to start: the addresses it would otherwise take as localhost.
+ * Checked once at start (`instrumentation.ts`), which then stops with these lines.
+ */
+export function productionProblems(env: Readonly<Record<string, string | undefined>> = process.env): string[] {
+  if (env.NODE_ENV !== 'production') {
+    return [];
+  }
+
+  const required = {
+    AWEZ_API_URL: 'the address of the awez-eh API',
+    AWEZ_SITE_URL: 'the public address of this site',
+  } as const;
+
+  return Object.entries(required).flatMap(([name, what]) => {
+    const value = (env[name] ?? '').trim();
+
+    if (value === '') {
+      return [`${name} is not set: ${what}.`];
+    }
+
+    return originOf(value) === null ? [`${name} is not an http(s) address: ${value}`] : [];
+  });
 }

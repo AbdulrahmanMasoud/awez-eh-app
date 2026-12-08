@@ -7,6 +7,7 @@ import { Readex_Pro } from 'next/font/google';
 import type { ReactNode } from 'react';
 
 import { BottomNav } from '@/components/bottom-nav';
+import { ErrorReporter } from '@/components/error-reporter';
 import { OfflineBanner } from '@/components/offline-banner';
 import { ServiceWorker } from '@/components/service-worker';
 import { Toaster } from '@/components/toaster';
@@ -40,9 +41,16 @@ export const viewport: Viewport = { themeColor: colors.green, width: 'device-wid
 export default async function RootLayout({ children }: { children: ReactNode }): Promise<ReactNode> {
   const locale = await currentLocale();
   const t = createTranslator(locale);
+  const config = serverConfig();
 
   return (
-    <html lang={locale} dir={direction(locale)} className={readex.variable}>
+    <html
+      lang={locale}
+      dir={direction(locale)}
+      className={readex.variable}
+      // The page's errors go to `/api/errors` only when the server forwards them to Sentry.
+      data-report-errors={config.sentry === null ? undefined : 'on'}
+    >
       <body className="bg-background font-sans text-ink antialiased">
         <a
           href="#content"
@@ -50,7 +58,7 @@ export default async function RootLayout({ children }: { children: ReactNode }):
         >
           {t('app.skipToContent')}
         </a>
-        <Providers locale={locale} dictionary={dictionaries[locale]} push={serverConfig().push}>
+        <Providers locale={locale} dictionary={dictionaries[locale]} push={config.push}>
           <div className="mx-auto flex min-h-dvh w-full max-w-xl flex-col pb-24">
             <OfflineBanner />
             <main id="content" className="flex flex-1 flex-col">
@@ -60,6 +68,7 @@ export default async function RootLayout({ children }: { children: ReactNode }):
           <BottomNav />
           <Toaster />
           <ServiceWorker />
+          <ErrorReporter />
         </Providers>
       </body>
     </html>

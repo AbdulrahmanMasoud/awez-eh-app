@@ -5,6 +5,7 @@ import withSerwistInit from '@serwist/next';
 import type { NextConfig } from 'next';
 
 import { siteRedirects } from './src/lib/redirects';
+import { securityHeaders } from './src/server/security-headers';
 
 type WebpackHook = NonNullable<NextConfig['webpack']>;
 type WebpackConfig = Parameters<WebpackHook>[0];
@@ -37,6 +38,8 @@ const nextConfig: NextConfig = {
   transpilePackages: ['@awez/api', '@awez/i18n', '@awez/logic', '@awez/tokens'],
   // The API's and the backend pages' addresses, to this site's pages (`src/lib/redirects.ts`).
   redirects: () => Promise.resolve(siteRedirects()),
+  // On every response, static files included; the content security policy is per page (`src/proxy.ts`).
+  headers: () => Promise.resolve([{ source: '/:path*', headers: [...securityHeaders] }]),
 };
 
 /**

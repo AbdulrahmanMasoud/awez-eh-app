@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from './zod';
 
 /**
  * The viewing and report forms. Apart from `browse.ts` on purpose: a schema is built when its

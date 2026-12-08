@@ -50,8 +50,12 @@ export default defineConfig({
       url: `http://localhost:${appPort}`,
       env: {
         AWEZ_API_URL: `http://localhost:${apiPort}`,
+        AWEZ_SITE_URL: `http://localhost:${appPort}`,
         AWEZ_GOOGLE_CLIENT_ID: 'e2e.apps.googleusercontent.com',
         AWEZ_PUSH_FAKE: 'true',
+        // Error reports go to the stand-in, which keeps Sentry's envelopes for the security spec.
+        AWEZ_SENTRY_DSN: `http://public@localhost:${apiPort}/1`,
+        AWEZ_SENTRY_ENVIRONMENT: 'e2e',
       },
       reuseExistingServer: !process.env.CI,
     },

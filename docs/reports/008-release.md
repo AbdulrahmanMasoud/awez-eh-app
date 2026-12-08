@@ -1,6 +1,6 @@
 # Report 008: W8 Release
 
-- PR: (filled in when opened)
+- PR: [AbdulrahmanMasoud/awez-eh-app#8](https://github.com/AbdulrahmanMasoud/awez-eh-app/pull/8)
 - Branch: task/008-release.
 
 Nothing was deployed: there is no server, domain or account yet. Everything below ran on this laptop, with the production image against the local backend (`localhost:8020`) and its demo city. `docs/DEPLOY.md` is what the owner follows to put it online.

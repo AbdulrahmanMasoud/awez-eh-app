@@ -136,8 +136,10 @@ export function requestHandlers(
       }
 
       const found = find(params.id);
+      // As the API's policy: someone else's request is readable only while it is open.
+      const readable = found !== undefined && (found.mine === true || found.status === 'open');
 
-      return found === undefined ? notFound() : HttpResponse.json({ data: found });
+      return readable ? HttpResponse.json({ data: found }) : notFound();
     }),
     http.post(path('/requests'), async ({ request }) => {
       if (!isSignedIn(request)) {

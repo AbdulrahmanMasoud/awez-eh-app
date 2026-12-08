@@ -111,6 +111,8 @@ test('a reader replies with a price and edits the reply', async ({ page }) => {
   await page.goto('/requests?tab=replied');
   await expect(page.getByText(feedRequest.body)).toBeVisible();
   await expect(page.getByText('شوف ردك')).toBeVisible();
+  // A closed request the account replied to: its status and the reply, and no link to a page the API refuses.
+  await expect(page.getByRole('article').filter({ hasText: closedRequest.body }).getByText('مقفول')).toBeVisible();
 });
 
 test('the account screen and the add screen lead to the requests', async ({ page }) => {

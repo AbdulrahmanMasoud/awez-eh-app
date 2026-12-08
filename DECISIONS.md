@@ -94,3 +94,4 @@ Decisions taken while executing `docs/BUILD_PLAN.md`: what was chosen and why, s
 73. **Editing a reply sends both fields:** an emptied price is sent as `null`, which takes it away; the text is checked again by the API's contact filter.
 74. **The open feed's district is a select, not chips:** the feed's filters already take a search box and two area chips, and a dozen district chips would push the requests below the fold at 390 px.
 75. **"How long ago" is measured from when the screen opened,** not ticking: a request's time is read once per visit, which keeps the render pure.
+76. **Someone else's closed or expired request is not opened:** the API reads a request to a non-owner only while it is open (a 404 otherwise), so in "رديت عليها" such a request is a card with its status and the account's reply, not a link, and the page has no "closed" note for a reader.

@@ -119,4 +119,11 @@ export const closedRequest = {
   body: 'حد يعرف مكان بيصلح ساعات قديمة؟',
   photos: [],
   status: 'closed',
+  my_reply: {
+    ...replyToMine,
+    id: '01a21316-9a00-7000-8000-00000000b004',
+    request_id: '01a21316-9a00-7000-8000-00000000c004',
+    body: 'فيه محل في السوق التجاري بيصلحها.',
+    mine: true,
+  },
 } satisfies Request;

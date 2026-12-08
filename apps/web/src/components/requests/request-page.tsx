@@ -101,13 +101,12 @@ function RequestDetails({ request }: { request: Request }): ReactNode {
               }
             />
           ) : null}
-          {request.status === 'open' && request.expires_at ? (
-            <Fact
-              label={t('requests.status.open')}
-              value={t('requests.expiresOn', { date: formatDate(request.expires_at, lang) })}
-            />
-          ) : null}
         </dl>
+        {request.status === 'open' && request.expires_at ? (
+          <p className="text-xs text-muted">
+            {t('requests.expiresOn', { date: formatDate(request.expires_at, lang) })}
+          </p>
+        ) : null}
       </article>
       {photos.length > 0 ? (
         <section aria-label={t('requests.photos')} className="flex gap-2 overflow-x-auto [scrollbar-width:none]">
@@ -330,10 +329,7 @@ function ReaderPart({ request, now }: { request: Request; now: Date }): ReactNod
     );
   }
 
-  if (!open) {
-    return <StatusNote>{t(request.status === 'expired' ? 'requests.expiredNote' : 'requests.closedNote')}</StatusNote>;
-  }
-
+  // A reader only ever sees an open request (the API answers 404 otherwise), so no "closed" note here.
   return (
     <section className="flex flex-col gap-3 rounded-xl bg-card p-4">
       <h2 className="text-lg font-bold">{t('requests.replyTitle')}</h2>

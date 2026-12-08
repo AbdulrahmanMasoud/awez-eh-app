@@ -108,7 +108,13 @@ function actionOf(
   return request.area === 'places' || request.area === 'other' ? 'requests.reply' : 'requests.offer';
 }
 
-/** The demo's request card: one link to the request's page. */
+const cardLook = 'flex flex-col gap-2.5 rounded-xl border border-line bg-card p-3.5';
+
+/**
+ * The demo's request card: one link to the request's page. Someone else's request that is no
+ * longer open cannot be read (the API answers 404), so its card is not a link and has no button:
+ * it shows the status and the account's own reply.
+ */
 export function RequestCard({ request, now }: { request: RequestLike; now: Date }): ReactNode {
   const { t, locale } = useI18n();
   const lang = localeOf(locale);
@@ -116,12 +122,10 @@ export function RequestCard({ request, now }: { request: RequestLike; now: Date 
   const count = request.replies_count;
   const action = actionOf(request);
   const ActionIcon = request.mine || request.my_reply ? MessageCircle : Send;
+  const readable = request.mine === true || request.status === undefined || request.status === 'open';
 
-  return (
-    <Link
-      href={`/requests/${request.id ?? ''}`}
-      className="flex flex-col gap-2.5 rounded-xl border border-line bg-card p-3.5 focus-visible:outline-2 focus-visible:outline-green"
-    >
+  const body = (
+    <>
       <span className="flex flex-wrap items-center justify-between gap-2">
         <span className="flex flex-wrap items-center gap-2">
           <AreaTag request={request} />
@@ -130,7 +134,7 @@ export function RequestCard({ request, now }: { request: RequestLike; now: Date 
               {t('requests.newMark')}
             </span>
           ) : null}
-          {request.mine ? <RequestStatus status={request.status} /> : null}
+          {request.mine || !readable ? <RequestStatus status={request.status} /> : null}
         </span>
         {request.created_at ? (
           <span className="inline-flex items-center gap-1 text-xs text-muted">
@@ -164,11 +168,26 @@ export function RequestCard({ request, now }: { request: RequestLike; now: Date 
             .filter(Boolean)
             .join(' · ')}
         </span>
-        <span className="inline-flex min-h-9 items-center gap-1.5 rounded-md bg-green px-3 text-sm font-semibold text-white">
-          <ActionIcon aria-hidden="true" className="size-4" />
-          {t(action)}
-        </span>
+        {readable ? (
+          <span className="inline-flex min-h-9 items-center gap-1.5 rounded-md bg-green px-3 text-sm font-semibold text-white">
+            <ActionIcon aria-hidden="true" className="size-4" />
+            {t(action)}
+          </span>
+        ) : null}
       </span>
+    </>
+  );
+
+  if (!readable) {
+    return <article className={cardLook}>{body}</article>;
+  }
+
+  return (
+    <Link
+      href={`/requests/${request.id ?? ''}`}
+      className={`${cardLook} focus-visible:outline-2 focus-visible:outline-green`}
+    >
+      {body}
     </Link>
   );
 }

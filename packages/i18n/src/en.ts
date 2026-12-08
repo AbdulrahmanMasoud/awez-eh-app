@@ -826,8 +826,6 @@ export const en = {
     closeBody: "You won't get new replies on it, and you can't open it again.",
     closeConfirm: 'Close it',
     closed: 'The request is closed.',
-    closedNote: 'This request is closed and takes no more replies.',
-    expiredNote: 'This request has expired and takes no more replies.',
     replyTitle: 'Have what fits?',
     replyLabel: 'Your reply',
     replyPlaceholder: 'Write your reply or offer…',

@@ -50,6 +50,17 @@ describe('the lists of requests', () => {
     expect(within(card).getByText('شوف الردود')).toBeInTheDocument();
   });
 
+  it('shows a closed request the account replied to with its status and the reply, not as a link', async () => {
+    renderScreen(<RequestList kind="replied" />);
+
+    const card = (await screen.findByText(closedRequest.body)).closest('article') as HTMLElement;
+
+    expect(card.closest('a')).toBeNull();
+    expect(within(card).getByText('مقفول')).toBeInTheDocument();
+    expect(within(card).getByText(closedRequest.my_reply.body)).toBeInTheDocument();
+    expect(within(card).queryByText('شوف ردك')).not.toBeInTheDocument();
+  });
+
   it('marks a request matched to the account as new', async () => {
     renderScreen(<RequestList kind="for-me" />);
 

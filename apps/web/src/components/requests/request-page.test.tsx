@@ -90,10 +90,10 @@ describe("a request's page", () => {
     expect(await screen.findByText('متكتبش رقم تليفون أو لينك في الرد.')).toBeInTheDocument();
   });
 
-  it('says a closed request takes no replies instead of the form', async () => {
+  it("answers someone else's closed request as not found, as the API does", async () => {
     renderScreen(<RequestScreen id={closedRequest.id} />);
 
-    expect(await screen.findByText('الطلب ده اتقفل ومبقاش بياخد ردود.')).toBeInTheDocument();
+    expect(await screen.findByText('الطلب ده مش موجود أو مش متاح ليك.')).toBeInTheDocument();
     expect(screen.queryByRole('textbox', { name: 'ردك' })).not.toBeInTheDocument();
   });
 

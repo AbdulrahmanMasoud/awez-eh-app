@@ -821,8 +821,6 @@ export const ar = {
     closeBody: 'مش هيوصلك ردود جديدة عليه، ومش هتقدر تفتحه تاني.',
     closeConfirm: 'اقفله',
     closed: 'اتقفل الطلب.',
-    closedNote: 'الطلب ده اتقفل ومبقاش بياخد ردود.',
-    expiredNote: 'مدة الطلب ده خلصت ومبقاش بياخد ردود.',
     replyTitle: 'عندك اللي يناسبه؟',
     replyLabel: 'ردك',
     replyPlaceholder: 'اكتب ردك أو عرضك…',

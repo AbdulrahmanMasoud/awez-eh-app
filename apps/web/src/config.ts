@@ -16,6 +16,16 @@ export const appConfig = {
   localeMaxAge: 60 * 60 * 24 * 365,
 } as const;
 
+/**
+ * Values the browser may read. The map's tiles come from OpenFreeMap (the backend's ADR 0005):
+ * free, no key; another provider is this one setting.
+ */
+export const publicConfig = {
+  mapStyleUrl: process.env.NEXT_PUBLIC_MAP_STYLE_URL ?? 'https://tiles.openfreemap.org/styles/liberty',
+  /** Sadat City's centre, where a map with nothing on it opens. */
+  cityCenter: { lat: 30.3705, lng: 30.5085 },
+} as const;
+
 export interface ServerConfig {
   /** The API's origin, with no trailing slash. */
   readonly apiUrl: string;
@@ -26,6 +36,8 @@ export interface ServerConfig {
    * (`AWEZ_GOOGLE_CLIENT_IDS` there). Public by nature; empty switches the Google button off.
    */
   readonly googleClientId: string;
+  /** The site's own public origin, for canonical addresses and Open Graph links. */
+  readonly siteUrl: string;
 }
 
 /** Read at each call on the server: the image is built once and configured where it runs. */
@@ -34,5 +46,6 @@ export function serverConfig(env: Readonly<Record<string, string | undefined>> =
     apiUrl: (env.AWEZ_API_URL ?? 'http://localhost:8020').replace(/\/+$/, ''),
     fakeSignIn: env.NODE_ENV !== 'production' && env.AWEZ_FAKE_SIGN_IN === 'true',
     googleClientId: (env.AWEZ_GOOGLE_CLIENT_ID ?? '').trim(),
+    siteUrl: (env.AWEZ_SITE_URL ?? 'http://localhost:3020').replace(/\/+$/, ''),
   };
 }

@@ -1,6 +1,6 @@
 import './globals.css';
 
-import { createTranslator, direction } from '@awez/i18n';
+import { createTranslator, dictionaries, direction } from '@awez/i18n';
 import { colors } from '@awez/tokens';
 import type { Metadata, Viewport } from 'next';
 import { Readex_Pro } from 'next/font/google';
@@ -8,6 +8,8 @@ import type { ReactNode } from 'react';
 
 import { BottomNav } from '@/components/bottom-nav';
 import { OfflineBanner } from '@/components/offline-banner';
+import { Toaster } from '@/components/toaster';
+import { serverConfig } from '@/config';
 import { currentLocale } from '@/server/locale';
 
 import { Providers } from './providers';
@@ -16,16 +18,19 @@ import { Providers } from './providers';
 const readex = Readex_Pro({ subsets: ['arabic', 'latin'], variable: '--font-readex', display: 'swap' });
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = createTranslator(await currentLocale());
+  const locale = await currentLocale();
+  const t = createTranslator(locale);
   const title = `${t('app.name')}${t('app.mark')}`;
 
   return {
+    metadataBase: new URL(serverConfig().siteUrl),
     title: { default: title, template: `%s | ${title}` },
     description: t('app.description'),
     applicationName: title,
     appleWebApp: { capable: true, title, statusBarStyle: 'default' },
     formatDetection: { telephone: false },
     icons: { icon: '/icons/favicon-48.png', apple: '/icons/apple-touch-icon.png' },
+    openGraph: { siteName: title, locale: locale === 'ar' ? 'ar_EG' : 'en_GB', type: 'website' },
   };
 }
 
@@ -44,7 +49,7 @@ export default async function RootLayout({ children }: { children: ReactNode }):
         >
           {t('app.skipToContent')}
         </a>
-        <Providers locale={locale}>
+        <Providers locale={locale} dictionary={dictionaries[locale]}>
           <div className="mx-auto flex min-h-dvh w-full max-w-xl flex-col pb-24">
             <OfflineBanner />
             <main id="content" className="flex flex-1 flex-col">
@@ -52,6 +57,7 @@ export default async function RootLayout({ children }: { children: ReactNode }):
             </main>
           </div>
           <BottomNav />
+          <Toaster />
         </Providers>
       </body>
     </html>

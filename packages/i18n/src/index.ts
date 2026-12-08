@@ -1,6 +1,7 @@
 import { ar } from './ar';
 import { en } from './en';
-import type { Dictionary, MessageKey, MessageValues, PluralForms } from './types';
+import { type Translator, translatorOf } from './translator';
+import type { Dictionary } from './types';
 
 export type { Dictionary, MessageKey, MessageValues, PluralForms } from './types';
 
@@ -40,51 +41,9 @@ export function resolveLocale(...candidates: readonly (string | null | undefined
   return defaultLocale;
 }
 
-function isPlural(value: unknown): value is PluralForms {
-  return typeof value === 'object' && value !== null && 'other' in value;
-}
+export { type Translator, translatorOf } from './translator';
 
-function lookup(dictionary: Dictionary, key: string): string | PluralForms | undefined {
-  let node: unknown = dictionary;
-
-  for (const part of key.split('.')) {
-    if (typeof node !== 'object' || node === null || !(part in node)) {
-      return undefined;
-    }
-
-    node = (node as Record<string, unknown>)[part];
-  }
-
-  return typeof node === 'string' || isPlural(node) ? node : undefined;
-}
-
-function fill(text: string, values: MessageValues): string {
-  return text.replace(/\{(\w+)\}/g, (match, name: string) => (name in values ? String(values[name]) : match));
-}
-
-export type Translator = (key: MessageKey, values?: MessageValues) => string;
-
-/**
- * A translator for one language. A plural text chooses its form from `values.count`; zero has
- * its own form in every language (Intl gives English no `zero` category).
- */
+/** A translator for one language, from the dictionaries this package holds. */
 export function createTranslator(locale: Locale): Translator {
-  const dictionary = dictionaries[locale];
-  const plural = new Intl.PluralRules(locale);
-
-  return (key, values = {}) => {
-    const entry = lookup(dictionary, key);
-
-    if (entry === undefined) {
-      return key;
-    }
-
-    if (typeof entry === 'string') {
-      return fill(entry, values);
-    }
-
-    const count = Number(values.count ?? 0);
-
-    return fill(count === 0 ? entry.zero : entry[plural.select(count)], values);
-  };
+  return translatorOf(dictionaries[locale], locale);
 }

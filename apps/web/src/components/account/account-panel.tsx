@@ -6,12 +6,14 @@ import { formatPhone } from '@awez/logic';
 import {
   Bell,
   ChevronLeft,
+  Heart,
   LogOut,
   type LucideIcon,
   MessageCircle,
   Sparkles,
   UserRound,
   UserRoundPen,
+  UserX,
 } from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
@@ -100,6 +102,8 @@ export function AccountPanel(): ReactNode {
           <Menu title={t('account.myAccount')}>
             <MenuLink href="/me/profile" icon={UserRoundPen} label={t('account.menuProfile')} />
             <MenuLink href="/me/settings/notifications" icon={Bell} label={t('account.menuNotifications')} />
+            <MenuLink href="/me/favorites" icon={Heart} label={t('account.menuFavorites')} />
+            <MenuLink href="/me/blocks" icon={UserX} label={t('account.menuBlocks')} />
           </Menu>
         </>
       )}

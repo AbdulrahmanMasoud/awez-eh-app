@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 
-import { createApiClient, dataOf } from './client';
+import { bodyOf, createApiClient, dataOf } from './client';
 import { ApiError, clientErrorCodes } from './error';
 
 function json(body: unknown, status = 200): Response {
@@ -12,6 +12,22 @@ function fetchAnswering(response: () => Response | Promise<Response>) {
 }
 
 describe('createApiClient', () => {
+  it('sends a list filter the way the API reads it and leaves out what is empty', async () => {
+    const fetch = fetchAnswering(() => json({ data: [], meta: { next_cursor: 'abc' } }));
+    const client = createApiClient({ baseUrl: 'http://api.test', fetch });
+
+    const body = bodyOf(
+      await client.GET('/api/v1/properties', {
+        params: { query: { type: ['apartment', 'villa'], purpose: 'rent', q: '', price_min: null, cursor: 'x y' } },
+      }),
+    );
+
+    expect(body.meta?.next_cursor).toBe('abc');
+    expect(decodeURIComponent(new URL(fetch.mock.calls[0]![0].url).search)).toBe(
+      '?type[]=apartment&type[]=villa&purpose=rent&cursor=x+y',
+    );
+  });
+
   it('asks the API at its base URL, in JSON and in the language given', async () => {
     const fetch = fetchAnswering(() => json({ data: { phone_confirmation: 'code' } }));
     const client = createApiClient({ baseUrl: 'http://api.test', fetch, locale: () => 'en' });

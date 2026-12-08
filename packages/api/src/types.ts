@@ -28,3 +28,46 @@ export type PhoneConfirmationStart = DataOf<'postMePhone'>;
 export type NotificationPreferences = DataOf<'getMeNotificationPreferences'>;
 export type NotificationGroups = NonNullable<NotificationPreferences['push']>;
 export type District = NonNullable<DataOf<'getPlacesOptions'>['districts']>[number];
+
+/** The query an operation takes. */
+export type QueryOf<Operation extends keyof operations> = operations[Operation] extends {
+  parameters: { query?: infer Query };
+}
+  ? NonNullable<Query>
+  : never;
+
+type RowOf<Operation extends keyof operations> =
+  NonNullable<DataOf<Operation>> extends readonly (infer Row)[] ? Row : never;
+
+// Browsing (BUILD_PLAN W3). A list row and a page have the same shape; a place's page adds its
+// items and offers.
+export type Property = RowOf<'getProperties'>;
+export type Provider = RowOf<'getProviders'>;
+export type Place = RowOf<'getPlaces'>;
+export type PlacePage = DataOf<'getPlacesId'>;
+export type UsedItem = RowOf<'getUsedItems'>;
+export type Photo = NonNullable<Property['photos']>[number];
+export type Review = RowOf<'getProvidersProviderIdReviews'>;
+export type PropertyQuery = QueryOf<'getProperties'>;
+export type ProviderQuery = QueryOf<'getProviders'>;
+export type PlaceQuery = QueryOf<'getPlaces'>;
+export type UsedItemQuery = QueryOf<'getUsedItems'>;
+export type RealEstateOptions = DataOf<'getRealEstateOptions'>;
+export type ServicesOptions = DataOf<'getServicesOptions'>;
+export type PlacesOptions = DataOf<'getPlacesOptions'>;
+export type MarketplaceOptions = DataOf<'getMarketplaceOptions'>;
+/**
+ * The groups of a search. The docs give two examples (one with rows, one empty), which the
+ * generator turns into two shapes; the one with rows describes both.
+ */
+export type SearchResults = Extract<DataOf<'getSearch'>, { trades?: { items?: { slug?: string }[] } }>;
+export type Suggestion = RowOf<'getSearchSuggest'>;
+export type Favorite = RowOf<'getMeFavorites'>;
+export type FavoriteType = NonNullable<QueryOf<'getMeFavorites'>['type']>;
+/** A revealed number: `phone` and a WhatsApp link. */
+export type Contact = DataOf<'postProvidersProviderContact'>;
+/** What the API gives to share an item: the link, a title, a ready message. */
+export type ShareData = DataOf<'getPropertiesPropertyIdShare'>;
+export type ReportBody = BodyOf<'postReports'>;
+export type ViewingBody = BodyOf<'postPropertiesPropertyIdViewings'>;
+export type Block = RowOf<'getMeBlocks'>;

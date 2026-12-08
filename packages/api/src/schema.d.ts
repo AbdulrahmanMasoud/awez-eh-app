@@ -4055,7 +4055,7 @@ export interface operations {
                 purpose?: "sale" | "rent" | null;
                 /**
                  * @example [
-                 *       "warehouse"
+                 *       "duplex"
                  *     ]
                  */
                 type?: ("apartment" | "villa" | "duplex" | "house" | "land" | "shop" | "office" | "warehouse" | "factory")[];
@@ -4156,6 +4156,7 @@ export interface operations {
                          * @example [
                          *       {
                          *         "id": "019ac2f1-7a3e-7d10-9b2c-4e5f6a7b8c9d",
+                         *         "is_favorite": false,
                          *         "purpose": "rent",
                          *         "type": "apartment",
                          *         "title": "شقة للإيجار 3 غرف في الحي الثاني",
@@ -4196,6 +4197,7 @@ export interface operations {
                          *         ],
                          *         "advertiser": {
                          *           "is_platform": false,
+                         *           "id": "019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c77",
                          *           "name": "أحمد السيد",
                          *           "avatar_url": null,
                          *           "member_since": "2026-11-20",
@@ -4207,6 +4209,8 @@ export interface operations {
                         data?: {
                             /** @example 019ac2f1-7a3e-7d10-9b2c-4e5f6a7b8c9d */
                             id?: string;
+                            /** @example false */
+                            is_favorite?: boolean;
                             /** @example rent */
                             purpose?: string;
                             /** @example apartment */
@@ -4286,6 +4290,8 @@ export interface operations {
                             advertiser?: {
                                 /** @example false */
                                 is_platform?: boolean;
+                                /** @example 019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c77 */
+                                id?: string;
                                 /** @example أحمد السيد */
                                 name?: string;
                                 /** @example null */
@@ -4315,6 +4321,12 @@ export interface operations {
                             next_cursor?: string;
                             /** @example null */
                             prev_cursor?: string | null;
+                            search?: {
+                                /** @example شقة */
+                                term?: string;
+                                /** @example null */
+                                hint?: string | null;
+                            };
                         };
                     };
                 };
@@ -4666,6 +4678,8 @@ export interface operations {
                         data?: {
                             /** @example 019ac2f1-7a3e-7d10-9b2c-4e5f6a7b8c9d */
                             id?: string;
+                            /** @example false */
+                            is_favorite?: boolean;
                             /** @example rent */
                             purpose?: string;
                             /** @example apartment */
@@ -4745,6 +4759,8 @@ export interface operations {
                             advertiser?: {
                                 /** @example false */
                                 is_platform?: boolean;
+                                /** @example 019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c77 */
+                                id?: string;
                                 /** @example أحمد السيد */
                                 name?: string;
                                 /** @example null */
@@ -4800,7 +4816,7 @@ export interface operations {
             content: {
                 "application/json": {
                     /**
-                     * @example warehouse
+                     * @example land
                      * @enum {string}
                      */
                     type?: "apartment" | "villa" | "duplex" | "house" | "land" | "shop" | "office" | "warehouse" | "factory";
@@ -4839,10 +4855,10 @@ export interface operations {
                      * @example 19
                      */
                     floor?: number | null;
-                    /** @example false */
+                    /** @example true */
                     furnished?: boolean;
                     /**
-                     * @example unfinished
+                     * @example semi_finished
                      * @enum {string|null}
                      */
                     finishing?: "unfinished" | "semi_finished" | "finished" | "luxury" | null;
@@ -4873,7 +4889,7 @@ export interface operations {
                      */
                     photos?: string[];
                     /**
-                     * @example yearly
+                     * @example monthly
                      * @enum {string}
                      */
                     rent_period?: "monthly" | "yearly";
@@ -7982,6 +7998,8 @@ export interface operations {
                          * @example [
                          *       {
                          *         "id": "019ac3a0-11aa-7b22-8c33-9d44e55f6a7b",
+                         *         "is_favorite": false,
+                         *         "user_id": "019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c78",
                          *         "display_name": "الأسطى محمود السباك",
                          *         "bio": "تركيب وصيانة الأدوات الصحية وكشف التسريبات. خبرة 12 سنة.",
                          *         "trades": [
@@ -7995,16 +8013,6 @@ export interface operations {
                          *         ],
                          *         "prices": [
                          *           {
-                         *             "id": "019ac3a0-11ab-7001-9a10-1b2c3d4e5f60",
-                         *             "label": "المعاينة",
-                         *             "price_from": {
-                         *               "amount": "100.00",
-                         *               "currency": "EGP"
-                         *             },
-                         *             "price_to": null,
-                         *             "unit": "visit"
-                         *           },
-                         *           {
                          *             "id": "019ac3a0-11ab-7002-9a10-1b2c3d4e5f61",
                          *             "label": "تغيير خلاط",
                          *             "price_from": {
@@ -8016,6 +8024,16 @@ export interface operations {
                          *               "currency": "EGP"
                          *             },
                          *             "unit": "job"
+                         *           },
+                         *           {
+                         *             "id": "019ac3a0-11ab-7001-9a10-1b2c3d4e5f60",
+                         *             "label": "المعاينة",
+                         *             "price_from": {
+                         *               "amount": "100.00",
+                         *               "currency": "EGP"
+                         *             },
+                         *             "price_to": null,
+                         *             "unit": "visit"
                          *           }
                          *         ],
                          *         "district": {
@@ -8036,7 +8054,18 @@ export interface operations {
                          *           "count": 23
                          *         },
                          *         "jobs_done": 41,
-                         *         "avatar": null,
+                         *         "badges": [
+                         *           "verified",
+                         *           "top_rated"
+                         *         ],
+                         *         "avatar": {
+                         *           "id": "019ac3a0-11ab-7003-9a10-1b2c3d4e5f62",
+                         *           "thumb_url": "https://media.awezeh.com/019ac3a0-11ab-7003-9a10-1b2c3d4e5f62/conversions/photo-thumb.webp",
+                         *           "large_url": "https://media.awezeh.com/019ac3a0-11ab-7003-9a10-1b2c3d4e5f62/conversions/photo-large.webp",
+                         *           "width": 800,
+                         *           "height": 800,
+                         *           "processing": false
+                         *         },
                          *         "work_photos": [
                          *           {
                          *             "id": "019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e",
@@ -8055,6 +8084,10 @@ export interface operations {
                         data?: {
                             /** @example 019ac3a0-11aa-7b22-8c33-9d44e55f6a7b */
                             id?: string;
+                            /** @example false */
+                            is_favorite?: boolean;
+                            /** @example 019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c78 */
+                            user_id?: string;
                             /** @example الأسطى محمود السباك */
                             display_name?: string;
                             /** @example تركيب وصيانة الأدوات الصحية وكشف التسريبات. خبرة 12 سنة. */
@@ -8085,16 +8118,6 @@ export interface operations {
                             /**
                              * @example [
                              *       {
-                             *         "id": "019ac3a0-11ab-7001-9a10-1b2c3d4e5f60",
-                             *         "label": "المعاينة",
-                             *         "price_from": {
-                             *           "amount": "100.00",
-                             *           "currency": "EGP"
-                             *         },
-                             *         "price_to": null,
-                             *         "unit": "visit"
-                             *       },
-                             *       {
                              *         "id": "019ac3a0-11ab-7002-9a10-1b2c3d4e5f61",
                              *         "label": "تغيير خلاط",
                              *         "price_from": {
@@ -8106,23 +8129,37 @@ export interface operations {
                              *           "currency": "EGP"
                              *         },
                              *         "unit": "job"
+                             *       },
+                             *       {
+                             *         "id": "019ac3a0-11ab-7001-9a10-1b2c3d4e5f60",
+                             *         "label": "المعاينة",
+                             *         "price_from": {
+                             *           "amount": "100.00",
+                             *           "currency": "EGP"
+                             *         },
+                             *         "price_to": null,
+                             *         "unit": "visit"
                              *       }
                              *     ]
                              */
                             prices?: {
-                                /** @example 019ac3a0-11ab-7001-9a10-1b2c3d4e5f60 */
+                                /** @example 019ac3a0-11ab-7002-9a10-1b2c3d4e5f61 */
                                 id?: string;
-                                /** @example المعاينة */
+                                /** @example تغيير خلاط */
                                 label?: string;
                                 price_from?: {
-                                    /** @example 100.00 */
+                                    /** @example 150.00 */
                                     amount?: string;
                                     /** @example EGP */
                                     currency?: string;
                                 };
-                                /** @example null */
-                                price_to?: string | null;
-                                /** @example visit */
+                                price_to?: {
+                                    /** @example 250.00 */
+                                    amount?: string;
+                                    /** @example EGP */
+                                    currency?: string;
+                                };
+                                /** @example job */
                                 unit?: string;
                             }[];
                             district?: {
@@ -8155,8 +8192,27 @@ export interface operations {
                             };
                             /** @example 41 */
                             jobs_done?: number;
-                            /** @example null */
-                            avatar?: string | null;
+                            /**
+                             * @example [
+                             *       "verified",
+                             *       "top_rated"
+                             *     ]
+                             */
+                            badges?: string[];
+                            avatar?: {
+                                /** @example 019ac3a0-11ab-7003-9a10-1b2c3d4e5f62 */
+                                id?: string;
+                                /** @example https://media.awezeh.com/019ac3a0-11ab-7003-9a10-1b2c3d4e5f62/conversions/photo-thumb.webp */
+                                thumb_url?: string;
+                                /** @example https://media.awezeh.com/019ac3a0-11ab-7003-9a10-1b2c3d4e5f62/conversions/photo-large.webp */
+                                large_url?: string;
+                                /** @example 800 */
+                                width?: number;
+                                /** @example 800 */
+                                height?: number;
+                                /** @example false */
+                                processing?: boolean;
+                            };
                             /**
                              * @example [
                              *       {
@@ -8207,6 +8263,12 @@ export interface operations {
                             next_cursor?: string | null;
                             /** @example null */
                             prev_cursor?: string | null;
+                            search?: {
+                                /** @example شقة */
+                                term?: string;
+                                /** @example null */
+                                hint?: string | null;
+                            };
                         };
                     };
                 };
@@ -8267,6 +8329,10 @@ export interface operations {
                         data?: {
                             /** @example 019ac3a0-11aa-7b22-8c33-9d44e55f6a7b */
                             id?: string;
+                            /** @example false */
+                            is_favorite?: boolean;
+                            /** @example 019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c78 */
+                            user_id?: string;
                             /** @example الأسطى محمود السباك */
                             display_name?: string;
                             /** @example تركيب وصيانة الأدوات الصحية وكشف التسريبات. خبرة 12 سنة. */
@@ -8297,16 +8363,6 @@ export interface operations {
                             /**
                              * @example [
                              *       {
-                             *         "id": "019ac3a0-11ab-7001-9a10-1b2c3d4e5f60",
-                             *         "label": "المعاينة",
-                             *         "price_from": {
-                             *           "amount": "100.00",
-                             *           "currency": "EGP"
-                             *         },
-                             *         "price_to": null,
-                             *         "unit": "visit"
-                             *       },
-                             *       {
                              *         "id": "019ac3a0-11ab-7002-9a10-1b2c3d4e5f61",
                              *         "label": "تغيير خلاط",
                              *         "price_from": {
@@ -8318,23 +8374,37 @@ export interface operations {
                              *           "currency": "EGP"
                              *         },
                              *         "unit": "job"
+                             *       },
+                             *       {
+                             *         "id": "019ac3a0-11ab-7001-9a10-1b2c3d4e5f60",
+                             *         "label": "المعاينة",
+                             *         "price_from": {
+                             *           "amount": "100.00",
+                             *           "currency": "EGP"
+                             *         },
+                             *         "price_to": null,
+                             *         "unit": "visit"
                              *       }
                              *     ]
                              */
                             prices?: {
-                                /** @example 019ac3a0-11ab-7001-9a10-1b2c3d4e5f60 */
+                                /** @example 019ac3a0-11ab-7002-9a10-1b2c3d4e5f61 */
                                 id?: string;
-                                /** @example المعاينة */
+                                /** @example تغيير خلاط */
                                 label?: string;
                                 price_from?: {
-                                    /** @example 100.00 */
+                                    /** @example 150.00 */
                                     amount?: string;
                                     /** @example EGP */
                                     currency?: string;
                                 };
-                                /** @example null */
-                                price_to?: string | null;
-                                /** @example visit */
+                                price_to?: {
+                                    /** @example 250.00 */
+                                    amount?: string;
+                                    /** @example EGP */
+                                    currency?: string;
+                                };
+                                /** @example job */
                                 unit?: string;
                             }[];
                             district?: {
@@ -8367,8 +8437,27 @@ export interface operations {
                             };
                             /** @example 41 */
                             jobs_done?: number;
-                            /** @example null */
-                            avatar?: string | null;
+                            /**
+                             * @example [
+                             *       "verified",
+                             *       "top_rated"
+                             *     ]
+                             */
+                            badges?: string[];
+                            avatar?: {
+                                /** @example 019ac3a0-11ab-7003-9a10-1b2c3d4e5f62 */
+                                id?: string;
+                                /** @example https://media.awezeh.com/019ac3a0-11ab-7003-9a10-1b2c3d4e5f62/conversions/photo-thumb.webp */
+                                thumb_url?: string;
+                                /** @example https://media.awezeh.com/019ac3a0-11ab-7003-9a10-1b2c3d4e5f62/conversions/photo-large.webp */
+                                large_url?: string;
+                                /** @example 800 */
+                                width?: number;
+                                /** @example 800 */
+                                height?: number;
+                                /** @example false */
+                                processing?: boolean;
+                            };
                             /**
                              * @example [
                              *       {
@@ -9172,7 +9261,7 @@ export interface operations {
                          */
                         price_to?: string | null;
                         /**
-                         * @example visit
+                         * @example square_meter
                          * @enum {string}
                          */
                         unit?: "visit" | "hour" | "job" | "square_meter";
@@ -11348,6 +11437,63 @@ export interface operations {
                         /**
                          * @example [
                          *       {
+                         *         "type": "property",
+                         *         "id": "019ac2f1-7a3e-7d10-9b2c-4e5f6a7b8c9d",
+                         *         "title": "شقة للإيجار 3 غرف في الحي الثاني",
+                         *         "available": true,
+                         *         "item": {
+                         *           "id": "019ac2f1-7a3e-7d10-9b2c-4e5f6a7b8c9d",
+                         *           "is_favorite": false,
+                         *           "purpose": "rent",
+                         *           "type": "apartment",
+                         *           "title": "شقة للإيجار 3 غرف في الحي الثاني",
+                         *           "description": "الشقة في الدور التالت بأسانسير، قريبة من المدارس والمواصلات.",
+                         *           "price": {
+                         *             "amount": "6500.00",
+                         *             "currency": "EGP"
+                         *           },
+                         *           "rent_period": "monthly",
+                         *           "area_m2": 140,
+                         *           "bedrooms": 3,
+                         *           "bathrooms": 2,
+                         *           "floor": 3,
+                         *           "furnished": false,
+                         *           "finishing": "finished",
+                         *           "district": {
+                         *             "id": "019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c01",
+                         *             "name": "الحي الثاني"
+                         *           },
+                         *           "address_note": "بجوار مسجد الرحمن",
+                         *           "location": {
+                         *             "lat": 30.371,
+                         *             "lng": 30.509,
+                         *             "exact": false
+                         *           },
+                         *           "brokered": false,
+                         *           "views_count": 42,
+                         *           "published_at": "2026-11-27T09:00:00Z",
+                         *           "photos": [
+                         *             {
+                         *               "id": "019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e",
+                         *               "thumb_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e/conversions/photo-thumb.webp",
+                         *               "large_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e/conversions/photo-large.webp",
+                         *               "width": 2560,
+                         *               "height": 1920,
+                         *               "processing": false
+                         *             }
+                         *           ],
+                         *           "advertiser": {
+                         *             "is_platform": false,
+                         *             "id": "019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c77",
+                         *             "name": "أحمد السيد",
+                         *             "avatar_url": null,
+                         *             "member_since": "2026-11-20",
+                         *             "has_confirmed_phone": true
+                         *           }
+                         *         },
+                         *         "saved_at": "2026-12-09T10:06:00Z"
+                         *       },
+                         *       {
                          *         "type": "used_item",
                          *         "id": "019ac5a0-66ff-7a77-8b88-2c99d00e1f04",
                          *         "title": "غسالة توشيبا 10 كيلو",
@@ -11358,17 +11504,111 @@ export interface operations {
                          *     ]
                          */
                         data?: {
-                            /** @example used_item */
+                            /** @example property */
                             type?: string;
-                            /** @example 019ac5a0-66ff-7a77-8b88-2c99d00e1f04 */
+                            /** @example 019ac2f1-7a3e-7d10-9b2c-4e5f6a7b8c9d */
                             id?: string;
-                            /** @example غسالة توشيبا 10 كيلو */
+                            /** @example شقة للإيجار 3 غرف في الحي الثاني */
                             title?: string;
-                            /** @example false */
+                            /** @example true */
                             available?: boolean;
-                            /** @example null */
-                            item?: string | null;
-                            /** @example 2026-12-09T10:05:00Z */
+                            item?: {
+                                /** @example 019ac2f1-7a3e-7d10-9b2c-4e5f6a7b8c9d */
+                                id?: string;
+                                /** @example false */
+                                is_favorite?: boolean;
+                                /** @example rent */
+                                purpose?: string;
+                                /** @example apartment */
+                                type?: string;
+                                /** @example شقة للإيجار 3 غرف في الحي الثاني */
+                                title?: string;
+                                /** @example الشقة في الدور التالت بأسانسير، قريبة من المدارس والمواصلات. */
+                                description?: string;
+                                price?: {
+                                    /** @example 6500.00 */
+                                    amount?: string;
+                                    /** @example EGP */
+                                    currency?: string;
+                                };
+                                /** @example monthly */
+                                rent_period?: string;
+                                /** @example 140 */
+                                area_m2?: number;
+                                /** @example 3 */
+                                bedrooms?: number;
+                                /** @example 2 */
+                                bathrooms?: number;
+                                /** @example 3 */
+                                floor?: number;
+                                /** @example false */
+                                furnished?: boolean;
+                                /** @example finished */
+                                finishing?: string;
+                                district?: {
+                                    /** @example 019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c01 */
+                                    id?: string;
+                                    /** @example الحي الثاني */
+                                    name?: string;
+                                };
+                                /** @example بجوار مسجد الرحمن */
+                                address_note?: string;
+                                location?: {
+                                    /** @example 30.371 */
+                                    lat?: number;
+                                    /** @example 30.509 */
+                                    lng?: number;
+                                    /** @example false */
+                                    exact?: boolean;
+                                };
+                                /** @example false */
+                                brokered?: boolean;
+                                /** @example 42 */
+                                views_count?: number;
+                                /** @example 2026-11-27T09:00:00Z */
+                                published_at?: string;
+                                /**
+                                 * @example [
+                                 *       {
+                                 *         "id": "019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e",
+                                 *         "thumb_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e/conversions/photo-thumb.webp",
+                                 *         "large_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e/conversions/photo-large.webp",
+                                 *         "width": 2560,
+                                 *         "height": 1920,
+                                 *         "processing": false
+                                 *       }
+                                 *     ]
+                                 */
+                                photos?: {
+                                    /** @example 019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e */
+                                    id?: string;
+                                    /** @example https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e/conversions/photo-thumb.webp */
+                                    thumb_url?: string;
+                                    /** @example https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e/conversions/photo-large.webp */
+                                    large_url?: string;
+                                    /** @example 2560 */
+                                    width?: number;
+                                    /** @example 1920 */
+                                    height?: number;
+                                    /** @example false */
+                                    processing?: boolean;
+                                }[];
+                                advertiser?: {
+                                    /** @example false */
+                                    is_platform?: boolean;
+                                    /** @example 019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c77 */
+                                    id?: string;
+                                    /** @example أحمد السيد */
+                                    name?: string;
+                                    /** @example null */
+                                    avatar_url?: string | null;
+                                    /** @example 2026-11-20 */
+                                    member_since?: string;
+                                    /** @example true */
+                                    has_confirmed_phone?: boolean;
+                                };
+                            };
+                            /** @example 2026-12-09T10:06:00Z */
                             saved_at?: string;
                         }[];
                         links?: {
@@ -11436,7 +11676,7 @@ export interface operations {
             content: {
                 "application/json": {
                     /**
-                     * @example property
+                     * @example place
                      * @enum {string}
                      */
                     type: "property" | "provider" | "place" | "used_item";
@@ -11532,7 +11772,7 @@ export interface operations {
             content: {
                 "application/json": {
                     /**
-                     * @example property
+                     * @example used_item
                      * @enum {string}
                      */
                     type: "property" | "provider" | "place" | "used_item";
@@ -11575,7 +11815,7 @@ export interface operations {
             query?: {
                 /**
                  * @example [
-                 *       "kids"
+                 *       "other"
                  *     ]
                  */
                 category?: ("furniture" | "appliances" | "electronics" | "mobiles" | "vehicles" | "clothes" | "kids" | "books" | "other")[];
@@ -11654,6 +11894,7 @@ export interface operations {
                          * @example [
                          *       {
                          *         "id": "019ac4c0-33cc-7d44-8e55-1f66a77b8c9d",
+                         *         "is_favorite": false,
                          *         "category": "appliances",
                          *         "title": "غسالة توشيبا 7 كيلو",
                          *         "description": "مستعملة سنتين، شغالة كويس ومعاها الضمان.",
@@ -11672,6 +11913,7 @@ export interface operations {
                          *           "lng": 30.509,
                          *           "exact": false
                          *         },
+                         *         "distance_m": 389,
                          *         "views_count": 12,
                          *         "published_at": "2026-12-06T09:00:00Z",
                          *         "photos": [
@@ -11685,6 +11927,7 @@ export interface operations {
                          *           }
                          *         ],
                          *         "seller": {
+                         *           "id": "019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c7a",
                          *           "name": "منى إبراهيم",
                          *           "avatar_url": null,
                          *           "member_since": "2026-11-20",
@@ -11696,6 +11939,8 @@ export interface operations {
                         data?: {
                             /** @example 019ac4c0-33cc-7d44-8e55-1f66a77b8c9d */
                             id?: string;
+                            /** @example false */
+                            is_favorite?: boolean;
                             /** @example appliances */
                             category?: string;
                             /** @example غسالة توشيبا 7 كيلو */
@@ -11726,6 +11971,8 @@ export interface operations {
                                 /** @example false */
                                 exact?: boolean;
                             };
+                            /** @example 389 */
+                            distance_m?: number;
                             /** @example 12 */
                             views_count?: number;
                             /** @example 2026-12-06T09:00:00Z */
@@ -11757,6 +12004,8 @@ export interface operations {
                                 processing?: boolean;
                             }[];
                             seller?: {
+                                /** @example 019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c7a */
+                                id?: string;
                                 /** @example منى إبراهيم */
                                 name?: string;
                                 /** @example null */
@@ -11786,6 +12035,12 @@ export interface operations {
                             next_cursor?: string | null;
                             /** @example null */
                             prev_cursor?: string | null;
+                            search?: {
+                                /** @example شقة */
+                                term?: string;
+                                /** @example null */
+                                hint?: string | null;
+                            };
                         };
                     };
                 };
@@ -12106,6 +12361,8 @@ export interface operations {
                         data?: {
                             /** @example 019ac4c0-33cc-7d44-8e55-1f66a77b8c9d */
                             id?: string;
+                            /** @example false */
+                            is_favorite?: boolean;
                             /** @example appliances */
                             category?: string;
                             /** @example غسالة توشيبا 7 كيلو */
@@ -12167,6 +12424,8 @@ export interface operations {
                                 processing?: boolean;
                             }[];
                             seller?: {
+                                /** @example 019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c7a */
+                                id?: string;
                                 /** @example منى إبراهيم */
                                 name?: string;
                                 /** @example null */
@@ -12515,7 +12774,7 @@ export interface operations {
             content: {
                 "application/json": {
                     /**
-                     * @example mobiles
+                     * @example kids
                      * @enum {string}
                      */
                     category?: "furniture" | "appliances" | "electronics" | "mobiles" | "vehicles" | "clothes" | "kids" | "books" | "other";
@@ -12540,7 +12799,7 @@ export interface operations {
                      */
                     negotiable?: boolean;
                     /**
-                     * @example fair
+                     * @example new
                      * @enum {string}
                      */
                     condition?: "new" | "like_new" | "good" | "fair";
@@ -13687,6 +13946,8 @@ export interface operations {
                          * @example [
                          *       {
                          *         "id": "019ac3b0-22bb-7c33-9d44-0e55f66a7b8c",
+                         *         "is_favorite": false,
+                         *         "owner_id": "019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c79",
                          *         "name": "صيدلية الشفاء",
                          *         "description": "صيدلية ومستلزمات طبية، توصيل لكل مناطق المدينة.",
                          *         "category": {
@@ -13694,7 +13955,11 @@ export interface operations {
                          *           "slug": "pharmacies",
                          *           "name": "صيدليات",
                          *           "icon": "pill",
-                         *           "parent": null
+                         *           "parent": {
+                         *             "id": "019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c00",
+                         *             "slug": "health",
+                         *             "name": "صحة"
+                         *           }
                          *         },
                          *         "district": {
                          *           "id": "019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c01",
@@ -13706,6 +13971,7 @@ export interface operations {
                          *           "lng": 30.50853,
                          *           "exact": true
                          *         },
+                         *         "distance_m": 1316,
                          *         "phone": "+20482601234",
                          *         "whatsapp": "+201012345678",
                          *         "whatsapp_url": "https://wa.me/201012345678",
@@ -13718,8 +13984,24 @@ export interface operations {
                          *           "height": 1200,
                          *           "processing": false
                          *         },
-                         *         "cover": null,
-                         *         "photos": [],
+                         *         "cover": {
+                         *           "id": "019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d90",
+                         *           "thumb_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d90/conversions/photo-thumb.webp",
+                         *           "large_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d90/conversions/photo-large.webp",
+                         *           "width": 1600,
+                         *           "height": 1200,
+                         *           "processing": false
+                         *         },
+                         *         "photos": [
+                         *           {
+                         *             "id": "019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d91",
+                         *             "thumb_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d91/conversions/photo-thumb.webp",
+                         *             "large_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d91/conversions/photo-large.webp",
+                         *             "width": 1600,
+                         *             "height": 1200,
+                         *             "processing": false
+                         *           }
+                         *         ],
                          *         "opening": {
                          *           "is_open": true,
                          *           "always_open": false,
@@ -13743,6 +14025,10 @@ export interface operations {
                         data?: {
                             /** @example 019ac3b0-22bb-7c33-9d44-0e55f66a7b8c */
                             id?: string;
+                            /** @example false */
+                            is_favorite?: boolean;
+                            /** @example 019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c79 */
+                            owner_id?: string;
                             /** @example صيدلية الشفاء */
                             name?: string;
                             /** @example صيدلية ومستلزمات طبية، توصيل لكل مناطق المدينة. */
@@ -13756,8 +14042,14 @@ export interface operations {
                                 name?: string;
                                 /** @example pill */
                                 icon?: string;
-                                /** @example null */
-                                parent?: string | null;
+                                parent?: {
+                                    /** @example 019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c00 */
+                                    id?: string;
+                                    /** @example health */
+                                    slug?: string;
+                                    /** @example صحة */
+                                    name?: string;
+                                };
                             };
                             district?: {
                                 /** @example 019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c01 */
@@ -13775,6 +14067,8 @@ export interface operations {
                                 /** @example true */
                                 exact?: boolean;
                             };
+                            /** @example 1316 */
+                            distance_m?: number;
                             /** @example +20482601234 */
                             phone?: string;
                             /** @example +201012345678 */
@@ -13797,10 +14091,46 @@ export interface operations {
                                 /** @example false */
                                 processing?: boolean;
                             };
-                            /** @example null */
-                            cover?: string | null;
-                            /** @example [] */
-                            photos?: unknown[];
+                            cover?: {
+                                /** @example 019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d90 */
+                                id?: string;
+                                /** @example https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d90/conversions/photo-thumb.webp */
+                                thumb_url?: string;
+                                /** @example https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d90/conversions/photo-large.webp */
+                                large_url?: string;
+                                /** @example 1600 */
+                                width?: number;
+                                /** @example 1200 */
+                                height?: number;
+                                /** @example false */
+                                processing?: boolean;
+                            };
+                            /**
+                             * @example [
+                             *       {
+                             *         "id": "019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d91",
+                             *         "thumb_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d91/conversions/photo-thumb.webp",
+                             *         "large_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d91/conversions/photo-large.webp",
+                             *         "width": 1600,
+                             *         "height": 1200,
+                             *         "processing": false
+                             *       }
+                             *     ]
+                             */
+                            photos?: {
+                                /** @example 019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d91 */
+                                id?: string;
+                                /** @example https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d91/conversions/photo-thumb.webp */
+                                thumb_url?: string;
+                                /** @example https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d91/conversions/photo-large.webp */
+                                large_url?: string;
+                                /** @example 1600 */
+                                width?: number;
+                                /** @example 1200 */
+                                height?: number;
+                                /** @example false */
+                                processing?: boolean;
+                            }[];
                             opening?: {
                                 /** @example true */
                                 is_open?: boolean;
@@ -13856,6 +14186,12 @@ export interface operations {
                             next_cursor?: string | null;
                             /** @example null */
                             prev_cursor?: string | null;
+                            search?: {
+                                /** @example شقة */
+                                term?: string;
+                                /** @example null */
+                                hint?: string | null;
+                            };
                         };
                     };
                 };
@@ -13981,12 +14317,12 @@ export interface operations {
                         weekday: number;
                         /**
                          * @description Must be a valid date in the format <code>H:i</code>.
-                         * @example 03:07
+                         * @example 04:34
                          */
                         opens_at: string;
                         /**
                          * @description Must be a valid date in the format <code>H:i</code>.
-                         * @example 03:07
+                         * @example 04:34
                          */
                         closes_at: string;
                     } | null)[];
@@ -14303,6 +14639,10 @@ export interface operations {
                         data?: {
                             /** @example 019ac3b0-22bb-7c33-9d44-0e55f66a7b8c */
                             id?: string;
+                            /** @example false */
+                            is_favorite?: boolean;
+                            /** @example 019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c79 */
+                            owner_id?: string;
                             /** @example صيدلية الشفاء */
                             name?: string;
                             /** @example صيدلية ومستلزمات طبية، توصيل لكل مناطق المدينة. */
@@ -14316,8 +14656,14 @@ export interface operations {
                                 name?: string;
                                 /** @example pill */
                                 icon?: string;
-                                /** @example null */
-                                parent?: string | null;
+                                parent?: {
+                                    /** @example 019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c00 */
+                                    id?: string;
+                                    /** @example health */
+                                    slug?: string;
+                                    /** @example صحة */
+                                    name?: string;
+                                };
                             };
                             district?: {
                                 /** @example 019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c01 */
@@ -14357,10 +14703,46 @@ export interface operations {
                                 /** @example false */
                                 processing?: boolean;
                             };
-                            /** @example null */
-                            cover?: string | null;
-                            /** @example [] */
-                            photos?: unknown[];
+                            cover?: {
+                                /** @example 019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d90 */
+                                id?: string;
+                                /** @example https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d90/conversions/photo-thumb.webp */
+                                thumb_url?: string;
+                                /** @example https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d90/conversions/photo-large.webp */
+                                large_url?: string;
+                                /** @example 1600 */
+                                width?: number;
+                                /** @example 1200 */
+                                height?: number;
+                                /** @example false */
+                                processing?: boolean;
+                            };
+                            /**
+                             * @example [
+                             *       {
+                             *         "id": "019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d91",
+                             *         "thumb_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d91/conversions/photo-thumb.webp",
+                             *         "large_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d91/conversions/photo-large.webp",
+                             *         "width": 1600,
+                             *         "height": 1200,
+                             *         "processing": false
+                             *       }
+                             *     ]
+                             */
+                            photos?: {
+                                /** @example 019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d91 */
+                                id?: string;
+                                /** @example https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d91/conversions/photo-thumb.webp */
+                                thumb_url?: string;
+                                /** @example https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d91/conversions/photo-large.webp */
+                                large_url?: string;
+                                /** @example 1600 */
+                                width?: number;
+                                /** @example 1200 */
+                                height?: number;
+                                /** @example false */
+                                processing?: boolean;
+                            }[];
                             opening?: {
                                 /** @example true */
                                 is_open?: boolean;
@@ -14411,7 +14793,14 @@ export interface operations {
                              *               "currency": "EGP"
                              *             },
                              *             "is_available": true,
-                             *             "photo": null
+                             *             "photo": {
+                             *               "id": "019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d92",
+                             *               "thumb_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d92/conversions/photo-thumb.webp",
+                             *               "large_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d92/conversions/photo-large.webp",
+                             *               "width": 1600,
+                             *               "height": 1200,
+                             *               "processing": false
+                             *             }
                              *           }
                              *         ]
                              *       }
@@ -14432,7 +14821,14 @@ export interface operations {
                                  *           "currency": "EGP"
                                  *         },
                                  *         "is_available": true,
-                                 *         "photo": null
+                                 *         "photo": {
+                                 *           "id": "019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d92",
+                                 *           "thumb_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d92/conversions/photo-thumb.webp",
+                                 *           "large_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d92/conversions/photo-large.webp",
+                                 *           "width": 1600,
+                                 *           "height": 1200,
+                                 *           "processing": false
+                                 *         }
                                  *       }
                                  *     ]
                                  */
@@ -14453,8 +14849,20 @@ export interface operations {
                                     };
                                     /** @example true */
                                     is_available?: boolean;
-                                    /** @example null */
-                                    photo?: string | null;
+                                    photo?: {
+                                        /** @example 019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d92 */
+                                        id?: string;
+                                        /** @example https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d92/conversions/photo-thumb.webp */
+                                        thumb_url?: string;
+                                        /** @example https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d92/conversions/photo-large.webp */
+                                        large_url?: string;
+                                        /** @example 1600 */
+                                        width?: number;
+                                        /** @example 1200 */
+                                        height?: number;
+                                        /** @example false */
+                                        processing?: boolean;
+                                    };
                                 }[];
                             }[];
                             /**
@@ -14465,7 +14873,14 @@ export interface operations {
                              *         "description": null,
                              *         "starts_at": "2026-12-01T22:00:00Z",
                              *         "ends_at": "2026-12-20T22:00:00Z",
-                             *         "photo": null
+                             *         "photo": {
+                             *           "id": "019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d93",
+                             *           "thumb_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d93/conversions/photo-thumb.webp",
+                             *           "large_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d93/conversions/photo-large.webp",
+                             *           "width": 1600,
+                             *           "height": 1200,
+                             *           "processing": false
+                             *         }
                              *       }
                              *     ]
                              */
@@ -14480,8 +14895,20 @@ export interface operations {
                                 starts_at?: string;
                                 /** @example 2026-12-20T22:00:00Z */
                                 ends_at?: string;
-                                /** @example null */
-                                photo?: string | null;
+                                photo?: {
+                                    /** @example 019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d93 */
+                                    id?: string;
+                                    /** @example https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d93/conversions/photo-thumb.webp */
+                                    thumb_url?: string;
+                                    /** @example https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d93/conversions/photo-large.webp */
+                                    large_url?: string;
+                                    /** @example 1600 */
+                                    width?: number;
+                                    /** @example 1200 */
+                                    height?: number;
+                                    /** @example false */
+                                    processing?: boolean;
+                                };
                             }[];
                         };
                     };
@@ -14550,7 +14977,7 @@ export interface operations {
                     district_id?: string;
                     /**
                      * @description Must not be greater than 255 characters.
-                     * @example n
+                     * @example nikhw
                      */
                     address_note?: string | null;
                     /**
@@ -14570,7 +14997,7 @@ export interface operations {
                     phone?: string | null;
                     /**
                      * @description Must not be greater than 32 characters.
-                     * @example h
+                     * @example k
                      */
                     whatsapp?: string | null;
                     /** @example true */
@@ -14873,7 +15300,14 @@ export interface operations {
                          *           "currency": "EGP"
                          *         },
                          *         "is_available": true,
-                         *         "photo": null
+                         *         "photo": {
+                         *           "id": "019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d94",
+                         *           "thumb_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d94/conversions/photo-thumb.webp",
+                         *           "large_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d94/conversions/photo-large.webp",
+                         *           "width": 1600,
+                         *           "height": 1200,
+                         *           "processing": false
+                         *         }
                          *       }
                          *     ]
                          */
@@ -14894,8 +15328,20 @@ export interface operations {
                             };
                             /** @example true */
                             is_available?: boolean;
-                            /** @example null */
-                            photo?: string | null;
+                            photo?: {
+                                /** @example 019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d94 */
+                                id?: string;
+                                /** @example https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d94/conversions/photo-thumb.webp */
+                                thumb_url?: string;
+                                /** @example https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d94/conversions/photo-large.webp */
+                                large_url?: string;
+                                /** @example 1600 */
+                                width?: number;
+                                /** @example 1200 */
+                                height?: number;
+                                /** @example false */
+                                processing?: boolean;
+                            };
                         }[];
                     };
                 };
@@ -15124,7 +15570,14 @@ export interface operations {
                          *         "description": null,
                          *         "starts_at": "2026-12-01T22:00:00Z",
                          *         "ends_at": "2026-12-20T22:00:00Z",
-                         *         "photo": null
+                         *         "photo": {
+                         *           "id": "019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d94",
+                         *           "thumb_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d94/conversions/photo-thumb.webp",
+                         *           "large_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d94/conversions/photo-large.webp",
+                         *           "width": 1600,
+                         *           "height": 1200,
+                         *           "processing": false
+                         *         }
                          *       }
                          *     ]
                          */
@@ -15139,8 +15592,20 @@ export interface operations {
                             starts_at?: string;
                             /** @example 2026-12-20T22:00:00Z */
                             ends_at?: string;
-                            /** @example null */
-                            photo?: string | null;
+                            photo?: {
+                                /** @example 019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d94 */
+                                id?: string;
+                                /** @example https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d94/conversions/photo-thumb.webp */
+                                thumb_url?: string;
+                                /** @example https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d94/conversions/photo-large.webp */
+                                large_url?: string;
+                                /** @example 1600 */
+                                width?: number;
+                                /** @example 1200 */
+                                height?: number;
+                                /** @example false */
+                                processing?: boolean;
+                            };
                         }[];
                     };
                 };
@@ -16201,12 +16666,12 @@ export interface operations {
                         weekday: number;
                         /**
                          * @description Must be a valid date in the format <code>H:i</code>.
-                         * @example 03:07
+                         * @example 04:34
                          */
                         opens_at: string;
                         /**
                          * @description Must be a valid date in the format <code>H:i</code>.
-                         * @example 03:07
+                         * @example 04:34
                          */
                         closes_at: string;
                     }[];
@@ -16779,7 +17244,7 @@ export interface operations {
                     description?: string | null;
                     /**
                      * @description Must be a valid date.
-                     * @example 2026-12-08T03:07:26
+                     * @example 2026-12-08T04:34:43
                      */
                     starts_at?: string;
                     /**
@@ -19281,22 +19746,209 @@ export interface operations {
                                 }[];
                             };
                             place_categories?: {
-                                /** @example 0 */
+                                /** @example 1 */
                                 total?: number;
-                                /** @example [] */
-                                items?: unknown[];
+                                /**
+                                 * @example [
+                                 *       {
+                                 *         "id": "019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c11",
+                                 *         "slug": "plumbing-supplies",
+                                 *         "name_ar": "أدوات سباكة",
+                                 *         "name_en": "Plumbing supplies",
+                                 *         "icon": "wrench"
+                                 *       }
+                                 *     ]
+                                 */
+                                items?: {
+                                    /** @example 019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c11 */
+                                    id?: string;
+                                    /** @example plumbing-supplies */
+                                    slug?: string;
+                                    /** @example أدوات سباكة */
+                                    name_ar?: string;
+                                    /** @example Plumbing supplies */
+                                    name_en?: string;
+                                    /** @example wrench */
+                                    icon?: string;
+                                }[];
                             };
                             districts?: {
-                                /** @example 0 */
+                                /** @example 1 */
                                 total?: number;
-                                /** @example [] */
-                                items?: unknown[];
+                                /**
+                                 * @example [
+                                 *       {
+                                 *         "id": "019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c01",
+                                 *         "city_id": "019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c0f",
+                                 *         "name_ar": "الحي الثاني",
+                                 *         "name_en": "Second District"
+                                 *       }
+                                 *     ]
+                                 */
+                                items?: {
+                                    /** @example 019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c01 */
+                                    id?: string;
+                                    /** @example 019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c0f */
+                                    city_id?: string;
+                                    /** @example الحي الثاني */
+                                    name_ar?: string;
+                                    /** @example Second District */
+                                    name_en?: string;
+                                }[];
                             };
                             properties?: {
-                                /** @example 0 */
+                                /** @example 1 */
                                 total?: number;
-                                /** @example [] */
-                                items?: unknown[];
+                                /**
+                                 * @example [
+                                 *       {
+                                 *         "id": "019ac2f1-7a3e-7d10-9b2c-4e5f6a7b8c9d",
+                                 *         "is_favorite": false,
+                                 *         "purpose": "rent",
+                                 *         "type": "apartment",
+                                 *         "title": "شقة للإيجار 3 غرف في الحي الثاني",
+                                 *         "description": "الشقة في الدور التالت بأسانسير، قريبة من المدارس والمواصلات.",
+                                 *         "price": {
+                                 *           "amount": "6500.00",
+                                 *           "currency": "EGP"
+                                 *         },
+                                 *         "rent_period": "monthly",
+                                 *         "area_m2": 140,
+                                 *         "bedrooms": 3,
+                                 *         "bathrooms": 2,
+                                 *         "floor": 3,
+                                 *         "furnished": false,
+                                 *         "finishing": "finished",
+                                 *         "district": {
+                                 *           "id": "019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c01",
+                                 *           "name": "الحي الثاني"
+                                 *         },
+                                 *         "address_note": "بجوار مسجد الرحمن",
+                                 *         "location": {
+                                 *           "lat": 30.371,
+                                 *           "lng": 30.509,
+                                 *           "exact": false
+                                 *         },
+                                 *         "brokered": false,
+                                 *         "views_count": 42,
+                                 *         "published_at": "2026-11-27T09:00:00Z",
+                                 *         "photos": [
+                                 *           {
+                                 *             "id": "019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e",
+                                 *             "thumb_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e/conversions/photo-thumb.webp",
+                                 *             "large_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e/conversions/photo-large.webp",
+                                 *             "width": 2560,
+                                 *             "height": 1920,
+                                 *             "processing": false
+                                 *           }
+                                 *         ],
+                                 *         "advertiser": {
+                                 *           "is_platform": false,
+                                 *           "id": "019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c77",
+                                 *           "name": "أحمد السيد",
+                                 *           "avatar_url": null,
+                                 *           "member_since": "2026-11-20",
+                                 *           "has_confirmed_phone": true
+                                 *         }
+                                 *       }
+                                 *     ]
+                                 */
+                                items?: {
+                                    /** @example 019ac2f1-7a3e-7d10-9b2c-4e5f6a7b8c9d */
+                                    id?: string;
+                                    /** @example false */
+                                    is_favorite?: boolean;
+                                    /** @example rent */
+                                    purpose?: string;
+                                    /** @example apartment */
+                                    type?: string;
+                                    /** @example شقة للإيجار 3 غرف في الحي الثاني */
+                                    title?: string;
+                                    /** @example الشقة في الدور التالت بأسانسير، قريبة من المدارس والمواصلات. */
+                                    description?: string;
+                                    price?: {
+                                        /** @example 6500.00 */
+                                        amount?: string;
+                                        /** @example EGP */
+                                        currency?: string;
+                                    };
+                                    /** @example monthly */
+                                    rent_period?: string;
+                                    /** @example 140 */
+                                    area_m2?: number;
+                                    /** @example 3 */
+                                    bedrooms?: number;
+                                    /** @example 2 */
+                                    bathrooms?: number;
+                                    /** @example 3 */
+                                    floor?: number;
+                                    /** @example false */
+                                    furnished?: boolean;
+                                    /** @example finished */
+                                    finishing?: string;
+                                    district?: {
+                                        /** @example 019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c01 */
+                                        id?: string;
+                                        /** @example الحي الثاني */
+                                        name?: string;
+                                    };
+                                    /** @example بجوار مسجد الرحمن */
+                                    address_note?: string;
+                                    location?: {
+                                        /** @example 30.371 */
+                                        lat?: number;
+                                        /** @example 30.509 */
+                                        lng?: number;
+                                        /** @example false */
+                                        exact?: boolean;
+                                    };
+                                    /** @example false */
+                                    brokered?: boolean;
+                                    /** @example 42 */
+                                    views_count?: number;
+                                    /** @example 2026-11-27T09:00:00Z */
+                                    published_at?: string;
+                                    /**
+                                     * @example [
+                                     *       {
+                                     *         "id": "019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e",
+                                     *         "thumb_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e/conversions/photo-thumb.webp",
+                                     *         "large_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e/conversions/photo-large.webp",
+                                     *         "width": 2560,
+                                     *         "height": 1920,
+                                     *         "processing": false
+                                     *       }
+                                     *     ]
+                                     */
+                                    photos?: {
+                                        /** @example 019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e */
+                                        id?: string;
+                                        /** @example https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e/conversions/photo-thumb.webp */
+                                        thumb_url?: string;
+                                        /** @example https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e/conversions/photo-large.webp */
+                                        large_url?: string;
+                                        /** @example 2560 */
+                                        width?: number;
+                                        /** @example 1920 */
+                                        height?: number;
+                                        /** @example false */
+                                        processing?: boolean;
+                                    }[];
+                                    advertiser?: {
+                                        /** @example false */
+                                        is_platform?: boolean;
+                                        /** @example 019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c77 */
+                                        id?: string;
+                                        /** @example أحمد السيد */
+                                        name?: string;
+                                        /** @example null */
+                                        avatar_url?: string | null;
+                                        /** @example 2026-11-20 */
+                                        member_since?: string;
+                                        /** @example true */
+                                        has_confirmed_phone?: boolean;
+                                    };
+                                }[];
                             };
                             providers?: {
                                 /** @example 12 */
@@ -19304,35 +19956,606 @@ export interface operations {
                                 /**
                                  * @example [
                                  *       {
-                                 *         "id": "019ac2f1-7a3e-7d10-9b2c-4e5f6a7b8c9d",
-                                 *         "display_name": "الأسطى محمود",
-                                 *         "bio": "سباك، خبرة 15 سنة",
-                                 *         "verified": true
+                                 *         "id": "019ac3a0-11aa-7b22-8c33-9d44e55f6a7b",
+                                 *         "is_favorite": false,
+                                 *         "user_id": "019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c78",
+                                 *         "display_name": "الأسطى محمود السباك",
+                                 *         "bio": "تركيب وصيانة الأدوات الصحية وكشف التسريبات. خبرة 12 سنة.",
+                                 *         "trades": [
+                                 *           {
+                                 *             "id": "019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c01",
+                                 *             "slug": "plumber",
+                                 *             "name": "سباك",
+                                 *             "icon": "wrench",
+                                 *             "is_primary": true
+                                 *           }
+                                 *         ],
+                                 *         "prices": [
+                                 *           {
+                                 *             "id": "019ac3a0-11ab-7002-9a10-1b2c3d4e5f61",
+                                 *             "label": "تغيير خلاط",
+                                 *             "price_from": {
+                                 *               "amount": "150.00",
+                                 *               "currency": "EGP"
+                                 *             },
+                                 *             "price_to": {
+                                 *               "amount": "250.00",
+                                 *               "currency": "EGP"
+                                 *             },
+                                 *             "unit": "job"
+                                 *           },
+                                 *           {
+                                 *             "id": "019ac3a0-11ab-7001-9a10-1b2c3d4e5f60",
+                                 *             "label": "المعاينة",
+                                 *             "price_from": {
+                                 *               "amount": "100.00",
+                                 *               "currency": "EGP"
+                                 *             },
+                                 *             "price_to": null,
+                                 *             "unit": "visit"
+                                 *           }
+                                 *         ],
+                                 *         "district": {
+                                 *           "id": "019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c02",
+                                 *           "name": "الحي الثاني"
+                                 *         },
+                                 *         "location": {
+                                 *           "lat": 30.371,
+                                 *           "lng": 30.509,
+                                 *           "exact": false
+                                 *         },
+                                 *         "service_radius_km": 10,
+                                 *         "years_experience": 12,
+                                 *         "is_available": false,
+                                 *         "verified": true,
+                                 *         "rating": {
+                                 *           "average": "4.6",
+                                 *           "count": 23
+                                 *         },
+                                 *         "jobs_done": 41,
+                                 *         "badges": [
+                                 *           "verified",
+                                 *           "top_rated"
+                                 *         ],
+                                 *         "avatar": {
+                                 *           "id": "019ac3a0-11ab-7003-9a10-1b2c3d4e5f62",
+                                 *           "thumb_url": "https://media.awezeh.com/019ac3a0-11ab-7003-9a10-1b2c3d4e5f62/conversions/photo-thumb.webp",
+                                 *           "large_url": "https://media.awezeh.com/019ac3a0-11ab-7003-9a10-1b2c3d4e5f62/conversions/photo-large.webp",
+                                 *           "width": 800,
+                                 *           "height": 800,
+                                 *           "processing": false
+                                 *         },
+                                 *         "work_photos": [
+                                 *           {
+                                 *             "id": "019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e",
+                                 *             "thumb_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e/conversions/photo-thumb.webp",
+                                 *             "large_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e/conversions/photo-large.webp",
+                                 *             "width": 2560,
+                                 *             "height": 1920,
+                                 *             "processing": false
+                                 *           }
+                                 *         ],
+                                 *         "member_since": "2026-11-20",
+                                 *         "published_at": "2026-12-04T09:00:00Z"
                                  *       }
                                  *     ]
                                  */
                                 items?: {
-                                    /** @example 019ac2f1-7a3e-7d10-9b2c-4e5f6a7b8c9d */
+                                    /** @example 019ac3a0-11aa-7b22-8c33-9d44e55f6a7b */
                                     id?: string;
-                                    /** @example الأسطى محمود */
+                                    /** @example false */
+                                    is_favorite?: boolean;
+                                    /** @example 019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c78 */
+                                    user_id?: string;
+                                    /** @example الأسطى محمود السباك */
                                     display_name?: string;
-                                    /** @example سباك، خبرة 15 سنة */
+                                    /** @example تركيب وصيانة الأدوات الصحية وكشف التسريبات. خبرة 12 سنة. */
                                     bio?: string;
+                                    /**
+                                     * @example [
+                                     *       {
+                                     *         "id": "019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c01",
+                                     *         "slug": "plumber",
+                                     *         "name": "سباك",
+                                     *         "icon": "wrench",
+                                     *         "is_primary": true
+                                     *       }
+                                     *     ]
+                                     */
+                                    trades?: {
+                                        /** @example 019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c01 */
+                                        id?: string;
+                                        /** @example plumber */
+                                        slug?: string;
+                                        /** @example سباك */
+                                        name?: string;
+                                        /** @example wrench */
+                                        icon?: string;
+                                        /** @example true */
+                                        is_primary?: boolean;
+                                    }[];
+                                    /**
+                                     * @example [
+                                     *       {
+                                     *         "id": "019ac3a0-11ab-7002-9a10-1b2c3d4e5f61",
+                                     *         "label": "تغيير خلاط",
+                                     *         "price_from": {
+                                     *           "amount": "150.00",
+                                     *           "currency": "EGP"
+                                     *         },
+                                     *         "price_to": {
+                                     *           "amount": "250.00",
+                                     *           "currency": "EGP"
+                                     *         },
+                                     *         "unit": "job"
+                                     *       },
+                                     *       {
+                                     *         "id": "019ac3a0-11ab-7001-9a10-1b2c3d4e5f60",
+                                     *         "label": "المعاينة",
+                                     *         "price_from": {
+                                     *           "amount": "100.00",
+                                     *           "currency": "EGP"
+                                     *         },
+                                     *         "price_to": null,
+                                     *         "unit": "visit"
+                                     *       }
+                                     *     ]
+                                     */
+                                    prices?: {
+                                        /** @example 019ac3a0-11ab-7002-9a10-1b2c3d4e5f61 */
+                                        id?: string;
+                                        /** @example تغيير خلاط */
+                                        label?: string;
+                                        price_from?: {
+                                            /** @example 150.00 */
+                                            amount?: string;
+                                            /** @example EGP */
+                                            currency?: string;
+                                        };
+                                        price_to?: {
+                                            /** @example 250.00 */
+                                            amount?: string;
+                                            /** @example EGP */
+                                            currency?: string;
+                                        };
+                                        /** @example job */
+                                        unit?: string;
+                                    }[];
+                                    district?: {
+                                        /** @example 019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c02 */
+                                        id?: string;
+                                        /** @example الحي الثاني */
+                                        name?: string;
+                                    };
+                                    location?: {
+                                        /** @example 30.371 */
+                                        lat?: number;
+                                        /** @example 30.509 */
+                                        lng?: number;
+                                        /** @example false */
+                                        exact?: boolean;
+                                    };
+                                    /** @example 10 */
+                                    service_radius_km?: number;
+                                    /** @example 12 */
+                                    years_experience?: number;
+                                    /** @example false */
+                                    is_available?: boolean;
                                     /** @example true */
                                     verified?: boolean;
+                                    rating?: {
+                                        /** @example 4.6 */
+                                        average?: string;
+                                        /** @example 23 */
+                                        count?: number;
+                                    };
+                                    /** @example 41 */
+                                    jobs_done?: number;
+                                    /**
+                                     * @example [
+                                     *       "verified",
+                                     *       "top_rated"
+                                     *     ]
+                                     */
+                                    badges?: string[];
+                                    avatar?: {
+                                        /** @example 019ac3a0-11ab-7003-9a10-1b2c3d4e5f62 */
+                                        id?: string;
+                                        /** @example https://media.awezeh.com/019ac3a0-11ab-7003-9a10-1b2c3d4e5f62/conversions/photo-thumb.webp */
+                                        thumb_url?: string;
+                                        /** @example https://media.awezeh.com/019ac3a0-11ab-7003-9a10-1b2c3d4e5f62/conversions/photo-large.webp */
+                                        large_url?: string;
+                                        /** @example 800 */
+                                        width?: number;
+                                        /** @example 800 */
+                                        height?: number;
+                                        /** @example false */
+                                        processing?: boolean;
+                                    };
+                                    /**
+                                     * @example [
+                                     *       {
+                                     *         "id": "019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e",
+                                     *         "thumb_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e/conversions/photo-thumb.webp",
+                                     *         "large_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e/conversions/photo-large.webp",
+                                     *         "width": 2560,
+                                     *         "height": 1920,
+                                     *         "processing": false
+                                     *       }
+                                     *     ]
+                                     */
+                                    work_photos?: {
+                                        /** @example 019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e */
+                                        id?: string;
+                                        /** @example https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e/conversions/photo-thumb.webp */
+                                        thumb_url?: string;
+                                        /** @example https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e/conversions/photo-large.webp */
+                                        large_url?: string;
+                                        /** @example 2560 */
+                                        width?: number;
+                                        /** @example 1920 */
+                                        height?: number;
+                                        /** @example false */
+                                        processing?: boolean;
+                                    }[];
+                                    /** @example 2026-11-20 */
+                                    member_since?: string;
+                                    /** @example 2026-12-04T09:00:00Z */
+                                    published_at?: string;
                                 }[];
                             };
                             places?: {
-                                /** @example 0 */
+                                /** @example 1 */
                                 total?: number;
-                                /** @example [] */
-                                items?: unknown[];
+                                /**
+                                 * @example [
+                                 *       {
+                                 *         "id": "019ac3b0-22bb-7c33-9d44-0e55f66a7b8c",
+                                 *         "is_favorite": false,
+                                 *         "owner_id": "019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c79",
+                                 *         "name": "صيدلية الشفاء",
+                                 *         "description": "صيدلية ومستلزمات طبية، توصيل لكل مناطق المدينة.",
+                                 *         "category": {
+                                 *           "id": "019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c02",
+                                 *           "slug": "pharmacies",
+                                 *           "name": "صيدليات",
+                                 *           "icon": "pill",
+                                 *           "parent": {
+                                 *             "id": "019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c00",
+                                 *             "slug": "health",
+                                 *             "name": "صحة"
+                                 *           }
+                                 *         },
+                                 *         "district": {
+                                 *           "id": "019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c01",
+                                 *           "name": "الحي الثاني"
+                                 *         },
+                                 *         "address_note": "بجوار البنك الأهلي",
+                                 *         "location": {
+                                 *           "lat": 30.37051,
+                                 *           "lng": 30.50853,
+                                 *           "exact": true
+                                 *         },
+                                 *         "phone": "+20482601234",
+                                 *         "whatsapp": "+201012345678",
+                                 *         "whatsapp_url": "https://wa.me/201012345678",
+                                 *         "delivers": true,
+                                 *         "logo": {
+                                 *           "id": "019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e",
+                                 *           "thumb_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e/conversions/photo-thumb.webp",
+                                 *           "large_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e/conversions/photo-large.webp",
+                                 *           "width": 1600,
+                                 *           "height": 1200,
+                                 *           "processing": false
+                                 *         },
+                                 *         "cover": {
+                                 *           "id": "019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d90",
+                                 *           "thumb_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d90/conversions/photo-thumb.webp",
+                                 *           "large_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d90/conversions/photo-large.webp",
+                                 *           "width": 1600,
+                                 *           "height": 1200,
+                                 *           "processing": false
+                                 *         },
+                                 *         "photos": [
+                                 *           {
+                                 *             "id": "019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d91",
+                                 *             "thumb_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d91/conversions/photo-thumb.webp",
+                                 *             "large_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d91/conversions/photo-large.webp",
+                                 *             "width": 1600,
+                                 *             "height": 1200,
+                                 *             "processing": false
+                                 *           }
+                                 *         ],
+                                 *         "opening": {
+                                 *           "is_open": true,
+                                 *           "always_open": false,
+                                 *           "open_until": "2026-12-04T21:00:00Z",
+                                 *           "opens_at_next": null,
+                                 *           "label": "يقفل 11:00 م"
+                                 *         },
+                                 *         "hours": [
+                                 *           {
+                                 *             "weekday": 0,
+                                 *             "opens_at": "09:00",
+                                 *             "closes_at": "23:00"
+                                 *           }
+                                 *         ],
+                                 *         "has_offers": true,
+                                 *         "claimable": false,
+                                 *         "published_at": "2026-12-01T09:00:00Z"
+                                 *       }
+                                 *     ]
+                                 */
+                                items?: {
+                                    /** @example 019ac3b0-22bb-7c33-9d44-0e55f66a7b8c */
+                                    id?: string;
+                                    /** @example false */
+                                    is_favorite?: boolean;
+                                    /** @example 019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c79 */
+                                    owner_id?: string;
+                                    /** @example صيدلية الشفاء */
+                                    name?: string;
+                                    /** @example صيدلية ومستلزمات طبية، توصيل لكل مناطق المدينة. */
+                                    description?: string;
+                                    category?: {
+                                        /** @example 019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c02 */
+                                        id?: string;
+                                        /** @example pharmacies */
+                                        slug?: string;
+                                        /** @example صيدليات */
+                                        name?: string;
+                                        /** @example pill */
+                                        icon?: string;
+                                        parent?: {
+                                            /** @example 019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c00 */
+                                            id?: string;
+                                            /** @example health */
+                                            slug?: string;
+                                            /** @example صحة */
+                                            name?: string;
+                                        };
+                                    };
+                                    district?: {
+                                        /** @example 019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c01 */
+                                        id?: string;
+                                        /** @example الحي الثاني */
+                                        name?: string;
+                                    };
+                                    /** @example بجوار البنك الأهلي */
+                                    address_note?: string;
+                                    location?: {
+                                        /** @example 30.37051 */
+                                        lat?: number;
+                                        /** @example 30.50853 */
+                                        lng?: number;
+                                        /** @example true */
+                                        exact?: boolean;
+                                    };
+                                    /** @example +20482601234 */
+                                    phone?: string;
+                                    /** @example +201012345678 */
+                                    whatsapp?: string;
+                                    /** @example https://wa.me/201012345678 */
+                                    whatsapp_url?: string;
+                                    /** @example true */
+                                    delivers?: boolean;
+                                    logo?: {
+                                        /** @example 019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e */
+                                        id?: string;
+                                        /** @example https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e/conversions/photo-thumb.webp */
+                                        thumb_url?: string;
+                                        /** @example https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e/conversions/photo-large.webp */
+                                        large_url?: string;
+                                        /** @example 1600 */
+                                        width?: number;
+                                        /** @example 1200 */
+                                        height?: number;
+                                        /** @example false */
+                                        processing?: boolean;
+                                    };
+                                    cover?: {
+                                        /** @example 019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d90 */
+                                        id?: string;
+                                        /** @example https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d90/conversions/photo-thumb.webp */
+                                        thumb_url?: string;
+                                        /** @example https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d90/conversions/photo-large.webp */
+                                        large_url?: string;
+                                        /** @example 1600 */
+                                        width?: number;
+                                        /** @example 1200 */
+                                        height?: number;
+                                        /** @example false */
+                                        processing?: boolean;
+                                    };
+                                    /**
+                                     * @example [
+                                     *       {
+                                     *         "id": "019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d91",
+                                     *         "thumb_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d91/conversions/photo-thumb.webp",
+                                     *         "large_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d91/conversions/photo-large.webp",
+                                     *         "width": 1600,
+                                     *         "height": 1200,
+                                     *         "processing": false
+                                     *       }
+                                     *     ]
+                                     */
+                                    photos?: {
+                                        /** @example 019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d91 */
+                                        id?: string;
+                                        /** @example https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d91/conversions/photo-thumb.webp */
+                                        thumb_url?: string;
+                                        /** @example https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d91/conversions/photo-large.webp */
+                                        large_url?: string;
+                                        /** @example 1600 */
+                                        width?: number;
+                                        /** @example 1200 */
+                                        height?: number;
+                                        /** @example false */
+                                        processing?: boolean;
+                                    }[];
+                                    opening?: {
+                                        /** @example true */
+                                        is_open?: boolean;
+                                        /** @example false */
+                                        always_open?: boolean;
+                                        /** @example 2026-12-04T21:00:00Z */
+                                        open_until?: string;
+                                        /** @example null */
+                                        opens_at_next?: string | null;
+                                        /** @example يقفل 11:00 م */
+                                        label?: string;
+                                    };
+                                    /**
+                                     * @example [
+                                     *       {
+                                     *         "weekday": 0,
+                                     *         "opens_at": "09:00",
+                                     *         "closes_at": "23:00"
+                                     *       }
+                                     *     ]
+                                     */
+                                    hours?: {
+                                        /** @example 0 */
+                                        weekday?: number;
+                                        /** @example 09:00 */
+                                        opens_at?: string;
+                                        /** @example 23:00 */
+                                        closes_at?: string;
+                                    }[];
+                                    /** @example true */
+                                    has_offers?: boolean;
+                                    /** @example false */
+                                    claimable?: boolean;
+                                    /** @example 2026-12-01T09:00:00Z */
+                                    published_at?: string;
+                                }[];
                             };
                             used_items?: {
-                                /** @example 0 */
+                                /** @example 1 */
                                 total?: number;
-                                /** @example [] */
-                                items?: unknown[];
+                                /**
+                                 * @example [
+                                 *       {
+                                 *         "id": "019ac4c0-33cc-7d44-8e55-1f66a77b8c9d",
+                                 *         "is_favorite": false,
+                                 *         "category": "appliances",
+                                 *         "title": "غسالة توشيبا 7 كيلو",
+                                 *         "description": "مستعملة سنتين، شغالة كويس ومعاها الضمان.",
+                                 *         "price": {
+                                 *           "amount": "4500.00",
+                                 *           "currency": "EGP"
+                                 *         },
+                                 *         "negotiable": true,
+                                 *         "condition": "good",
+                                 *         "district": {
+                                 *           "id": "019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c01",
+                                 *           "name": "الحي الثاني"
+                                 *         },
+                                 *         "location": {
+                                 *           "lat": 30.371,
+                                 *           "lng": 30.509,
+                                 *           "exact": false
+                                 *         },
+                                 *         "views_count": 12,
+                                 *         "published_at": "2026-12-06T09:00:00Z",
+                                 *         "photos": [
+                                 *           {
+                                 *             "id": "019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e",
+                                 *             "thumb_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e/conversions/photo-thumb.webp",
+                                 *             "large_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e/conversions/photo-large.webp",
+                                 *             "width": 1600,
+                                 *             "height": 1200,
+                                 *             "processing": false
+                                 *           }
+                                 *         ],
+                                 *         "seller": {
+                                 *           "id": "019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c7a",
+                                 *           "name": "منى إبراهيم",
+                                 *           "avatar_url": null,
+                                 *           "member_since": "2026-11-20",
+                                 *           "has_confirmed_phone": true
+                                 *         }
+                                 *       }
+                                 *     ]
+                                 */
+                                items?: {
+                                    /** @example 019ac4c0-33cc-7d44-8e55-1f66a77b8c9d */
+                                    id?: string;
+                                    /** @example false */
+                                    is_favorite?: boolean;
+                                    /** @example appliances */
+                                    category?: string;
+                                    /** @example غسالة توشيبا 7 كيلو */
+                                    title?: string;
+                                    /** @example مستعملة سنتين، شغالة كويس ومعاها الضمان. */
+                                    description?: string;
+                                    price?: {
+                                        /** @example 4500.00 */
+                                        amount?: string;
+                                        /** @example EGP */
+                                        currency?: string;
+                                    };
+                                    /** @example true */
+                                    negotiable?: boolean;
+                                    /** @example good */
+                                    condition?: string;
+                                    district?: {
+                                        /** @example 019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c01 */
+                                        id?: string;
+                                        /** @example الحي الثاني */
+                                        name?: string;
+                                    };
+                                    location?: {
+                                        /** @example 30.371 */
+                                        lat?: number;
+                                        /** @example 30.509 */
+                                        lng?: number;
+                                        /** @example false */
+                                        exact?: boolean;
+                                    };
+                                    /** @example 12 */
+                                    views_count?: number;
+                                    /** @example 2026-12-06T09:00:00Z */
+                                    published_at?: string;
+                                    /**
+                                     * @example [
+                                     *       {
+                                     *         "id": "019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e",
+                                     *         "thumb_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e/conversions/photo-thumb.webp",
+                                     *         "large_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e/conversions/photo-large.webp",
+                                     *         "width": 1600,
+                                     *         "height": 1200,
+                                     *         "processing": false
+                                     *       }
+                                     *     ]
+                                     */
+                                    photos?: {
+                                        /** @example 019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e */
+                                        id?: string;
+                                        /** @example https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e/conversions/photo-thumb.webp */
+                                        thumb_url?: string;
+                                        /** @example https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e/conversions/photo-large.webp */
+                                        large_url?: string;
+                                        /** @example 1600 */
+                                        width?: number;
+                                        /** @example 1200 */
+                                        height?: number;
+                                        /** @example false */
+                                        processing?: boolean;
+                                    }[];
+                                    seller?: {
+                                        /** @example 019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c7a */
+                                        id?: string;
+                                        /** @example منى إبراهيم */
+                                        name?: string;
+                                        /** @example null */
+                                        avatar_url?: string | null;
+                                        /** @example 2026-11-20 */
+                                        member_since?: string;
+                                        /** @example true */
+                                        has_confirmed_phone?: boolean;
+                                    };
+                                }[];
                             };
                         };
                     } | {

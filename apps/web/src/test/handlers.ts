@@ -3,6 +3,7 @@ import { http, HttpResponse, type HttpHandler } from 'msw';
 
 import { type BrowseWorld, browseHandlers, newBrowseWorld } from './browse-handlers.ts';
 import { account, apiError, appConfig, errors, notificationPreferences, phone, pixel } from './fixtures.ts';
+import { type PublishWorld, newPublishWorld, publishHandlers } from './publish-handlers.ts';
 
 /** The token the mocked API knows. Anything else is a guest. */
 export const knownToken = 'e2e-known-token';
@@ -25,6 +26,8 @@ export interface World {
   deleted: boolean;
   /** Favorites, blocks, reports and viewings (W3). */
   browse: BrowseWorld;
+  /** The owner's listings, claims, profile and uploads (W4). */
+  publish: PublishWorld;
 }
 
 export function newWorld(): World {
@@ -37,6 +40,7 @@ export function newWorld(): World {
     confirmationSeconds: 600,
     deleted: false,
     browse: newBrowseWorld(),
+    publish: newPublishWorld(),
   };
 }
 
@@ -228,6 +232,13 @@ export function apiHandlers(
 
       return HttpResponse.json({ data: state.preferences });
     }),
+
+    ...publishHandlers(
+      prefix,
+      signedIn,
+      () => world().account.needs_phone === true,
+      () => world().publish,
+    ),
 
     ...browseHandlers(
       prefix,

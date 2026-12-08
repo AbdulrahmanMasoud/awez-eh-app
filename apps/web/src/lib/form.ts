@@ -50,3 +50,35 @@ export function setApiErrors<Values extends FieldValues>(
 
   return placed;
 }
+
+/**
+ * Puts every message of the API's `errors` on a field of the form: `lat` on the map's field,
+ * `prices.0.label` on its row, and what has no field of its own is given back to be shown above
+ * the button. Returns those leftover messages.
+ */
+export function spreadApiErrors<Values extends FieldValues>(
+  error: ApiError,
+  setError: UseFormSetError<Values>,
+  fields: readonly string[],
+  aliases: Readonly<Record<string, string>> = {},
+): string[] {
+  const leftover: string[] = [];
+
+  for (const [field, messages] of Object.entries(error.errors)) {
+    const message = messages[0];
+
+    if (message === undefined) {
+      continue;
+    }
+
+    const name = aliases[field] ?? aliases[field.split('.')[0] ?? field] ?? field;
+
+    if (fields.includes(name) || fields.includes(name.split('.')[0] ?? name)) {
+      setError(name as Path<Values>, { type: 'api', message });
+    } else {
+      leftover.push(message);
+    }
+  }
+
+  return leftover;
+}

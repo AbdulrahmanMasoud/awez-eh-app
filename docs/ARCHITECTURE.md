@@ -16,19 +16,19 @@ Both apps use the same packages: the generated API client and hooks, the strings
 
 | Package | What | Used by |
 | --- | --- | --- |
-| `@awez/api` | `schema.d.ts` generated from the backend's OpenAPI file; a typed fetch client (`openapi-fetch`) whose base URL and auth are injected by the app; `ApiError` from `{message, code, errors}`; query keys and TanStack Query hooks per endpoint group | web, mobile |
-| `@awez/i18n` | `ar` and `en` dictionaries, typed keys, plural rules; Arabic is the default | web, mobile |
+| `@awez/api` | `schema.d.ts` generated from the backend's OpenAPI file; a typed fetch client (`openapi-fetch`) whose base URL and auth are injected by the app; `ApiError` from `{message, code, errors}`; query keys; TanStack Query hooks per endpoint group in `@awez/api/react`, apart, so a server-drawn page does not ship them | web, mobile |
+| `@awez/i18n` | `ar` and `en` dictionaries, typed keys, plural rules, a translator with no dependency (`@awez/i18n/react` gives it to components); Arabic is the default | web, mobile |
 | `@awez/tokens` | brand colors, spacing, radii, type scale; exports TS values and a CSS file of variables for Tailwind | web, mobile |
 | `@awez/logic` | money formatting from minor units, Cairo dates and relative times, Egyptian phone formatting, opening-hours display, Zod schemas for every form (mirroring the backend's Form Requests) | web, mobile |
-| `@awez/config` | tsconfig, lint and Vitest presets | all |
+| `@awez/config` | tsconfig and the lint rules of the brand (no left/right utilities, no literal text, no hex colours) | all |
 
 ## 3. The web app
 
 - **Routes** (Arabic UI, Latin paths): `/` home; `/search`; `/real-estate`, `/real-estate/[id]`; `/services`, `/services/[id]`; `/places`, `/places/[id]`; `/used`, `/used/[id]`; `/requests/new`, `/requests/[id]`, `/requests/for-me`; `/urgent`; `/bookings`, `/bookings/[id]`; `/me` and its pages (listings, favorites, notifications, settings, provider profile, place management); `/sign-in`; area and district index pages for search engines (`/real-estate/[district]`, …).
 - **Public pages** are Server Components fetching the API anonymously, with `generateMetadata` for titles and Open Graph images (the API's photos). The backend's own share pages (`/p/{id}` …, backend task 020) redirect here once the site is live.
-- **Signed-in screens** are client components using `@awez/api` hooks through `/api/proxy/[...path]`, a route handler that forwards method, query, JSON or multipart body, `Accept-Language` and `X-Request-Id`, and adds `Authorization: Bearer <token>` from the cookie. It refuses paths outside `/api/v1`.
+- **Signed-in screens** are client components using `@awez/api` hooks through `/api/proxy/[...path]`, a route handler that forwards method, query, JSON or multipart body, `Accept-Language` and `X-Request-Id`, and adds `Authorization: Bearer <token>` from the cookie. It refuses paths outside `/api/v1`, the API's own sign-in endpoints (their answer carries the token) and writes asked by another site; it forwards none of the browser's cookies, and a 401 from the API clears the session cookie. Only these screens load the query cache (`ApiProvider`).
 - **Sign-in:** Google Identity Services gives an ID token in the browser; it is posted to `/api/auth/google`, which calls the API and sets the cookie. Locally `/api/auth/fake` (only when `NODE_ENV !== 'production'` and the backend has the fake driver). Sign-out deletes the API token and the cookie.
-- **PWA:** Serwist service worker: app shell and fonts precached, API GETs network-first with a short cache for lists, images cache-first; a manifest with Arabic name and brand icons; web push through Firebase messaging, the token registered with `PUT /me/device-token` (`platform: web`).
+- **PWA:** Serwist service worker (built by webpack, DECISIONS 12): app shell and fonts precached, a plain `/offline` document for a page it cannot fetch, `/api/*` never kept until the lists come (W7: API GETs network-first with a short cache for lists), images cache-first; a manifest with Arabic name and brand icons; web push through Firebase messaging, the token registered with `PUT /me/device-token` (`platform: web`).
 
 ## 4. The mobile app (later)
 
@@ -38,3 +38,11 @@ Expo Router, the same packages, the token in `expo-secure-store`, native Google 
 
 - The OpenAPI file comes from the backend's Scribe (`/docs.openapi` locally). `pnpm api:generate` fetches it and writes `packages/api/src/schema.d.ts`, committed.
 - When the client needs something the API lacks, the change is made in the backend repository by its own rules (a small PR there), never worked around in the client. `docs/BACKEND_REQUESTS.md` lists what was asked and where it landed.
+
+## 6. Checks
+
+- `pnpm check`: Prettier, ESLint (with the brand's rules from `@awez/config`), TypeScript in every package, Vitest (packages in Node; `apps/web` components in jsdom with the API mocked by MSW), and `scripts/check-architecture.mjs` (packages never import apps, Next.js or React DOM; apps use packages through their exports; the API types are the generated file).
+- `pnpm test:e2e`: Playwright against the production build, whose API is `apps/web/e2e/mock-api.ts`, a small server answering from the same MSW handlers and fixtures. It checks the flows, axe (no serious or critical violation), the first-load JavaScript budget and the offline fallback, at 390 px and 1280 px.
+- `pnpm e2e:live`: the smaller suite against the real backend on `localhost:8020`.
+- CI (`.github/workflows/ci.yml`) runs the gate, the build, the end-to-end suite, and builds the Docker image and starts it.
+

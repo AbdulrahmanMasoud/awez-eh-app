@@ -1,0 +1,38 @@
+{
+  "name": "@awez/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --port 3020",
+    "build": "next build --webpack",
+    "start": "next start --port 3020",
+    "typecheck": "tsc --noEmit",
+    "test:e2e": "playwright test",
+    "e2e:live": "playwright test --config playwright.live.config.ts"
+  },
+  "dependencies": {
+    "@awez/api": "workspace:*",
+    "@awez/i18n": "workspace:*",
+    "@awez/logic": "workspace:*",
+    "@awez/tokens": "workspace:*",
+    "@serwist/next": "^9.6.0",
+    "@tanstack/react-query": "^5.108.6",
+    "lucide-react": "^1.88.0",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "serwist": "^9.6.0"
+  },
+  "devDependencies": {
+    "@awez/config": "workspace:*",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "msw": "^3.0.9",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^4.3.5"
+  }
+}

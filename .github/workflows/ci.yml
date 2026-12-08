@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: pnpm check, build and e2e
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: The gate (format, lint, types, unit tests, architecture)
+        run: pnpm check
+      - name: Production build
+        run: pnpm build
+      - name: Install the test browser
+        run: pnpm --filter @awez/web exec playwright install --with-deps chromium
+      - name: End-to-end suite (API mocked)
+        run: pnpm test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: |
+            apps/web/playwright-report
+            apps/web/test-results
+          retention-days: 7
+
+  image:
+    name: Docker image builds
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build --build-arg AWEZ_REVISION=${{ github.sha }} -t awez-eh-app:ci .
+      - name: The container answers as a non-root user
+        run: |
+          docker run -d --name web -p 3000:3000 awez-eh-app:ci
+          for attempt in $(seq 1 30); do
+            curl -fsS http://localhost:3000/manifest.webmanifest > /dev/null && break
+            sleep 1
+          done
+          curl -fsS http://localhost:3000/manifest.webmanifest > /dev/null
+          test "$(docker exec web id -u)" != "0"

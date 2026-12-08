@@ -5,6 +5,7 @@ import { useI18n } from '@awez/i18n/react';
 import { formatPhone } from '@awez/logic';
 import {
   Bell,
+  CalendarDays,
   ChevronLeft,
   ClipboardList,
   Heart,
@@ -106,6 +107,7 @@ export function AccountPanel(): ReactNode {
             <MenuLink href="/me/profile" icon={UserRoundPen} label={t('account.menuProfile')} />
             <MenuLink href="/me/listings" icon={LayoutList} label={t('account.menuListings')} />
             <MenuLink href="/requests?tab=mine" icon={ClipboardList} label={t('account.menuRequests')} />
+            <MenuLink href="/bookings" icon={CalendarDays} label={t('account.menuBookings')} />
             <MenuLink href="/me/provider" icon={Wrench} label={t('account.menuProvider')} />
             <MenuLink href="/me/settings/notifications" icon={Bell} label={t('account.menuNotifications')} />
             <MenuLink href="/me/favorites" icon={Heart} label={t('account.menuFavorites')} />

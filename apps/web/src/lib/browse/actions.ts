@@ -5,6 +5,7 @@ import {
   type ShareData,
   type Suggestion,
   type ViewingBody,
+  type VisitBody,
   dataOf,
 } from '@awez/api';
 
@@ -78,11 +79,27 @@ export async function blockAccount(locale: string, userId: string): Promise<void
   });
 }
 
-export async function requestViewing(locale: string, propertyId: string, body: ViewingBody): Promise<void> {
-  await browserApi(() => locale).POST('/api/v1/properties/{property_id}/viewings', {
-    params: { path: { property_id: propertyId, property: propertyId } },
-    body,
-  });
+/** A booking's id, to follow it from "my bookings". */
+export interface BookingCreated {
+  readonly id?: string;
+}
+
+export async function requestViewing(locale: string, propertyId: string, body: ViewingBody): Promise<BookingCreated> {
+  return dataOf(
+    await browserApi(() => locale).POST('/api/v1/properties/{property_id}/viewings', {
+      params: { path: { property_id: propertyId, property: propertyId } },
+      body,
+    }),
+  );
+}
+
+export async function bookVisit(locale: string, providerId: string, body: VisitBody): Promise<BookingCreated> {
+  return dataOf(
+    await browserApi(() => locale).POST('/api/v1/providers/{provider_id}/bookings', {
+      params: { path: { provider_id: providerId, provider: providerId } },
+      body,
+    }),
+  );
 }
 
 export async function suggest(locale: string, term: string, signal: AbortSignal): Promise<readonly Suggestion[]> {

@@ -1024,6 +1024,8 @@ export const en = {
     notFound: 'This request does not exist or is not open to you.',
     guestTitle: 'Sign in to ask for a craftsman',
     guestBody: 'We send your request to the nearest available craftsmen, and you choose among their offers.',
+    off: 'This service is off right now. Try booking a time with a craftsman.',
+    phoneBody: 'Confirm your number before asking for a craftsman.',
   },
   providerMode: {
     title: 'Craftsman mode',

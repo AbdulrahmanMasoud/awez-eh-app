@@ -1,6 +1,7 @@
 import type { Account, NotificationPreferences } from '@awez/api';
 import { http, HttpResponse, type HttpHandler } from 'msw';
 
+import { type BookingWorld, bookingHandlers, newBookingWorld } from './booking-handlers.ts';
 import { type BrowseWorld, browseHandlers, newBrowseWorld } from './browse-handlers.ts';
 import { account, apiError, appConfig, errors, notificationPreferences, phone, pixel } from './fixtures.ts';
 import { type PublishWorld, newPublishWorld, publishHandlers } from './publish-handlers.ts';
@@ -31,6 +32,8 @@ export interface World {
   publish: PublishWorld;
   /** The account's requests and the others it reads (W5). */
   requests: RequestWorld;
+  /** Bookings, the urgent request, craftsman mode and reviews (W6). */
+  bookings: BookingWorld;
 }
 
 export function newWorld(): World {
@@ -45,6 +48,7 @@ export function newWorld(): World {
     browse: newBrowseWorld(),
     publish: newPublishWorld(),
     requests: newRequestWorld(),
+    bookings: newBookingWorld(),
   };
 }
 
@@ -242,6 +246,14 @@ export function apiHandlers(
       signedIn,
       () => world().account.needs_phone === true,
       () => world().requests,
+    ),
+
+    ...bookingHandlers(
+      prefix,
+      signedIn,
+      () => world().account.needs_phone === true,
+      () => world().bookings,
+      () => world().publish,
     ),
 
     ...publishHandlers(

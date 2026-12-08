@@ -9,6 +9,7 @@ import { createServer } from 'node:http';
 
 import { getResponse, http, HttpResponse, type HttpHandler } from 'msw';
 
+import { publishedProvider } from '../src/test/booking-fixtures.ts';
 import { errors, pixel } from '../src/test/fixtures.ts';
 import { type World, apiHandlers, confirmPhone, hasKnownToken, newWorld } from '../src/test/handlers.ts';
 
@@ -61,6 +62,9 @@ createServer(async (incoming, outgoing) => {
       browse?: { favoritesFull?: boolean; listsFail?: boolean };
       publish?: { uploadsFail?: boolean; listsFail?: boolean };
       requests?: { listsFail?: boolean; limit?: 'too_many_open_requests' | 'too_many_new_requests' | null };
+      bookings?: { listsFail?: boolean };
+      /** The account has a published craftsman profile (craftsman mode). */
+      publishedProvider?: boolean;
       account?: Partial<World['account']>;
       whatsappArrived?: boolean;
     };
@@ -79,6 +83,11 @@ createServer(async (incoming, outgoing) => {
     Object.assign(world.browse, control.browse ?? {});
     Object.assign(world.publish, control.publish ?? {});
     Object.assign(world.requests, control.requests ?? {});
+    Object.assign(world.bookings, control.bookings ?? {});
+
+    if (control.publishedProvider) {
+      world.publish.provider = structuredClone(publishedProvider);
+    }
 
     if (control.whatsappArrived) {
       confirmPhone(world);

@@ -176,6 +176,17 @@ test('search groups what it found and says so when it found nothing', async ({ p
   await expect(page.getByRole('heading', { name: `ملقيناش نتايج لـ "${nothingTerm}"` })).toBeVisible();
 });
 
+// The results come with the page, not streamed after it: they are its largest paint (LCP on a slow
+// phone, DECISIONS 114), and a streamed part shows only once scripts have run.
+test('search results are in the page itself, even without JavaScript', async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  const page = await context.newPage();
+
+  await page.goto('/search?q=%D8%B3%D8%A8%D8%A7%D9%83');
+  await expect(page.getByRole('heading', { name: 'عقارات (2)' })).toBeVisible();
+  await context.close();
+});
+
 test('near me explains first, then orders by distance from a rounded position', async ({ page, context }) => {
   await context.grantPermissions(['geolocation']);
   await context.setGeolocation({ latitude: 30.371234, longitude: 30.509876 });

@@ -187,7 +187,7 @@ test('the sitemap and robots name the public pages, and old addresses move to th
 }) => {
   const sitemap = await (await request.get('/sitemap.xml')).text();
 
-  expect(sitemap).toContain('<loc>http://localhost:3020/about</loc>');
+  expect(sitemap).toContain('<loc>http://localhost:3021/about</loc>');
   expect(sitemap).toMatch(/\/real-estate\/[0-9a-f-]{36}<\/loc>/);
 
   const robots = await (await request.get('/robots.txt')).text();

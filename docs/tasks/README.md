@@ -15,8 +15,8 @@ The owner and Claude (on claude.ai) plan the work here. Claude Code carries it o
 | 004 | W4 Publishing (BUILD_PLAN W4, [run](RUN-001-008.md))                   | done        | #4  |
 | 005 | W5 Requests (BUILD_PLAN W5, [run](RUN-001-008.md))                     | done        | #5  |
 | 006 | W6 Bookings, urgent and reviews (BUILD_PLAN W6, [run](RUN-001-008.md)) | done        | #6  |
-| 007 | W7 Notifications and PWA polish (BUILD_PLAN W7, [run](RUN-001-008.md)) | review      | #7  |
-| 008 | W8 Release (BUILD_PLAN W8, [run](RUN-001-008.md))                      | ready       |     |
+| 007 | W7 Notifications and PWA polish (BUILD_PLAN W7, [run](RUN-001-008.md)) | done        | #7  |
+| 008 | W8 Release (BUILD_PLAN W8, [run](RUN-001-008.md))                      | review      | #8  |
 
 Statuses: `planned`, `ready`, `in progress`, `review` (PR open, report written), `done` (merged), `dropped`.
 

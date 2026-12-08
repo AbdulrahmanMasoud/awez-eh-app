@@ -1,13 +1,12 @@
 import { createTranslator } from '@awez/i18n';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { type ReactNode, Suspense } from 'react';
+import type { ReactNode } from 'react';
 
 import { PlaceCard, PropertyCard, ProviderCard, UsedCard } from '@/components/browse/cards';
 import { NamedIcon } from '@/components/browse/named-icon';
 import { SearchBox } from '@/components/browse/search-box';
 import { ErrorState } from '@/components/error-state';
-import { Skeleton } from '@/components/skeleton';
 import { LinkButton } from '@/components/ui/button';
 import { type Area, areaNames, areas } from '@/lib/browse/areas';
 import type { SearchParams } from '@/lib/browse/filters';
@@ -42,19 +41,11 @@ export default async function SearchPage({ searchParams }: Props): Promise<React
     <div className="flex flex-col gap-4 p-4.5">
       <h1 className="text-2xl font-bold">{term ? t('search.resultsFor', { term }) : t('search.title')}</h1>
       <SearchBox term={term} />
+      {/* Not streamed behind a Suspense: the results are the page's largest paint, and on a slow
+          phone a streamed part waits for the scripts (DECISIONS 114). The form is a plain GET, so
+          the browser keeps the last page until this one comes. */}
       {term ? (
-        <Suspense
-          key={term}
-          fallback={
-            <div aria-busy="true" className="flex flex-col gap-3">
-              <span className="sr-only">{t('state.loading')}</span>
-              <Skeleton className="h-24 rounded-xl" />
-              <Skeleton className="h-24 rounded-xl" />
-            </div>
-          }
-        >
-          <Results term={term} />
-        </Suspense>
+        <Results term={term} />
       ) : (
         <>
           <p className="text-muted">{t('search.prompt')}</p>

@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from './zod';
 
 import { toWesternDigits } from './digits';
 import { normalizeEgyptianMobile } from './phone';

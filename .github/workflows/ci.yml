@@ -49,12 +49,24 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: docker build --build-arg AWEZ_REVISION=${{ github.sha }} -t awez-eh-app:ci .
-      - name: The container answers as a non-root user
+      - name: The container answers as a non-root user, with the security headers
         run: |
-          docker run -d --name web -p 3000:3000 awez-eh-app:ci
+          docker run -d --name web -p 3000:3000 \
+            -e AWEZ_API_URL=http://localhost:8020 -e AWEZ_SITE_URL=http://localhost:3000 awez-eh-app:ci
           for attempt in $(seq 1 30); do
             curl -fsS http://localhost:3000/manifest.webmanifest > /dev/null && break
             sleep 1
           done
-          curl -fsS http://localhost:3000/manifest.webmanifest > /dev/null
+          curl -fsS -D headers.txt http://localhost:3000/manifest.webmanifest > /dev/null
+          grep -qi '^x-content-type-options: nosniff' headers.txt
           test "$(docker exec web id -u)" != "0"
+      # docs/DEPLOY.md: without its addresses the container stops at once and says why.
+      - name: The container refuses to start without its addresses
+        run: |
+          set +e
+          timeout 60 docker run --rm awez-eh-app:ci > refused.txt 2>&1
+          code=$?
+          set -e
+          cat refused.txt
+          test "$code" -ne 0 && test "$code" -ne 124
+          grep -q 'AWEZ_API_URL is not set' refused.txt

@@ -51,12 +51,42 @@ export interface AreaSetup {
   readonly sorts: readonly string[];
   readonly districts: readonly Choice[];
   readonly labels: ReadonlyMap<string, string>;
-  readonly load: (query: ListState['query']) => Promise<Loaded<Rows<unknown>>>;
-  readonly card: (row: unknown, context: CardContext) => ReactNode;
-  readonly point: (row: unknown, locale: Locale) => Point | null;
+  /** One page of the list, each row already bound to its card and pin. */
+  readonly load: (query: ListState['query']) => Promise<Loaded<Rows<Entry>>>;
   /** Cards side by side (photos) or one under the other (rows). */
   readonly grid: boolean;
   readonly failure: { message: string; unreachable: boolean } | null;
+}
+
+/** A row of a list as the screen needs it: a key, its card, its pin on the map. */
+export interface Entry {
+  readonly key: string;
+  readonly card: (context: CardContext) => ReactNode;
+  readonly point: Point | null;
+}
+
+/** Binds each row of an answer to its area's card and pin, so the screen never sees the row's type. */
+function entries<Row extends { id?: string }>(
+  answer: Loaded<Rows<Row>>,
+  card: (row: Row, context: CardContext) => ReactNode,
+  point: (row: Row) => Point | null,
+): Loaded<Rows<Entry>> {
+  if (!answer.ok) {
+    return answer;
+  }
+
+  return {
+    ok: true,
+    value: {
+      ...answer.value,
+      // The API's ids are unique; the index only guards a row without one.
+      rows: answer.value.rows.map((row, index) => ({
+        key: row.id ?? String(index),
+        card: (context: CardContext) => card(row, context),
+        point: point(row),
+      })),
+    },
+  };
 }
 
 type Named = Parameters<typeof nameOf>[0];
@@ -119,13 +149,12 @@ export async function areaSetup(area: Area, locale: Locale): Promise<AreaSetup> 
         sorts: ['newest', 'price_asc', 'price_desc'],
         districts: choices(value.districts, locale),
         labels,
-        load: (query) => loadProperties(query as Parameters<typeof loadProperties>[0]),
-        card: (row, context) => <PropertyCard item={row as never} context={context} />,
-        point: (row, rowLocale) => {
-          const item = row as Parameters<typeof PropertyCard>[0]['item'];
-
-          return pointOf(item, 'real-estate', shortPrice(item.price, rowLocale), item.title ?? '');
-        },
+        load: async (query) =>
+          entries(
+            await loadProperties(query as Parameters<typeof loadProperties>[0]),
+            (item, context) => <PropertyCard item={item} context={context} />,
+            (item) => pointOf(item, 'real-estate', shortPrice(item.price, locale), item.title ?? ''),
+          ),
         grid: true,
         failure: options.ok ? null : options.failure,
       };
@@ -155,13 +184,12 @@ export async function areaSetup(area: Area, locale: Locale): Promise<AreaSetup> 
         sorts: ['rating', 'jobs_done', 'newest'],
         districts: choices(value.districts, locale),
         labels: new Map(),
-        load: (query) => loadProviders(query as Parameters<typeof loadProviders>[0]),
-        card: (row, context) => <ProviderCard item={row as never} context={context} />,
-        point: (row) => {
-          const item = row as Parameters<typeof ProviderCard>[0]['item'];
-
-          return pointOf(item, 'services', item.display_name ?? '', item.display_name ?? '');
-        },
+        load: async (query) =>
+          entries(
+            await loadProviders(query as Parameters<typeof loadProviders>[0]),
+            (item, context) => <ProviderCard item={item} context={context} />,
+            (item) => pointOf(item, 'services', item.display_name ?? '', item.display_name ?? ''),
+          ),
         grid: false,
         failure: options.ok ? null : options.failure,
       };
@@ -191,13 +219,12 @@ export async function areaSetup(area: Area, locale: Locale): Promise<AreaSetup> 
         sorts: ['newest', 'name'],
         districts: choices(value.districts, locale),
         labels: new Map(),
-        load: (query) => loadPlaces(query as Parameters<typeof loadPlaces>[0]),
-        card: (row, context) => <PlaceCard item={row as never} context={context} />,
-        point: (row) => {
-          const item = row as Parameters<typeof PlaceCard>[0]['item'];
-
-          return pointOf(item, 'places', item.name ?? '', item.name ?? '');
-        },
+        load: async (query) =>
+          entries(
+            await loadPlaces(query as Parameters<typeof loadPlaces>[0]),
+            (item, context) => <PlaceCard item={item} context={context} />,
+            (item) => pointOf(item, 'places', item.name ?? '', item.name ?? ''),
+          ),
         grid: false,
         failure: options.ok ? null : options.failure,
       };
@@ -220,13 +247,12 @@ export async function areaSetup(area: Area, locale: Locale): Promise<AreaSetup> 
         sorts: ['newest', 'price_asc', 'price_desc'],
         districts: choices(value.districts, locale),
         labels: labelsOf([...(value.categories ?? []), ...(value.conditions ?? [])], locale),
-        load: (query) => loadUsedItems(query as Parameters<typeof loadUsedItems>[0]),
-        card: (row, context) => <UsedCard item={row as never} context={context} />,
-        point: (row, rowLocale) => {
-          const item = row as Parameters<typeof UsedCard>[0]['item'];
-
-          return pointOf(item, 'used', shortPrice(item.price, rowLocale), item.title ?? '');
-        },
+        load: async (query) =>
+          entries(
+            await loadUsedItems(query as Parameters<typeof loadUsedItems>[0]),
+            (item, context) => <UsedCard item={item} context={context} />,
+            (item) => pointOf(item, 'used', shortPrice(item.price, locale), item.title ?? ''),
+          ),
         grid: true,
         failure: options.ok ? null : options.failure,
       };

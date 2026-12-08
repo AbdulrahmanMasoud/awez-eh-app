@@ -75,7 +75,7 @@ export function AccountPanel(): ReactNode {
               label={t('account.photoOf', { name: account.name ?? '' })}
             />
             <div className="flex min-w-0 flex-col items-start gap-1">
-              <p className="truncate text-lg font-bold">{account.name}</p>
+              <p className="max-w-full truncate text-lg font-bold">{account.name}</p>
               {account.needs_phone === false && account.phone ? (
                 <>
                   <p dir="ltr" className="text-muted">
@@ -86,7 +86,7 @@ export function AccountPanel(): ReactNode {
                   </span>
                 </>
               ) : (
-                <p className="truncate text-muted">{account.email}</p>
+                <p className="max-w-full truncate text-muted">{account.email}</p>
               )}
             </div>
           </div>

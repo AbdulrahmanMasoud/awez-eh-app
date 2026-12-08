@@ -301,17 +301,16 @@ async function Results({ area, state, setup, locale, signedIn, path }: ListScree
   }
 
   const context = { locale, signedIn, labels: setup.labels };
-  const points = rows.map((row) => setup.point(row, locale)).filter((point): point is Point => point !== null);
+  const points = rows.map((row) => row.point).filter((point): point is Point => point !== null);
 
   return (
     <section aria-label={areas[area].path} className="flex flex-col gap-3 px-4.5 pt-4">
       {hint ? <p className="text-sm text-muted">{hint}</p> : null}
       {state.view === 'map' ? <MapIsland points={points} /> : null}
       <ul className={`grid gap-3 ${setup.grid ? 'grid-cols-2' : ''}`}>
-        {rows.map((row, index) => (
-          // The API's ids are unique; the index only guards a row without one.
-          <li key={(row as { id?: string }).id ?? index} className="flex flex-col">
-            {setup.card(row, context)}
+        {rows.map((row) => (
+          <li key={row.key} className="flex flex-col">
+            {row.card(context)}
           </li>
         ))}
       </ul>

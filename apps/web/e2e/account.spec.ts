@@ -263,6 +263,24 @@ test('deleting the account asks first, then clears the session', async ({ page, 
   await expect(page.getByRole('heading', { name: 'سجّل دخولك' })).toBeVisible();
 });
 
+test('a long name and email stay inside a phone screen, so the delete sheet does too', async ({ page, context }) => {
+  await signIn(context);
+  await apiControl({
+    account: {
+      name: 'resident-with-a-very-long-unbroken-name',
+      email: 'resident-with-a-very-long-address@example.com',
+    },
+  });
+  await page.goto('/me');
+
+  const width = () => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+
+  expect(await width()).toBeLessThanOrEqual(0);
+  await page.getByRole('button', { name: 'حذف الحساب' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'احذف' }).click({ timeout: 5000 });
+  await expect(page).toHaveURL(/localhost:3021\/$/);
+});
+
 test('the API refusing to delete keeps the account', async ({ page, context }) => {
   await apiControl({ account: { name: 'مدير النظام' } });
   await signIn(context);

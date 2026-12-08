@@ -209,7 +209,9 @@ function ProviderForm({
   const schema = useMemo(() => providerSchema(limits), [limits]);
   const opened = provider === undefined ? emptyValues : providerValues(provider);
   const [avatar, setAvatar] = useState<PhotoSlot[]>(() =>
-    provider?.avatar ? [{ key: 'current', preview: provider.avatar, state: 'ready', progress: 100, fresh: false }] : [],
+    provider?.avatar?.thumb_url
+      ? [{ key: 'current', preview: provider.avatar.thumb_url, state: 'ready', progress: 100, fresh: false }]
+      : [],
   );
   const [work, setWork] = useState<PhotoSlot[]>(() => slotsOf((provider?.work_photos ?? []) as Photo[]));
   const [leftover, setLeftover] = useState<string[]>([]);

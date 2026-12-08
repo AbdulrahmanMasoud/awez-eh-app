@@ -24,6 +24,7 @@ import { FormSkeleton, SendProblem } from '@/components/publish/kit';
 import { Skeleton } from '@/components/skeleton';
 import { Button, LinkButton } from '@/components/ui/button';
 import { ErrorNote, StatusNote } from '@/components/ui/notice';
+import { Picture } from '@/components/ui/picture';
 import { TextField } from '@/components/ui/text-field';
 import { spreadApiErrors, zodResolver } from '@/lib/form';
 import { announce } from '@/lib/toast';
@@ -250,6 +251,23 @@ function JobCard({ job, now }: { job: UrgentJob; now: Date }): ReactNode {
         ) : null}
       </div>
       {job.note ? <p className="leading-relaxed whitespace-pre-line">{job.note}</p> : null}
+      {job.photos && job.photos.length > 0 ? (
+        <div className="flex gap-2 overflow-x-auto [scrollbar-width:none]">
+          {job.photos.map((photo, index) =>
+            photo.thumb_url ? (
+              <a key={photo.id ?? index} href={photo.large_url ?? photo.thumb_url} className="shrink-0">
+                <Picture
+                  src={photo.thumb_url}
+                  alt={t('requests.photoOf', { index: formatNumber(index + 1, lang) })}
+                  width={120}
+                  height={90}
+                  className="h-22 w-30 rounded-lg object-cover"
+                />
+              </a>
+            ) : null,
+          )}
+        </div>
+      ) : null}
       <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
         {typeof job.distance_m === 'number' ? (
           <span className="inline-flex items-center gap-1">

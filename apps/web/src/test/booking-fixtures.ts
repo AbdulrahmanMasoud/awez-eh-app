@@ -1,4 +1,4 @@
-import type { MyProvider, UrgentStats } from '@awez/api';
+import type { Booking, MyProvider, Review, UrgentJob, UrgentOffer, UrgentRequest, UrgentStats } from '@awez/api';
 
 import { brokeredProperty, provider, servicesOptions } from './browse-fixtures.ts';
 import { newProvider } from './publish-fixtures.ts';
@@ -31,6 +31,18 @@ export const platform = {
 
 const plumber = { id: servicesOptions.trades[0]?.id ?? '', name: servicesOptions.trades[0]?.name_ar ?? '' };
 
+/** The first step of every booking: the resident asked. */
+const asked = {
+  kind: 'status',
+  from_status: null,
+  to_status: 'requested',
+  by: 'resident',
+  note: null,
+  old_scheduled_at: null,
+  new_scheduled_at: null,
+  at: '2026-12-08T09:00:00Z',
+};
+
 export const myVisit = {
   id: '01a21316-9b00-7000-8000-00000000b001',
   kind: 'service_visit',
@@ -47,20 +59,10 @@ export const myVisit = {
   address: { note: 'عمارة 12، الدور التالت، شقة 5', location: { lat: 30.3705, lng: 30.5085, exact: true } },
   address_hidden: false,
   allowed_actions: ['cancel', 'reschedule'],
-  review: null,
   can_review: false,
   created_at: '2026-12-08T09:00:00Z',
   timeline: [
-    {
-      kind: 'status',
-      from_status: null,
-      to_status: 'requested',
-      by: 'resident',
-      note: null,
-      old_scheduled_at: null,
-      new_scheduled_at: null,
-      at: '2026-12-08T09:00:00Z',
-    },
+    asked,
     {
       kind: 'status',
       from_status: 'requested',
@@ -72,10 +74,13 @@ export const myVisit = {
       at: '2026-12-08T09:20:00Z',
     },
   ],
-};
+} satisfies NonNullable<Booking>;
+
+/** A booking with no price and no address: a viewing, or a visit not confirmed yet. */
+const { address: _address, estimated_price: _price, ...unplaced } = myVisit;
 
 export const myViewing = {
-  ...myVisit,
+  ...unplaced,
   id: '01a21316-9b00-7000-8000-00000000b002',
   kind: 'property_viewing',
   status: 'requested',
@@ -83,11 +88,9 @@ export const myViewing = {
   subject: { type: 'property', id: brokeredProperty.id, title: brokeredProperty.title },
   counterpart: platform,
   note: 'عايز أشوف الشقة الصبح.',
-  estimated_price: null,
-  address: null,
   allowed_actions: ['cancel', 'reschedule'],
-  timeline: [myVisit.timeline[0]],
-};
+  timeline: [asked],
+} satisfies NonNullable<Booking>;
 
 export const doneVisit = {
   ...myVisit,
@@ -109,10 +112,10 @@ export const doneVisit = {
       at: '2026-12-05T12:00:00Z',
     },
   ],
-};
+} satisfies NonNullable<Booking>;
 
 export const incomingVisit = {
-  ...myVisit,
+  ...unplaced,
   id: '01a21316-9b00-7000-8000-00000000b004',
   status: 'requested',
   role: 'counterpart',
@@ -120,12 +123,11 @@ export const incomingVisit = {
   resident: asker,
   counterpart: { is_platform: false, ...me },
   note: 'محتاج أغيّر خلاط الحمام.',
-  // Until it is confirmed the craftsman does not see where.
-  address: null,
+  // Until it is confirmed the craftsman does not see where: the API sends no address.
   address_hidden: true,
   allowed_actions: ['confirm', 'decline'],
-  timeline: [myVisit.timeline[0]],
-};
+  timeline: [asked],
+} satisfies NonNullable<Booking>;
 
 export type MockBooking = typeof myVisit | typeof myViewing | typeof doneVisit | typeof incomingVisit;
 
@@ -146,7 +148,6 @@ export const urgentOffer = {
   provider: {
     id: provider.id,
     display_name: provider.display_name,
-    avatar: null,
     verified: true,
     rating: { average: '4.8', count: 12 },
     jobs_done: 34,
@@ -156,7 +157,7 @@ export const urgentOffer = {
   price: { amount: '200.00', currency: 'EGP' },
   distance_m: 1200,
   offered_at: '2026-12-08T10:02:00Z',
-};
+} satisfies UrgentOffer;
 
 export const searchingUrgent = {
   id: urgentId,
@@ -173,7 +174,7 @@ export const searchingUrgent = {
   accepted_provider_id: null,
   expires_at: '2026-12-08T10:30:00Z',
   allowed_actions: ['cancel'],
-};
+} satisfies NonNullable<UrgentRequest>;
 
 export const urgentJob = {
   booking_id: '01a21316-9b00-7000-8000-00000000c002',
@@ -186,10 +187,8 @@ export const urgentJob = {
   round: 1,
   asked_at: '2026-12-08T10:00:00Z',
   answer_until: '2099-12-08T10:02:00Z',
-  eta_minutes: null,
-  price: null,
   allowed_actions: ['offer', 'decline'],
-};
+} satisfies UrgentJob;
 
 export const urgentStats = {
   received: 12,
@@ -205,11 +204,10 @@ export const reviewWithoutReply = {
   rating: 5,
   comment: 'شغل نضيف وجه في ميعاده.',
   reviewer: { name: 'منى إبراهيم' },
-  reply: null,
   edited: false,
   created_at: '2026-12-06T12:00:00Z',
   can_reply: true,
-};
+} satisfies Review;
 
 export const reviewWithReply = {
   ...reviewWithoutReply,
@@ -219,4 +217,4 @@ export const reviewWithReply = {
   reviewer: { name: 'أحمد سامي' },
   reply: { body: 'آسف على التأخير، شكرًا ليك.', at: '2026-12-07T09:00:00Z' },
   can_reply: false,
-};
+} satisfies Review;

@@ -14,6 +14,7 @@ import { ErrorState, failureOf } from '@/components/error-state';
 import { FormSkeleton } from '@/components/publish/kit';
 import { Button, LinkButton } from '@/components/ui/button';
 import { ErrorNote, StatusNote } from '@/components/ui/notice';
+import { Picture } from '@/components/ui/picture';
 import { announce } from '@/lib/toast';
 import { useOnline } from '@/lib/use-online';
 
@@ -162,9 +163,19 @@ function OfferCard({ offer, busy, onChoose }: { offer: UrgentOffer; busy: boolea
   return (
     <article className="flex flex-col gap-3 rounded-xl border border-line bg-card p-3.5">
       <div className="flex items-center gap-3">
-        <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-green-light text-green">
-          <UserRound aria-hidden="true" className="size-6" />
-        </span>
+        {provider?.avatar?.thumb_url ? (
+          <Picture
+            src={provider.avatar.thumb_url}
+            alt=""
+            width={48}
+            height={48}
+            className="size-12 shrink-0 rounded-full object-cover"
+          />
+        ) : (
+          <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-green-light text-green">
+            <UserRound aria-hidden="true" className="size-6" />
+          </span>
+        )}
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <span className="inline-flex items-center gap-1 font-semibold">
             {provider?.display_name}

@@ -714,6 +714,11 @@ export interface paths {
          *     and `counterpart` is the platform: the owner is never named. Needs a confirmed phone
          *     number; one booking not yet over per property, 5 in all (settings). Nobody books their own
          *     property, and a property whose owner blocked the resident (or the other way) is not there.
+         *
+         *     The example is a viewing of an owner's property and shows every field a booking can carry,
+         *     objects as objects: a viewing's `estimated_price` and `review` are null, and it has no
+         *     `address`. Of a brokered property, `counterpart` is the platform: `is_platform` true, no
+         *     `id`, `member_since` null.
          */
         post: operations["postPropertiesPropertyIdViewings"];
         delete?: never;
@@ -823,6 +828,10 @@ export interface paths {
          *     time, oldest first, each by a side of the booking: `resident`, `counterpart`, `platform`
          *     or `system`) and `allowed_actions`, what the caller may do now. To anyone else it does
          *     not exist.
+         *
+         *     The example shows every field a booking can carry: `review` (`{id, rating}` once the
+         *     resident reviewed a completed visit, else null), and `address` with `address_hidden`, which
+         *     a craftsman's visit has and a viewing does not.
          */
         get: operations["getBookingsId"];
         put?: never;
@@ -4062,7 +4071,7 @@ export interface operations {
                 purpose?: "sale" | "rent" | null;
                 /**
                  * @example [
-                 *       "house"
+                 *       "factory"
                  *     ]
                  */
                 type?: ("apartment" | "villa" | "duplex" | "house" | "land" | "shop" | "office" | "warehouse" | "factory")[];
@@ -4823,7 +4832,7 @@ export interface operations {
             content: {
                 "application/json": {
                     /**
-                     * @example factory
+                     * @example shop
                      * @enum {string}
                      */
                     type?: "apartment" | "villa" | "duplex" | "house" | "land" | "shop" | "office" | "warehouse" | "factory";
@@ -4865,7 +4874,7 @@ export interface operations {
                     /** @example false */
                     furnished?: boolean;
                     /**
-                     * @example unfinished
+                     * @example semi_finished
                      * @enum {string|null}
                      */
                     finishing?: "unfinished" | "semi_finished" | "finished" | "luxury" | null;
@@ -6482,21 +6491,27 @@ export interface operations {
                                 has_confirmed_phone?: boolean;
                             };
                             counterpart?: {
-                                /** @example true */
+                                /** @example false */
                                 is_platform?: boolean;
-                                /** @example عاوز إيه */
+                                /** @example 019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c32 */
+                                id?: string;
+                                /** @example أحمد سامي */
                                 name?: string;
                                 /** @example null */
                                 avatar_url?: string | null;
-                                /** @example null */
-                                member_since?: string | null;
+                                /** @example 2026-10-15 */
+                                member_since?: string;
                                 /** @example true */
                                 has_confirmed_phone?: boolean;
                             };
                             /** @example null */
                             note?: string | null;
-                            /** @example null */
-                            estimated_price?: string | null;
+                            estimated_price?: {
+                                /** @example 350.00 */
+                                amount?: string;
+                                /** @example EGP */
+                                currency?: string;
+                            };
                             /** @example false */
                             is_urgent?: boolean;
                             /** @example null */
@@ -6508,6 +6523,14 @@ export interface operations {
                              *     ]
                              */
                             allowed_actions?: string[];
+                            review?: {
+                                /** @example 019ad2c0-22bb-7c33-9d44-5e66f77a8b01 */
+                                id?: string;
+                                /** @example 5 */
+                                rating?: number;
+                            };
+                            /** @example false */
+                            can_review?: boolean;
                             /** @example 2026-12-08T09:00:00Z */
                             created_at?: string;
                         };
@@ -6778,6 +6801,14 @@ export interface operations {
                              *     ]
                              */
                             allowed_actions?: string[];
+                            review?: {
+                                /** @example 019ad2c0-22bb-7c33-9d44-5e66f77a8b01 */
+                                id?: string;
+                                /** @example 5 */
+                                rating?: number;
+                            };
+                            /** @example false */
+                            can_review?: boolean;
                             /** @example 2026-12-08T09:00:00Z */
                             created_at?: string;
                         };
@@ -6978,6 +7009,11 @@ export interface operations {
                          *           "cancel",
                          *           "reschedule"
                          *         ],
+                         *         "review": {
+                         *           "id": "019ad2c0-22bb-7c33-9d44-5e66f77a8b01",
+                         *           "rating": 5
+                         *         },
+                         *         "can_review": false,
                          *         "created_at": "2026-12-08T09:00:00Z"
                          *       }
                          *     ]
@@ -7060,6 +7096,14 @@ export interface operations {
                              *     ]
                              */
                             allowed_actions?: string[];
+                            review?: {
+                                /** @example 019ad2c0-22bb-7c33-9d44-5e66f77a8b01 */
+                                id?: string;
+                                /** @example 5 */
+                                rating?: number;
+                            };
+                            /** @example false */
+                            can_review?: boolean;
                             /** @example 2026-12-08T09:00:00Z */
                             created_at?: string;
                         }[];
@@ -7183,6 +7227,11 @@ export interface operations {
                          *           "no-show",
                          *           "reschedule"
                          *         ],
+                         *         "review": {
+                         *           "id": "019ad2c0-22bb-7c33-9d44-5e66f77a8b01",
+                         *           "rating": 5
+                         *         },
+                         *         "can_review": false,
                          *         "created_at": "2026-12-08T09:00:00Z"
                          *       }
                          *     ]
@@ -7268,6 +7317,14 @@ export interface operations {
                              *     ]
                              */
                             allowed_actions?: string[];
+                            review?: {
+                                /** @example 019ad2c0-22bb-7c33-9d44-5e66f77a8b01 */
+                                id?: string;
+                                /** @example 5 */
+                                rating?: number;
+                            };
+                            /** @example false */
+                            can_review?: boolean;
                             /** @example 2026-12-08T09:00:00Z */
                             created_at?: string;
                         }[];
@@ -7418,6 +7475,14 @@ export interface operations {
                              *     ]
                              */
                             allowed_actions?: string[];
+                            review?: {
+                                /** @example 019ad2c0-22bb-7c33-9d44-5e66f77a8b01 */
+                                id?: string;
+                                /** @example 5 */
+                                rating?: number;
+                            };
+                            /** @example false */
+                            can_review?: boolean;
                             /** @example 2026-12-08T09:00:00Z */
                             created_at?: string;
                             /**
@@ -7620,6 +7685,14 @@ export interface operations {
                              *     ]
                              */
                             allowed_actions?: string[];
+                            review?: {
+                                /** @example 019ad2c0-22bb-7c33-9d44-5e66f77a8b01 */
+                                id?: string;
+                                /** @example 5 */
+                                rating?: number;
+                            };
+                            /** @example false */
+                            can_review?: boolean;
                             /** @example 2026-12-08T09:00:00Z */
                             created_at?: string;
                             /**
@@ -7868,6 +7941,14 @@ export interface operations {
                              *     ]
                              */
                             allowed_actions?: string[];
+                            review?: {
+                                /** @example 019ad2c0-22bb-7c33-9d44-5e66f77a8b01 */
+                                id?: string;
+                                /** @example 5 */
+                                rating?: number;
+                            };
+                            /** @example false */
+                            can_review?: boolean;
                             /** @example 2026-12-08T09:00:00Z */
                             created_at?: string;
                             /**
@@ -8724,6 +8805,10 @@ export interface operations {
                         data?: {
                             /** @example 019ac3a0-11aa-7b22-8c33-9d44e55f6a7b */
                             id?: string;
+                            /** @example false */
+                            is_favorite?: boolean;
+                            /** @example 019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c78 */
+                            user_id?: string;
                             /** @example الأسطى محمود السباك */
                             display_name?: string;
                             /** @example تركيب وصيانة الأدوات الصحية وكشف التسريبات. خبرة 12 سنة. */
@@ -8824,10 +8909,53 @@ export interface operations {
                             };
                             /** @example 41 */
                             jobs_done?: number;
-                            /** @example null */
-                            avatar?: string | null;
-                            /** @example [] */
-                            work_photos?: unknown[];
+                            /**
+                             * @example [
+                             *       "verified",
+                             *       "top_rated"
+                             *     ]
+                             */
+                            badges?: string[];
+                            avatar?: {
+                                /** @example 019ac3a0-11ab-7003-9a10-1b2c3d4e5f62 */
+                                id?: string;
+                                /** @example https://media.awezeh.com/019ac3a0-11ab-7003-9a10-1b2c3d4e5f62/conversions/photo-thumb.webp */
+                                thumb_url?: string;
+                                /** @example https://media.awezeh.com/019ac3a0-11ab-7003-9a10-1b2c3d4e5f62/conversions/photo-large.webp */
+                                large_url?: string;
+                                /** @example 800 */
+                                width?: number;
+                                /** @example 800 */
+                                height?: number;
+                                /** @example false */
+                                processing?: boolean;
+                            };
+                            /**
+                             * @example [
+                             *       {
+                             *         "id": "019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e",
+                             *         "thumb_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e/conversions/photo-thumb.webp",
+                             *         "large_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e/conversions/photo-large.webp",
+                             *         "width": 2560,
+                             *         "height": 1920,
+                             *         "processing": false
+                             *       }
+                             *     ]
+                             */
+                            work_photos?: {
+                                /** @example 019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e */
+                                id?: string;
+                                /** @example https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e/conversions/photo-thumb.webp */
+                                thumb_url?: string;
+                                /** @example https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e/conversions/photo-large.webp */
+                                large_url?: string;
+                                /** @example 2560 */
+                                width?: number;
+                                /** @example 1920 */
+                                height?: number;
+                                /** @example false */
+                                processing?: boolean;
+                            }[];
                             /** @example 2026-11-20 */
                             member_since?: string;
                             /** @example null */
@@ -9013,6 +9141,10 @@ export interface operations {
                         data?: {
                             /** @example 019ac3a0-11aa-7b22-8c33-9d44e55f6a7b */
                             id?: string;
+                            /** @example false */
+                            is_favorite?: boolean;
+                            /** @example 019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c78 */
+                            user_id?: string;
                             /** @example الأسطى محمود السباك */
                             display_name?: string;
                             /** @example تركيب وصيانة الأدوات الصحية وكشف التسريبات. خبرة 12 سنة. */
@@ -9113,10 +9245,53 @@ export interface operations {
                             };
                             /** @example 41 */
                             jobs_done?: number;
-                            /** @example null */
-                            avatar?: string | null;
-                            /** @example [] */
-                            work_photos?: unknown[];
+                            /**
+                             * @example [
+                             *       "verified",
+                             *       "top_rated"
+                             *     ]
+                             */
+                            badges?: string[];
+                            avatar?: {
+                                /** @example 019ac3a0-11ab-7003-9a10-1b2c3d4e5f62 */
+                                id?: string;
+                                /** @example https://media.awezeh.com/019ac3a0-11ab-7003-9a10-1b2c3d4e5f62/conversions/photo-thumb.webp */
+                                thumb_url?: string;
+                                /** @example https://media.awezeh.com/019ac3a0-11ab-7003-9a10-1b2c3d4e5f62/conversions/photo-large.webp */
+                                large_url?: string;
+                                /** @example 800 */
+                                width?: number;
+                                /** @example 800 */
+                                height?: number;
+                                /** @example false */
+                                processing?: boolean;
+                            };
+                            /**
+                             * @example [
+                             *       {
+                             *         "id": "019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e",
+                             *         "thumb_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e/conversions/photo-thumb.webp",
+                             *         "large_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e/conversions/photo-large.webp",
+                             *         "width": 2560,
+                             *         "height": 1920,
+                             *         "processing": false
+                             *       }
+                             *     ]
+                             */
+                            work_photos?: {
+                                /** @example 019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e */
+                                id?: string;
+                                /** @example https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e/conversions/photo-thumb.webp */
+                                thumb_url?: string;
+                                /** @example https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e/conversions/photo-large.webp */
+                                large_url?: string;
+                                /** @example 2560 */
+                                width?: number;
+                                /** @example 1920 */
+                                height?: number;
+                                /** @example false */
+                                processing?: boolean;
+                            }[];
                             /** @example 2026-11-20 */
                             member_since?: string;
                             /** @example null */
@@ -9350,6 +9525,10 @@ export interface operations {
                         data?: {
                             /** @example 019ac3a0-11aa-7b22-8c33-9d44e55f6a7b */
                             id?: string;
+                            /** @example false */
+                            is_favorite?: boolean;
+                            /** @example 019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c78 */
+                            user_id?: string;
                             /** @example الأسطى محمود السباك */
                             display_name?: string;
                             /** @example تركيب وصيانة الأدوات الصحية وكشف التسريبات. خبرة 12 سنة. */
@@ -9450,10 +9629,53 @@ export interface operations {
                             };
                             /** @example 41 */
                             jobs_done?: number;
-                            /** @example null */
-                            avatar?: string | null;
-                            /** @example [] */
-                            work_photos?: unknown[];
+                            /**
+                             * @example [
+                             *       "verified",
+                             *       "top_rated"
+                             *     ]
+                             */
+                            badges?: string[];
+                            avatar?: {
+                                /** @example 019ac3a0-11ab-7003-9a10-1b2c3d4e5f62 */
+                                id?: string;
+                                /** @example https://media.awezeh.com/019ac3a0-11ab-7003-9a10-1b2c3d4e5f62/conversions/photo-thumb.webp */
+                                thumb_url?: string;
+                                /** @example https://media.awezeh.com/019ac3a0-11ab-7003-9a10-1b2c3d4e5f62/conversions/photo-large.webp */
+                                large_url?: string;
+                                /** @example 800 */
+                                width?: number;
+                                /** @example 800 */
+                                height?: number;
+                                /** @example false */
+                                processing?: boolean;
+                            };
+                            /**
+                             * @example [
+                             *       {
+                             *         "id": "019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e",
+                             *         "thumb_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e/conversions/photo-thumb.webp",
+                             *         "large_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e/conversions/photo-large.webp",
+                             *         "width": 2560,
+                             *         "height": 1920,
+                             *         "processing": false
+                             *       }
+                             *     ]
+                             */
+                            work_photos?: {
+                                /** @example 019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e */
+                                id?: string;
+                                /** @example https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e/conversions/photo-thumb.webp */
+                                thumb_url?: string;
+                                /** @example https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e/conversions/photo-large.webp */
+                                large_url?: string;
+                                /** @example 2560 */
+                                width?: number;
+                                /** @example 1920 */
+                                height?: number;
+                                /** @example false */
+                                processing?: boolean;
+                            }[];
                             /** @example 2026-11-20 */
                             member_since?: string;
                             /** @example null */
@@ -10183,6 +10405,10 @@ export interface operations {
                         data?: {
                             /** @example 019ac3a0-11aa-7b22-8c33-9d44e55f6a7b */
                             id?: string;
+                            /** @example false */
+                            is_favorite?: boolean;
+                            /** @example 019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c78 */
+                            user_id?: string;
                             /** @example الأسطى محمود السباك */
                             display_name?: string;
                             /** @example تركيب وصيانة الأدوات الصحية وكشف التسريبات. خبرة 12 سنة. */
@@ -10283,10 +10509,53 @@ export interface operations {
                             };
                             /** @example 41 */
                             jobs_done?: number;
-                            /** @example null */
-                            avatar?: string | null;
-                            /** @example [] */
-                            work_photos?: unknown[];
+                            /**
+                             * @example [
+                             *       "verified",
+                             *       "top_rated"
+                             *     ]
+                             */
+                            badges?: string[];
+                            avatar?: {
+                                /** @example 019ac3a0-11ab-7003-9a10-1b2c3d4e5f62 */
+                                id?: string;
+                                /** @example https://media.awezeh.com/019ac3a0-11ab-7003-9a10-1b2c3d4e5f62/conversions/photo-thumb.webp */
+                                thumb_url?: string;
+                                /** @example https://media.awezeh.com/019ac3a0-11ab-7003-9a10-1b2c3d4e5f62/conversions/photo-large.webp */
+                                large_url?: string;
+                                /** @example 800 */
+                                width?: number;
+                                /** @example 800 */
+                                height?: number;
+                                /** @example false */
+                                processing?: boolean;
+                            };
+                            /**
+                             * @example [
+                             *       {
+                             *         "id": "019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e",
+                             *         "thumb_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e/conversions/photo-thumb.webp",
+                             *         "large_url": "https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e/conversions/photo-large.webp",
+                             *         "width": 2560,
+                             *         "height": 1920,
+                             *         "processing": false
+                             *       }
+                             *     ]
+                             */
+                            work_photos?: {
+                                /** @example 019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e */
+                                id?: string;
+                                /** @example https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e/conversions/photo-thumb.webp */
+                                thumb_url?: string;
+                                /** @example https://media.awezeh.com/019ac2f1-7b00-7c11-8d2e-3f4a5b6c7d8e/conversions/photo-large.webp */
+                                large_url?: string;
+                                /** @example 2560 */
+                                width?: number;
+                                /** @example 1920 */
+                                height?: number;
+                                /** @example false */
+                                processing?: boolean;
+                            }[];
                             /** @example 2026-11-20 */
                             member_since?: string;
                             /** @example 2026-12-05T10:00:00Z */
@@ -10443,7 +10712,16 @@ export interface operations {
                          *           "name": "سباك"
                          *         },
                          *         "note": "ماسورة المطبخ اتكسرت والمية مغرقة الأرض.",
-                         *         "photos": [],
+                         *         "photos": [
+                         *           {
+                         *             "id": "019ad1c1-33cc-7d44-8e55-6f77a88b9c04",
+                         *             "thumb_url": "https://media.awezeh.com/019ad1c1-33cc-7d44-8e55-6f77a88b9c04/conversions/photo-thumb.webp",
+                         *             "large_url": "https://media.awezeh.com/019ad1c1-33cc-7d44-8e55-6f77a88b9c04/conversions/photo-large.webp",
+                         *             "width": 1600,
+                         *             "height": 1200,
+                         *             "processing": false
+                         *           }
+                         *         ],
                          *         "area": {
                          *           "lat": 30.371,
                          *           "lng": 30.509,
@@ -10453,8 +10731,11 @@ export interface operations {
                          *         "round": 1,
                          *         "asked_at": "2026-12-13T20:00:02Z",
                          *         "answer_until": "2026-12-13T20:03:02Z",
-                         *         "eta_minutes": null,
-                         *         "price": null,
+                         *         "eta_minutes": 25,
+                         *         "price": {
+                         *           "amount": "300.00",
+                         *           "currency": "EGP"
+                         *         },
                          *         "allowed_actions": [
                          *           "offer",
                          *           "decline"
@@ -10475,8 +10756,32 @@ export interface operations {
                             };
                             /** @example ماسورة المطبخ اتكسرت والمية مغرقة الأرض. */
                             note?: string;
-                            /** @example [] */
-                            photos?: unknown[];
+                            /**
+                             * @example [
+                             *       {
+                             *         "id": "019ad1c1-33cc-7d44-8e55-6f77a88b9c04",
+                             *         "thumb_url": "https://media.awezeh.com/019ad1c1-33cc-7d44-8e55-6f77a88b9c04/conversions/photo-thumb.webp",
+                             *         "large_url": "https://media.awezeh.com/019ad1c1-33cc-7d44-8e55-6f77a88b9c04/conversions/photo-large.webp",
+                             *         "width": 1600,
+                             *         "height": 1200,
+                             *         "processing": false
+                             *       }
+                             *     ]
+                             */
+                            photos?: {
+                                /** @example 019ad1c1-33cc-7d44-8e55-6f77a88b9c04 */
+                                id?: string;
+                                /** @example https://media.awezeh.com/019ad1c1-33cc-7d44-8e55-6f77a88b9c04/conversions/photo-thumb.webp */
+                                thumb_url?: string;
+                                /** @example https://media.awezeh.com/019ad1c1-33cc-7d44-8e55-6f77a88b9c04/conversions/photo-large.webp */
+                                large_url?: string;
+                                /** @example 1600 */
+                                width?: number;
+                                /** @example 1200 */
+                                height?: number;
+                                /** @example false */
+                                processing?: boolean;
+                            }[];
                             area?: {
                                 /** @example 30.371 */
                                 lat?: number;
@@ -10493,10 +10798,14 @@ export interface operations {
                             asked_at?: string;
                             /** @example 2026-12-13T20:03:02Z */
                             answer_until?: string;
-                            /** @example null */
-                            eta_minutes?: string | null;
-                            /** @example null */
-                            price?: string | null;
+                            /** @example 25 */
+                            eta_minutes?: number;
+                            price?: {
+                                /** @example 300.00 */
+                                amount?: string;
+                                /** @example EGP */
+                                currency?: string;
+                            };
                             /**
                              * @example [
                              *       "offer",
@@ -10686,16 +10995,124 @@ export interface operations {
                                     exact?: boolean;
                                 };
                             };
-                            /** @example [] */
-                            photos?: unknown[];
+                            /**
+                             * @example [
+                             *       {
+                             *         "id": "019ad1c1-33cc-7d44-8e55-6f77a88b9c04",
+                             *         "thumb_url": "https://media.awezeh.com/019ad1c1-33cc-7d44-8e55-6f77a88b9c04/conversions/photo-thumb.webp",
+                             *         "large_url": "https://media.awezeh.com/019ad1c1-33cc-7d44-8e55-6f77a88b9c04/conversions/photo-large.webp",
+                             *         "width": 1600,
+                             *         "height": 1200,
+                             *         "processing": false
+                             *       }
+                             *     ]
+                             */
+                            photos?: {
+                                /** @example 019ad1c1-33cc-7d44-8e55-6f77a88b9c04 */
+                                id?: string;
+                                /** @example https://media.awezeh.com/019ad1c1-33cc-7d44-8e55-6f77a88b9c04/conversions/photo-thumb.webp */
+                                thumb_url?: string;
+                                /** @example https://media.awezeh.com/019ad1c1-33cc-7d44-8e55-6f77a88b9c04/conversions/photo-large.webp */
+                                large_url?: string;
+                                /** @example 1600 */
+                                width?: number;
+                                /** @example 1200 */
+                                height?: number;
+                                /** @example false */
+                                processing?: boolean;
+                            }[];
                             /** @example 0 */
                             round?: number;
                             /** @example 3 */
                             max_rounds?: number;
                             /** @example 0 */
                             asked?: number;
-                            /** @example [] */
-                            offers?: unknown[];
+                            /**
+                             * @example [
+                             *       {
+                             *         "provider": {
+                             *           "id": "019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c11",
+                             *           "display_name": "الأسطى حسن للسباكة",
+                             *           "avatar": {
+                             *             "id": "019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c41",
+                             *             "thumb_url": "https://media.awezeh.com/019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c41/conversions/photo-thumb.webp",
+                             *             "large_url": "https://media.awezeh.com/019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c41/conversions/photo-large.webp",
+                             *             "width": 800,
+                             *             "height": 800,
+                             *             "processing": false
+                             *           },
+                             *           "verified": true,
+                             *           "rating": {
+                             *             "average": "4.7",
+                             *             "count": 31
+                             *           },
+                             *           "jobs_done": 58,
+                             *           "badges": [
+                             *             "verified",
+                             *             "quick_reply"
+                             *           ]
+                             *         },
+                             *         "eta_minutes": 25,
+                             *         "price": {
+                             *           "amount": "300.00",
+                             *           "currency": "EGP"
+                             *         },
+                             *         "distance_m": 1200,
+                             *         "offered_at": "2026-12-13T20:01:10Z"
+                             *       }
+                             *     ]
+                             */
+                            offers?: {
+                                provider?: {
+                                    /** @example 019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c11 */
+                                    id?: string;
+                                    /** @example الأسطى حسن للسباكة */
+                                    display_name?: string;
+                                    avatar?: {
+                                        /** @example 019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c41 */
+                                        id?: string;
+                                        /** @example https://media.awezeh.com/019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c41/conversions/photo-thumb.webp */
+                                        thumb_url?: string;
+                                        /** @example https://media.awezeh.com/019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c41/conversions/photo-large.webp */
+                                        large_url?: string;
+                                        /** @example 800 */
+                                        width?: number;
+                                        /** @example 800 */
+                                        height?: number;
+                                        /** @example false */
+                                        processing?: boolean;
+                                    };
+                                    /** @example true */
+                                    verified?: boolean;
+                                    rating?: {
+                                        /** @example 4.7 */
+                                        average?: string;
+                                        /** @example 31 */
+                                        count?: number;
+                                    };
+                                    /** @example 58 */
+                                    jobs_done?: number;
+                                    /**
+                                     * @example [
+                                     *       "verified",
+                                     *       "quick_reply"
+                                     *     ]
+                                     */
+                                    badges?: string[];
+                                };
+                                /** @example 25 */
+                                eta_minutes?: number;
+                                price?: {
+                                    /** @example 300.00 */
+                                    amount?: string;
+                                    /** @example EGP */
+                                    currency?: string;
+                                };
+                                /** @example 1200 */
+                                distance_m?: number;
+                                /** @example 2026-12-13T20:01:10Z */
+                                offered_at?: string;
+                            }[];
                             /** @example null */
                             accepted_provider_id?: string | null;
                             /** @example 2026-12-13T20:30:00Z */
@@ -10851,8 +11268,32 @@ export interface operations {
                                     exact?: boolean;
                                 };
                             };
-                            /** @example [] */
-                            photos?: unknown[];
+                            /**
+                             * @example [
+                             *       {
+                             *         "id": "019ad1c1-33cc-7d44-8e55-6f77a88b9c04",
+                             *         "thumb_url": "https://media.awezeh.com/019ad1c1-33cc-7d44-8e55-6f77a88b9c04/conversions/photo-thumb.webp",
+                             *         "large_url": "https://media.awezeh.com/019ad1c1-33cc-7d44-8e55-6f77a88b9c04/conversions/photo-large.webp",
+                             *         "width": 1600,
+                             *         "height": 1200,
+                             *         "processing": false
+                             *       }
+                             *     ]
+                             */
+                            photos?: {
+                                /** @example 019ad1c1-33cc-7d44-8e55-6f77a88b9c04 */
+                                id?: string;
+                                /** @example https://media.awezeh.com/019ad1c1-33cc-7d44-8e55-6f77a88b9c04/conversions/photo-thumb.webp */
+                                thumb_url?: string;
+                                /** @example https://media.awezeh.com/019ad1c1-33cc-7d44-8e55-6f77a88b9c04/conversions/photo-large.webp */
+                                large_url?: string;
+                                /** @example 1600 */
+                                width?: number;
+                                /** @example 1200 */
+                                height?: number;
+                                /** @example false */
+                                processing?: boolean;
+                            }[];
                             /** @example 1 */
                             round?: number;
                             /** @example 3 */
@@ -10865,7 +11306,14 @@ export interface operations {
                              *         "provider": {
                              *           "id": "019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c11",
                              *           "display_name": "الأسطى حسن للسباكة",
-                             *           "avatar": null,
+                             *           "avatar": {
+                             *             "id": "019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c41",
+                             *             "thumb_url": "https://media.awezeh.com/019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c41/conversions/photo-thumb.webp",
+                             *             "large_url": "https://media.awezeh.com/019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c41/conversions/photo-large.webp",
+                             *             "width": 800,
+                             *             "height": 800,
+                             *             "processing": false
+                             *           },
                              *           "verified": true,
                              *           "rating": {
                              *             "average": "4.7",
@@ -10893,8 +11341,20 @@ export interface operations {
                                     id?: string;
                                     /** @example الأسطى حسن للسباكة */
                                     display_name?: string;
-                                    /** @example null */
-                                    avatar?: string | null;
+                                    avatar?: {
+                                        /** @example 019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c41 */
+                                        id?: string;
+                                        /** @example https://media.awezeh.com/019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c41/conversions/photo-thumb.webp */
+                                        thumb_url?: string;
+                                        /** @example https://media.awezeh.com/019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c41/conversions/photo-large.webp */
+                                        large_url?: string;
+                                        /** @example 800 */
+                                        width?: number;
+                                        /** @example 800 */
+                                        height?: number;
+                                        /** @example false */
+                                        processing?: boolean;
+                                    };
                                     /** @example true */
                                     verified?: boolean;
                                     rating?: {
@@ -11031,8 +11491,32 @@ export interface operations {
                             };
                             /** @example ماسورة المطبخ اتكسرت والمية مغرقة الأرض. */
                             note?: string;
-                            /** @example [] */
-                            photos?: unknown[];
+                            /**
+                             * @example [
+                             *       {
+                             *         "id": "019ad1c1-33cc-7d44-8e55-6f77a88b9c04",
+                             *         "thumb_url": "https://media.awezeh.com/019ad1c1-33cc-7d44-8e55-6f77a88b9c04/conversions/photo-thumb.webp",
+                             *         "large_url": "https://media.awezeh.com/019ad1c1-33cc-7d44-8e55-6f77a88b9c04/conversions/photo-large.webp",
+                             *         "width": 1600,
+                             *         "height": 1200,
+                             *         "processing": false
+                             *       }
+                             *     ]
+                             */
+                            photos?: {
+                                /** @example 019ad1c1-33cc-7d44-8e55-6f77a88b9c04 */
+                                id?: string;
+                                /** @example https://media.awezeh.com/019ad1c1-33cc-7d44-8e55-6f77a88b9c04/conversions/photo-thumb.webp */
+                                thumb_url?: string;
+                                /** @example https://media.awezeh.com/019ad1c1-33cc-7d44-8e55-6f77a88b9c04/conversions/photo-large.webp */
+                                large_url?: string;
+                                /** @example 1600 */
+                                width?: number;
+                                /** @example 1200 */
+                                height?: number;
+                                /** @example false */
+                                processing?: boolean;
+                            }[];
                             area?: {
                                 /** @example 30.371 */
                                 lat?: number;
@@ -11185,8 +11669,32 @@ export interface operations {
                             };
                             /** @example ماسورة المطبخ اتكسرت والمية مغرقة الأرض. */
                             note?: string;
-                            /** @example [] */
-                            photos?: unknown[];
+                            /**
+                             * @example [
+                             *       {
+                             *         "id": "019ad1c1-33cc-7d44-8e55-6f77a88b9c04",
+                             *         "thumb_url": "https://media.awezeh.com/019ad1c1-33cc-7d44-8e55-6f77a88b9c04/conversions/photo-thumb.webp",
+                             *         "large_url": "https://media.awezeh.com/019ad1c1-33cc-7d44-8e55-6f77a88b9c04/conversions/photo-large.webp",
+                             *         "width": 1600,
+                             *         "height": 1200,
+                             *         "processing": false
+                             *       }
+                             *     ]
+                             */
+                            photos?: {
+                                /** @example 019ad1c1-33cc-7d44-8e55-6f77a88b9c04 */
+                                id?: string;
+                                /** @example https://media.awezeh.com/019ad1c1-33cc-7d44-8e55-6f77a88b9c04/conversions/photo-thumb.webp */
+                                thumb_url?: string;
+                                /** @example https://media.awezeh.com/019ad1c1-33cc-7d44-8e55-6f77a88b9c04/conversions/photo-large.webp */
+                                large_url?: string;
+                                /** @example 1600 */
+                                width?: number;
+                                /** @example 1200 */
+                                height?: number;
+                                /** @example false */
+                                processing?: boolean;
+                            }[];
                             area?: {
                                 /** @example 30.371 */
                                 lat?: number;
@@ -11203,10 +11711,14 @@ export interface operations {
                             asked_at?: string;
                             /** @example 2026-12-13T20:03:02Z */
                             answer_until?: string;
-                            /** @example null */
-                            eta_minutes?: string | null;
-                            /** @example null */
-                            price?: string | null;
+                            /** @example 25 */
+                            eta_minutes?: number;
+                            price?: {
+                                /** @example 300.00 */
+                                amount?: string;
+                                /** @example EGP */
+                                currency?: string;
+                            };
                             /** @example [] */
                             allowed_actions?: unknown[];
                         };
@@ -11388,12 +11900,58 @@ export interface operations {
                              *     ]
                              */
                             allowed_actions?: string[];
-                            /** @example null */
-                            review?: string | null;
+                            review?: {
+                                /** @example 019ad2c0-22bb-7c33-9d44-5e66f77a8b01 */
+                                id?: string;
+                                /** @example 5 */
+                                rating?: number;
+                            };
                             /** @example false */
                             can_review?: boolean;
                             /** @example 2026-12-13T20:00:00Z */
                             created_at?: string;
+                            /**
+                             * @example [
+                             *       {
+                             *         "kind": "status",
+                             *         "from_status": null,
+                             *         "to_status": "requested",
+                             *         "by": "resident",
+                             *         "note": null,
+                             *         "old_scheduled_at": null,
+                             *         "new_scheduled_at": null,
+                             *         "at": "2026-12-13T20:00:00Z"
+                             *       },
+                             *       {
+                             *         "kind": "status",
+                             *         "from_status": "requested",
+                             *         "to_status": "confirmed",
+                             *         "by": "counterpart",
+                             *         "note": null,
+                             *         "old_scheduled_at": null,
+                             *         "new_scheduled_at": null,
+                             *         "at": "2026-12-13T20:05:00Z"
+                             *       }
+                             *     ]
+                             */
+                            timeline?: {
+                                /** @example status */
+                                kind?: string;
+                                /** @example null */
+                                from_status?: string | null;
+                                /** @example requested */
+                                to_status?: string;
+                                /** @example resident */
+                                by?: string;
+                                /** @example null */
+                                note?: string | null;
+                                /** @example null */
+                                old_scheduled_at?: string | null;
+                                /** @example null */
+                                new_scheduled_at?: string | null;
+                                /** @example 2026-12-13T20:00:00Z */
+                                at?: string;
+                            }[];
                         };
                     };
                 };
@@ -11716,7 +12274,7 @@ export interface operations {
             content: {
                 "application/json": {
                     /**
-                     * @example property
+                     * @example place
                      * @enum {string}
                      */
                     type: "property" | "provider" | "place" | "used_item";
@@ -11812,7 +12370,7 @@ export interface operations {
             content: {
                 "application/json": {
                     /**
-                     * @example place
+                     * @example provider
                      * @enum {string}
                      */
                     type: "property" | "provider" | "place" | "used_item";
@@ -11855,7 +12413,7 @@ export interface operations {
             query?: {
                 /**
                  * @example [
-                 *       "kids"
+                 *       "furniture"
                  *     ]
                  */
                 category?: ("furniture" | "appliances" | "electronics" | "mobiles" | "vehicles" | "clothes" | "kids" | "books" | "other")[];
@@ -12820,7 +13378,7 @@ export interface operations {
             content: {
                 "application/json": {
                     /**
-                     * @example electronics
+                     * @example other
                      * @enum {string}
                      */
                     category?: "furniture" | "appliances" | "electronics" | "mobiles" | "vehicles" | "clothes" | "kids" | "books" | "other";
@@ -14369,12 +14927,12 @@ export interface operations {
                         weekday: number;
                         /**
                          * @description Must be a valid date in the format <code>H:i</code>.
-                         * @example 09:18
+                         * @example 10:08
                          */
                         opens_at: string;
                         /**
                          * @description Must be a valid date in the format <code>H:i</code>.
-                         * @example 09:18
+                         * @example 10:08
                          */
                         closes_at: string;
                     } | null)[];
@@ -15052,7 +15610,7 @@ export interface operations {
                      * @example h
                      */
                     whatsapp?: string | null;
-                    /** @example true */
+                    /** @example false */
                     delivers?: boolean;
                     /**
                      * @description An upload's id for a new logo (back to review), the current logo's id to keep it, or null to remove it. The same for `cover`.
@@ -16730,12 +17288,12 @@ export interface operations {
                         weekday: number;
                         /**
                          * @description Must be a valid date in the format <code>H:i</code>.
-                         * @example 09:18
+                         * @example 10:08
                          */
                         opens_at: string;
                         /**
                          * @description Must be a valid date in the format <code>H:i</code>.
-                         * @example 09:18
+                         * @example 10:08
                          */
                         closes_at: string;
                     }[];
@@ -17308,7 +17866,7 @@ export interface operations {
                     description?: string | null;
                     /**
                      * @description Must be a valid date.
-                     * @example 2026-12-08T09:18:57
+                     * @example 2026-12-08T10:08:09
                      */
                     starts_at?: string;
                     /**
@@ -19811,7 +20369,10 @@ export interface operations {
                          *           "at": "2026-12-11T12:00:00Z"
                          *         },
                          *         "edited": false,
-                         *         "created_at": "2026-12-11T10:00:00Z"
+                         *         "created_at": "2026-12-11T10:00:00Z",
+                         *         "is_hidden": false,
+                         *         "can_edit": false,
+                         *         "can_reply": false
                          *       }
                          *     ]
                          */
@@ -19838,6 +20399,12 @@ export interface operations {
                             edited?: boolean;
                             /** @example 2026-12-11T10:00:00Z */
                             created_at?: string;
+                            /** @example false */
+                            is_hidden?: boolean;
+                            /** @example false */
+                            can_edit?: boolean;
+                            /** @example false */
+                            can_reply?: boolean;
                         }[];
                         links?: {
                             /** @example null */
@@ -19936,8 +20503,12 @@ export interface operations {
                                 /** @example منى إ. */
                                 name?: string;
                             };
-                            /** @example null */
-                            reply?: string | null;
+                            reply?: {
+                                /** @example شكرًا لحضرتك. */
+                                body?: string;
+                                /** @example 2026-12-11T12:00:00Z */
+                                at?: string;
+                            };
                             /** @example false */
                             edited?: boolean;
                             /** @example 2026-12-11T10:00:00Z */
@@ -20087,8 +20658,12 @@ export interface operations {
                                 /** @example منى إ. */
                                 name?: string;
                             };
-                            /** @example null */
-                            reply?: string | null;
+                            reply?: {
+                                /** @example شكرًا لحضرتك. */
+                                body?: string;
+                                /** @example 2026-12-11T12:00:00Z */
+                                at?: string;
+                            };
                             /** @example true */
                             edited?: boolean;
                             /** @example 2026-12-11T10:00:00Z */

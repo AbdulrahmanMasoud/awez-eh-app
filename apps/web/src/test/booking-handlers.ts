@@ -384,7 +384,7 @@ export function bookingHandlers(
         counterpart: { is_platform: false, ...craftsman },
         note: urgent.note,
         timeline: structuredClone(myVisit.timeline),
-      } as Booking;
+      } as unknown as Booking;
 
       state.mine.unshift(booking);
 

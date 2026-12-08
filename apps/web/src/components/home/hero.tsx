@@ -5,19 +5,17 @@ import { Bell, Search } from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 
-import { CityPill } from './city-pill';
-
 const noon = 12;
 
 /** The demo's green header: the city, the name, notifications, the greeting, search and "ask". */
-export function Hero({ locale, now }: { locale: Locale; now: Date }): ReactNode {
+export function Hero({ locale, now, city }: { locale: Locale; now: Date; city: ReactNode }): ReactNode {
   const t = createTranslator(locale);
   const onGreen = 'focus-visible:outline-white';
 
   return (
     <header className="flex flex-col gap-4 rounded-b-hero bg-green px-4.5 pt-4.5 pb-6 text-white">
       <div className="flex items-center justify-between gap-2">
-        <CityPill />
+        {city}
         <p className="text-xl font-bold">
           {t('app.name')}
           <span className="text-yellow">{t('app.mark')}</span>
@@ -65,7 +63,7 @@ export function Hero({ locale, now }: { locale: Locale; now: Date }): ReactNode 
       >
         <span>
           <strong className="block font-semibold">{t('home.askTitle')}</strong>
-          <span className="block text-sm text-green-mist">{t('home.askSubtitle')}</span>
+          <span className="block text-sm text-white">{t('home.askSubtitle')}</span>
         </span>
         <span className="rounded-sm bg-yellow px-3.5 py-2.5 text-sm font-semibold whitespace-nowrap text-ink">
           {t('home.askAction')}

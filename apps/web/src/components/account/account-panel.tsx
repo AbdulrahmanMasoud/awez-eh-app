@@ -4,7 +4,7 @@ import { useT } from '@awez/i18n/react';
 import { LogOut, UserRound } from 'lucide-react';
 import { type FormEvent, type ReactNode, useId } from 'react';
 
-import { ErrorState } from '@/components/error-state';
+import { ErrorState, failureOf } from '@/components/error-state';
 import { Skeleton } from '@/components/skeleton';
 import { useFakeSignIn, useSession, useSignOut } from '@/lib/session';
 
@@ -29,7 +29,7 @@ export function AccountPanel({ fakeSignIn }: { fakeSignIn: boolean }): ReactNode
   }
 
   if (session.isError) {
-    return <ErrorState error={session.error} onRetry={() => void session.refetch()} />;
+    return <ErrorState failure={failureOf(session.error)} onRetry={() => void session.refetch()} />;
   }
 
   if (!session.data.signed_in) {

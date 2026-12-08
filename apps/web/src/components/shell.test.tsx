@@ -1,8 +1,10 @@
 import { act, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { http, HttpResponse } from 'msw';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { renderApp } from '@/test/render';
+import { server } from '@/test/server';
 
 import { navigation, router } from '../../vitest.setup';
 import { BottomNav } from './bottom-nav';
@@ -71,5 +73,15 @@ describe('the language switch', () => {
     await userEvent.click(screen.getByRole('button', { name: 'English' }));
 
     await vi.waitFor(() => expect(router.refresh).toHaveBeenCalledOnce());
+  });
+
+  it('says so when the choice could not be saved', async () => {
+    server.use(http.post('*/api/locale', () => HttpResponse.error()));
+    renderApp(<LanguageSwitch />);
+
+    await userEvent.click(screen.getByRole('button', { name: 'English' }));
+
+    expect(await screen.findByRole('alert')).toBeInTheDocument();
+    expect(router.refresh).not.toHaveBeenCalled();
   });
 });

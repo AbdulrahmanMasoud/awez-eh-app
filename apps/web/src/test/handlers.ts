@@ -1,6 +1,6 @@
 import { http, HttpResponse, type HttpHandler } from 'msw';
 
-import { account, appConfig, errors } from './fixtures';
+import { account, appConfig, errors } from './fixtures.ts';
 
 /** The token the mocked API knows. Anything else is a guest. */
 export const knownToken = 'e2e-known-token';

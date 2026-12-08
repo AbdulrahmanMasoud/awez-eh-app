@@ -1,3 +1,5 @@
+'use client';
+
 import { type ReactNode, createContext, useContext, useMemo } from 'react';
 
 import { type Locale, type Translator, createTranslator, defaultLocale } from './index';

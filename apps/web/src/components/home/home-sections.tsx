@@ -1,40 +1,35 @@
-'use client';
-
-import { useAppConfig } from '@awez/api';
-import { useI18n } from '@awez/i18n/react';
+import { type Locale, createTranslator } from '@awez/i18n';
 import { Sparkles } from 'lucide-react';
 import type { ReactNode } from 'react';
 
 import { ErrorState } from '@/components/error-state';
 import { Skeleton } from '@/components/skeleton';
+import { type HomeData, loadHome } from '@/server/home';
 
-/**
- * What sits under the header. It waits for the API's configuration: a skeleton while it loads,
- * the API's message with a retry when it fails. The sections themselves come with task 003.
- */
-export function HomeSections(): ReactNode {
-  const { locale, t } = useI18n();
-  const config = useAppConfig(locale);
-
-  if (config.isPending) {
-    return (
-      <div aria-busy="true" className="flex flex-col gap-3 p-4.5">
-        <span className="sr-only">{t('state.loading')}</span>
-        <Skeleton className="h-6 w-2/5" />
-        <div className="grid grid-cols-3 gap-3">
-          <Skeleton className="h-24 rounded-lg" />
-          <Skeleton className="h-24 rounded-lg" />
-          <Skeleton className="h-24 rounded-lg" />
-        </div>
-        <Skeleton className="h-28 rounded-lg" />
+/** Shown while the server waits for the API: the shape of what is coming, never a blank screen. */
+export function HomeSkeleton({ locale }: { locale: Locale }): ReactNode {
+  return (
+    <div aria-busy="true" className="flex flex-col gap-3 p-4.5">
+      <span className="sr-only">{createTranslator(locale)('state.loading')}</span>
+      <Skeleton className="h-6 w-2/5" />
+      <div className="grid grid-cols-3 gap-3">
+        <Skeleton className="h-24 rounded-lg" />
+        <Skeleton className="h-24 rounded-lg" />
+        <Skeleton className="h-24 rounded-lg" />
       </div>
-    );
-  }
+      <Skeleton className="h-28 rounded-lg" />
+    </div>
+  );
+}
 
-  if (config.isError) {
+/** What sits under the header: the API's failure with a retry, or the sections (task 003 fills them). */
+export function HomeContent({ locale, home }: { locale: Locale; home: HomeData }): ReactNode {
+  const t = createTranslator(locale);
+
+  if (!home.ok) {
     return (
       <div className="p-4.5">
-        <ErrorState error={config.error} onRetry={() => void config.refetch()} />
+        <ErrorState failure={home} />
       </div>
     );
   }
@@ -50,4 +45,8 @@ export function HomeSections(): ReactNode {
       </div>
     </section>
   );
+}
+
+export async function HomeSections({ locale }: { locale: Locale }): Promise<ReactNode> {
+  return <HomeContent locale={locale} home={await loadHome(locale)} />;
 }

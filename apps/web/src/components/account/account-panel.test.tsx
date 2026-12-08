@@ -4,14 +4,14 @@ import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
 
 import { apiError } from '@/test/fixtures';
-import { renderApp } from '@/test/render';
+import { renderScreen } from '@/test/render';
 import { browser, server } from '@/test/server';
 
 import { AccountPanel } from './account-panel';
 
 describe('the account panel', () => {
   it('asks a guest to sign in, with no local form when the fake driver is off', async () => {
-    renderApp(<AccountPanel fakeSignIn={false} />);
+    renderScreen(<AccountPanel fakeSignIn={false} />);
 
     expect(await screen.findByRole('heading', { name: 'سجّل دخولك' })).toBeInTheDocument();
     expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
@@ -20,7 +20,7 @@ describe('the account panel', () => {
   it('signs in through the local form, shows the account, and signs out', async () => {
     const user = userEvent.setup();
 
-    renderApp(<AccountPanel fakeSignIn />);
+    renderScreen(<AccountPanel fakeSignIn />);
 
     await user.type(await screen.findByRole('textbox', { name: 'البريد الإلكتروني' }), 'mona@example.com');
     await user.click(screen.getByRole('button', { name: 'دخول' }));
@@ -34,7 +34,7 @@ describe('the account panel', () => {
 
   it('shows the account of a resident who is already signed in', async () => {
     browser.signedIn = true;
-    renderApp(<AccountPanel fakeSignIn={false} />);
+    renderScreen(<AccountPanel fakeSignIn={false} />);
 
     expect(await screen.findByText('داخل باسم منى السيد')).toBeInTheDocument();
   });
@@ -48,7 +48,7 @@ describe('the account panel', () => {
 
     const user = userEvent.setup();
 
-    renderApp(<AccountPanel fakeSignIn />);
+    renderScreen(<AccountPanel fakeSignIn />);
 
     await user.type(await screen.findByRole('textbox', { name: 'البريد الإلكتروني' }), 'mona@example.com');
     await user.click(screen.getByRole('button', { name: 'دخول' }));
@@ -64,9 +64,10 @@ describe('the account panel', () => {
       ),
     );
 
-    renderApp(<AccountPanel fakeSignIn={false} />);
+    renderScreen(<AccountPanel fakeSignIn={false} />);
 
-    expect(await screen.findByRole('alert')).toHaveTextContent('مقدرناش نوصل.');
+    // A fault of the server is asked twice more before the screen gives up.
+    expect(await screen.findByRole('alert', {}, { timeout: 8000 })).toHaveTextContent('مقدرناش نوصل.');
     expect(screen.getByRole('button', { name: 'حاول تاني' })).toBeInTheDocument();
-  });
+  }, 10_000);
 });

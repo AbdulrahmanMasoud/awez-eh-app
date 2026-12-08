@@ -1,3 +1,6 @@
+import { mkdirSync } from 'node:fs';
+import path from 'node:path';
+
 import { type Page, expect, test } from '@playwright/test';
 
 import { appConfig } from '../src/config';
@@ -8,6 +11,25 @@ import { apiControl, expectAccessible, resetApi, signIn } from './support';
 
 test.beforeEach(() => resetApi());
 test.afterAll(() => resetApi());
+
+/**
+ * The craftsman's screens exist only against the stand-in API (DECISIONS 77), so their
+ * screenshots for the report come from here, named `*-mock`. `AWEZ_SHOTS=1` keeps them.
+ */
+const shots =
+  process.env.AWEZ_SHOTS === '1' ? path.resolve(import.meta.dirname, '../../../docs/reports/img/006') : null;
+
+async function shot(page: Page, name: string): Promise<void> {
+  if (shots === null) {
+    return;
+  }
+
+  mkdirSync(shots, { recursive: true });
+  await page.screenshot({
+    path: path.join(shots, `${name}-mock-${page.viewportSize()?.width ?? 0}.png`),
+    fullPage: true,
+  });
+}
 
 /** A signed-in account with a confirmed number, whose browser gives its place. */
 async function resident(page: Page): Promise<void> {
@@ -120,6 +142,7 @@ test('an urgent request: written, offered on while it waits, and the chosen craf
   // The page asks again every few seconds; the stand-in has an offer on the second read.
   await expect(page.getByRole('heading', { name: 'العروض وصلت' })).toBeVisible({ timeout: 10_000 });
   await expectAccessible(page);
+  await shot(page, 'urgent-offers');
   await page.getByRole('button', { name: 'اختاره' }).click();
 
   await expect(page).toHaveURL(/\/bookings\/01a21316-/);
@@ -145,6 +168,7 @@ test("craftsman mode: available with the browser's place, an offer on a job, and
   await job.getByRole('textbox', { name: 'هتوصل خلال كام دقيقة؟' }).fill('20');
   await job.getByRole('button', { name: 'قدّم عرض' }).click();
   await expect(job.getByText('عرضك: 20 دقيقة')).toBeVisible();
+  await shot(page, 'provider-urgent');
 
   await page.goto('/me/provider/reviews');
 
@@ -155,6 +179,7 @@ test("craftsman mode: available with the browser's place, an offer on a job, and
   await expectAccessible(page);
   await review.getByRole('button', { name: 'ابعت الرد' }).click();
   await expect(review.getByText('شكرًا يا فندم')).toBeVisible();
+  await shot(page, 'provider-reviews');
 });
 
 test('the bookings in English, left to right', async ({ page }) => {
@@ -165,4 +190,5 @@ test('the bookings in English, left to right', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('dir', 'ltr');
   await expect(page.getByRole('heading', { level: 1, name: 'Booking details' })).toBeVisible();
   await expectAccessible(page);
+  await shot(page, 'booking-en');
 });

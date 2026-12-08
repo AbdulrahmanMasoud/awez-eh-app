@@ -161,7 +161,7 @@ test('the real API: a visit booked, moved and cancelled; a brokered viewing; an 
 
   await page.goto(`/real-estate/${property.id}`);
   await page.getByRole('button', { name: 'احجز معاينة' }).click();
-  await page.getByRole('dialog').getByLabel('اليوم').selectOption({ index: 1 });
+  await page.getByRole('dialog').getByLabel('اليوم').selectOption({ index: 4 });
   await page.getByRole('dialog').getByLabel('الساعة').selectOption('11');
   await page.getByRole('dialog').getByRole('button', { name: 'ابعت الطلب' }).click();
   await page.getByRole('dialog').getByRole('link', { name: 'تابع الحجز' }).click();

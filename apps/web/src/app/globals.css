@@ -31,3 +31,24 @@
     }
   }
 }
+
+/* Map pins (components/browse/map-view.tsx): drawn by MapLibre outside React, so styled here. */
+@layer components {
+  .awez-pin {
+    display: block;
+    min-height: 2rem;
+    padding: 0.25rem 0.625rem;
+    border-radius: 999px;
+    background: var(--color-green);
+    color: var(--color-white);
+    font: 600 0.8125rem/1.5rem var(--font-sans);
+    white-space: nowrap;
+    box-shadow: 0 2px 6px color-mix(in srgb, var(--color-ink) 25%, transparent);
+  }
+
+  .awez-pin-area {
+    background: var(--color-card);
+    color: var(--color-green-dark);
+    outline: 6px solid color-mix(in srgb, var(--color-green) 22%, transparent);
+  }
+}

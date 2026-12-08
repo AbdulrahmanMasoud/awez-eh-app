@@ -49,10 +49,25 @@ describe('the home sections', () => {
     expect(screen.getByText('جاري التحميل…').closest('[aria-busy="true"]')).not.toBeNull();
   });
 
-  it('shows the content once the API answered', () => {
+  it('shows the shortcuts, the urgent card and the four areas once the API answered', () => {
     renderApp(<HomeContent locale="ar" home={{ ok: true, config: appConfig }} />);
 
-    expect(screen.getByRole('heading', { name: 'الأقسام جاية في الطريق' })).toBeInTheDocument();
+    const shortcuts = screen.getByRole('navigation', { name: 'اختصارات' });
+
+    expect(within(shortcuts).getByRole('link', { name: 'شقة إيجار' })).toHaveAttribute(
+      'href',
+      '/real-estate?purpose=rent',
+    );
+    expect(screen.getByRole('heading', { name: 'طوارئ؟ صنايعي في 30 دقيقة' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'اطلب دلوقتي' })).toHaveAttribute('href', '/urgent');
+
+    const areas = screen.getByRole('region', { name: 'الأقسام' });
+
+    expect(
+      within(areas)
+        .getAllByRole('link')
+        .map((link) => link.getAttribute('href')),
+    ).toEqual(['/categories', '/real-estate', '/services', '/places', '/used']);
   });
 
   it('shows the message the API gave, and asks the server again on retry', async () => {

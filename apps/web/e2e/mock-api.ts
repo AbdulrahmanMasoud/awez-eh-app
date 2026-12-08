@@ -9,7 +9,7 @@ import { createServer } from 'node:http';
 
 import { getResponse, http, HttpResponse, type HttpHandler } from 'msw';
 
-import { errors } from '../src/test/fixtures.ts';
+import { errors, pixel } from '../src/test/fixtures.ts';
 import { type World, apiHandlers, confirmPhone, hasKnownToken, newWorld } from '../src/test/handlers.ts';
 
 const port = Number(process.env.MOCK_API_PORT ?? 8099);
@@ -35,7 +35,13 @@ const overrides: HttpHandler[] = [
   }),
 ];
 
-const handlers = [...overrides, ...apiHandlers('/api/v1', hasKnownToken, () => world)];
+// Photos of the fixtures: one PNG for every size.
+const png = Uint8Array.from(Buffer.from(pixel.split(',')[1] ?? '', 'base64')).buffer;
+const media = http.get('*/media/:name', () =>
+  HttpResponse.arrayBuffer(png, { headers: { 'Content-Type': 'image/png' } }),
+);
+
+const handlers = [...overrides, media, ...apiHandlers('/api/v1', hasKnownToken, () => world)];
 
 createServer(async (incoming, outgoing) => {
   const chunks: Buffer[] = [];
@@ -51,7 +57,8 @@ createServer(async (incoming, outgoing) => {
     const control = JSON.parse(body.toString() || '{}') as {
       config?: Mode;
       reset?: boolean;
-      world?: Partial<World>;
+      world?: Partial<Omit<World, 'browse'>>;
+      browse?: { favoritesFull?: boolean; listsFail?: boolean };
       account?: Partial<World['account']>;
       whatsappArrived?: boolean;
     };
@@ -67,6 +74,7 @@ createServer(async (incoming, outgoing) => {
 
     Object.assign(world, control.world ?? {});
     Object.assign(world.account, control.account ?? {});
+    Object.assign(world.browse, control.browse ?? {});
 
     if (control.whatsappArrived) {
       confirmPhone(world);

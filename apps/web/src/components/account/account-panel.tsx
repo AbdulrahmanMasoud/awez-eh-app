@@ -6,12 +6,14 @@ import { formatPhone } from '@awez/logic';
 import {
   Bell,
   ChevronLeft,
+  Heart,
   LogOut,
   type LucideIcon,
   MessageCircle,
   Sparkles,
   UserRound,
   UserRoundPen,
+  UserX,
 } from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
@@ -73,7 +75,7 @@ export function AccountPanel(): ReactNode {
               label={t('account.photoOf', { name: account.name ?? '' })}
             />
             <div className="flex min-w-0 flex-col items-start gap-1">
-              <p className="truncate text-lg font-bold">{account.name}</p>
+              <p className="max-w-full truncate text-lg font-bold">{account.name}</p>
               {account.needs_phone === false && account.phone ? (
                 <>
                   <p dir="ltr" className="text-muted">
@@ -84,7 +86,7 @@ export function AccountPanel(): ReactNode {
                   </span>
                 </>
               ) : (
-                <p className="truncate text-muted">{account.email}</p>
+                <p className="max-w-full truncate text-muted">{account.email}</p>
               )}
             </div>
           </div>
@@ -100,6 +102,8 @@ export function AccountPanel(): ReactNode {
           <Menu title={t('account.myAccount')}>
             <MenuLink href="/me/profile" icon={UserRoundPen} label={t('account.menuProfile')} />
             <MenuLink href="/me/settings/notifications" icon={Bell} label={t('account.menuNotifications')} />
+            <MenuLink href="/me/favorites" icon={Heart} label={t('account.menuFavorites')} />
+            <MenuLink href="/me/blocks" icon={UserX} label={t('account.menuBlocks')} />
           </Menu>
         </>
       )}

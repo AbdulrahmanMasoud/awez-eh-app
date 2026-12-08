@@ -30,6 +30,7 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
 
   const client = createClient<paths>({
     baseUrl: options.baseUrl,
+    querySerializer: serializeQuery,
     fetch: async (request) => platformFetch(await rewritten(request, options)),
   });
 
@@ -89,6 +90,33 @@ async function rewritten(request: Request, options: ApiClientOptions): Promise<R
     credentials: request.credentials,
     ...(hasBody ? { body: await request.arrayBuffer() } : {}),
   });
+}
+
+/**
+ * A query as the API reads it: a list is `name[]=a&name[]=b` (Laravel takes no repeated bare
+ * names), and what is empty is left out, so a cleared filter is not sent as an empty value.
+ */
+export function serializeQuery(query: Record<string, unknown>): string {
+  const params = new URLSearchParams();
+
+  for (const [name, value] of Object.entries(query)) {
+    for (const item of Array.isArray(value) ? value : [value]) {
+      if (item !== undefined && item !== null && item !== '') {
+        params.append(Array.isArray(value) ? `${name}[]` : name, String(item));
+      }
+    }
+  }
+
+  return params.toString();
+}
+
+/** The whole body of an answer the client already checked: a list's rows with its `meta`. */
+export function bodyOf<T>(result: { data?: T | undefined }): T {
+  if (result.data === undefined) {
+    throw new ApiError('', 'unexpected_response', 0);
+  }
+
+  return result.data;
 }
 
 /** The `data` of an answer the client already checked. */

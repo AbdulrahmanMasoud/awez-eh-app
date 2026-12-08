@@ -37,12 +37,12 @@ test('offline: a visited page still opens, an unvisited one gets the offline pag
   // The worker takes the page over (clientsClaim) and finishes caching the shell.
   await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
   await page.reload();
-  await expect(page.getByRole('heading', { name: 'الأقسام جاية في الطريق' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'طوارئ؟ صنايعي في 30 دقيقة' })).toBeVisible();
 
   await page.waitForLoadState('networkidle');
   await context.setOffline(true);
 
-  await expect(page.getByRole('status')).toContainText('مفيش اتصال بالإنترنت');
+  await expect(page.getByRole('status').filter({ hasText: 'مفيش اتصال بالإنترنت' })).toBeVisible();
 
   // When the connection drops, the router of the page being left rewrites its own history
   // entry (a same-document navigation), and in a scripted `goto` that can cancel the load that

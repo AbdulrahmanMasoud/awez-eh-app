@@ -2,7 +2,7 @@
 
 import type { MessageKey } from '@awez/i18n';
 import { useT } from '@awez/i18n/react';
-import type { FormMessageKey } from '@awez/logic';
+import type { BrowseMessageKey, FormMessageKey } from '@awez/logic';
 import type { FieldError } from 'react-hook-form';
 
 /** A schema's message is a key to translate; the API's is already a sentence. */
@@ -14,7 +14,9 @@ export function useFieldMessage(): (error: FieldError | undefined) => string | u
       return undefined;
     }
 
-    // Every `FormMessageKey` is a `MessageKey`: this line stops compiling if one is missing.
-    return error.type === 'api' ? error.message : t(error.message as FormMessageKey satisfies MessageKey);
+    // Every key a schema gives is a `MessageKey`: this line stops compiling if one is missing.
+    return error.type === 'api'
+      ? error.message
+      : t(error.message as FormMessageKey | BrowseMessageKey satisfies MessageKey);
   };
 }

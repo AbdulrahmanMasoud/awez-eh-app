@@ -1,7 +1,8 @@
 import type { Account, NotificationPreferences } from '@awez/api';
 import { http, HttpResponse, type HttpHandler } from 'msw';
 
-import { account, apiError, appConfig, districts, errors, notificationPreferences, phone, pixel } from './fixtures.ts';
+import { type BrowseWorld, browseHandlers, newBrowseWorld } from './browse-handlers.ts';
+import { account, apiError, appConfig, errors, notificationPreferences, phone, pixel } from './fixtures.ts';
 
 /** The token the mocked API knows. Anything else is a guest. */
 export const knownToken = 'e2e-known-token';
@@ -22,6 +23,8 @@ export interface World {
   confirmationSeconds: number;
   /** After `DELETE /me` the token is no longer known. */
   deleted: boolean;
+  /** Favorites, blocks, reports and viewings (W3). */
+  browse: BrowseWorld;
 }
 
 export function newWorld(): World {
@@ -33,6 +36,7 @@ export function newWorld(): World {
     attemptsLeft: 5,
     confirmationSeconds: 600,
     deleted: false,
+    browse: newBrowseWorld(),
   };
 }
 
@@ -69,7 +73,6 @@ export function apiHandlers(
     http.get(path('/app/config'), () =>
       HttpResponse.json({ data: { ...appConfig, phone_confirmation: world().phoneMethod } }),
     ),
-    http.get(path('/places/options'), () => HttpResponse.json({ data: { districts } })),
 
     http.post(path('/auth/google'), async ({ request }) => {
       const { id_token: idToken } = (await request.json()) as { id_token: string };
@@ -225,5 +228,12 @@ export function apiHandlers(
 
       return HttpResponse.json({ data: state.preferences });
     }),
+
+    ...browseHandlers(
+      prefix,
+      signedIn,
+      () => world().account.needs_phone === true,
+      () => world().browse,
+    ),
   ];
 }

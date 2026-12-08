@@ -16,13 +16,16 @@
     "@awez/i18n": "workspace:*",
     "@awez/logic": "workspace:*",
     "@awez/tokens": "workspace:*",
+    "@radix-ui/react-dialog": "^1.3.4",
     "@serwist/next": "^9.6.0",
     "@tanstack/react-query": "^5.108.6",
     "lucide-react": "^1.88.0",
     "next": "^16.5.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "serwist": "^9.6.0"
+    "react-hook-form": "^7.93.0",
+    "serwist": "^9.6.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@awez/config": "workspace:*",

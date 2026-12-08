@@ -1,0 +1,58 @@
+import './globals.css';
+
+import { createTranslator, direction } from '@awez/i18n';
+import { colors } from '@awez/tokens';
+import type { Metadata, Viewport } from 'next';
+import { Readex_Pro } from 'next/font/google';
+import type { ReactNode } from 'react';
+
+import { BottomNav } from '@/components/bottom-nav';
+import { OfflineBanner } from '@/components/offline-banner';
+import { currentLocale } from '@/server/locale';
+
+import { Providers } from './providers';
+
+// Downloaded at build time and served from the app: the browser never asks a font CDN.
+const readex = Readex_Pro({ subsets: ['arabic', 'latin'], variable: '--font-readex', display: 'swap' });
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = createTranslator(await currentLocale());
+  const title = `${t('app.name')}${t('app.mark')}`;
+
+  return {
+    title: { default: title, template: `%s | ${title}` },
+    description: t('app.description'),
+    applicationName: title,
+    appleWebApp: { capable: true, title, statusBarStyle: 'default' },
+    formatDetection: { telephone: false },
+  };
+}
+
+export const viewport: Viewport = { themeColor: colors.green, width: 'device-width', initialScale: 1 };
+
+export default async function RootLayout({ children }: { children: ReactNode }): Promise<ReactNode> {
+  const locale = await currentLocale();
+  const t = createTranslator(locale);
+
+  return (
+    <html lang={locale} dir={direction(locale)} className={readex.variable}>
+      <body className="bg-background font-sans text-ink antialiased">
+        <a
+          href="#content"
+          className="sr-only z-20 rounded-md bg-card px-4 py-3 font-semibold text-ink focus:not-sr-only focus:fixed focus:start-3 focus:top-3"
+        >
+          {t('app.skipToContent')}
+        </a>
+        <Providers locale={locale}>
+          <div className="mx-auto flex min-h-dvh w-full max-w-xl flex-col pb-24">
+            <OfflineBanner />
+            <main id="content" className="flex flex-1 flex-col">
+              {children}
+            </main>
+          </div>
+          <BottomNav />
+        </Providers>
+      </body>
+    </html>
+  );
+}

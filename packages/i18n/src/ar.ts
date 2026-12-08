@@ -1,0 +1,77 @@
+/**
+ * Arabic, the source: its shape is the type every other language must match. A value with
+ * plural forms is an object keyed by Intl.PluralRules categories and is asked with `count`.
+ * `{name}` marks a value filled in at the call.
+ */
+export const ar = {
+  app: {
+    name: 'عاوز إيه',
+    mark: '؟',
+    tagline: 'كل اللي محتاجه في مدينتك',
+    description: 'عقارات، صنايعية، مطاعم ومحلات، ومستعمل في مدينة السادات. اكتب طلبك والناس المناسبة ترد عليك.',
+    skipToContent: 'انتقل للمحتوى',
+  },
+  nav: {
+    label: 'التنقل الرئيسي',
+    home: 'الرئيسية',
+    categories: 'الأقسام',
+    add: 'أضف',
+    requests: 'الطلبات',
+    account: 'حسابي',
+  },
+  home: {
+    morning: 'صباح الخير',
+    evening: 'مساء الخير',
+    greetingNamed: '{greeting} يا {name}',
+    title: 'عاوز إيه النهارده؟',
+    searchLabel: 'بحث',
+    searchPlaceholder: 'شقة إيجار، سباك، مطعم مشويات…',
+    askTitle: 'ملقتش اللي بتدور عليه؟',
+    askSubtitle: 'اطلب وهيوصلك رد',
+    askAction: 'اكتب طلبك',
+    notifications: 'الإشعارات',
+    cityLabel: 'المدينة: {name}',
+    cityFallback: 'السادات',
+    comingTitle: 'الأقسام جاية في الطريق',
+    comingBody: 'العقارات والصنايعية والمحلات والمستعمل هتظهر هنا.',
+  },
+  account: {
+    signedOutTitle: 'سجّل دخولك',
+    signedOutBody: 'عشان تضيف إعلان أو تكتب طلب أو تحفظ اللي عجبك.',
+    signIn: 'تسجيل الدخول',
+    signOut: 'تسجيل الخروج',
+    language: 'اللغة',
+    arabic: 'العربية',
+    english: 'English',
+    devSignInTitle: 'دخول تجريبي (للتطوير فقط)',
+    devSignInEmail: 'البريد الإلكتروني',
+    devSignInAction: 'دخول',
+    devSignInInvalid: 'اكتب بريد إلكتروني صحيح.',
+    signedInAs: 'داخل باسم {name}',
+  },
+  state: {
+    loading: 'جاري التحميل…',
+    retry: 'حاول تاني',
+    offlineBanner: 'مفيش اتصال بالإنترنت. اللي قدامك آخر حاجة اتحمّلت.',
+    offlineTitle: 'مفيش اتصال بالإنترنت',
+    offlineBody: 'افتح النت وجرّب تاني. اللي فتحته قبل كده هيفضل شغال.',
+    errorTitle: 'حصلت مشكلة',
+    errorFallback: 'مقدرناش نكمّل الطلب. جرّب تاني بعد شوية.',
+    notFoundTitle: 'الصفحة مش موجودة',
+    notFoundBody: 'ممكن تكون اتشالت أو الرابط غلط.',
+    backHome: 'ارجع للرئيسية',
+    comingBody: 'الجزء ده لسه بيتبني وهيفتح قريب.',
+    comingSoon: 'قريب',
+  },
+  units: {
+    egp: 'ج.م',
+    results: {
+      zero: 'مفيش نتايج',
+      one: 'نتيجة واحدة',
+      two: 'نتيجتين',
+      few: '{count} نتايج',
+      many: '{count} نتيجة',
+      other: '{count} نتيجة',
+    },
+  },
+} as const;

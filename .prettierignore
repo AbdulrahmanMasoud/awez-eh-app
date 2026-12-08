@@ -1,0 +1,12 @@
+# Written by the owner or by a tool: not ours to reformat.
+docs/
+*.md
+pnpm-lock.yaml
+packages/api/src/schema.d.ts
+.worktrees/
+**/.next/
+**/public/sw.js
+**/public/swe-worker-*.js
+**/playwright-report/
+**/test-results/
+**/next-env.d.ts

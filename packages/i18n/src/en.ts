@@ -506,7 +506,8 @@ export const en = {
     claimFind: 'Find your shop',
     phoneNeededTitle: 'Confirm your number first',
     phoneNeededBody: 'Publishing needs a confirmed mobile number, so people can trust the listings.',
-    reviewNotice: 'Your listing is reviewed before it is published, to keep listings good. A review usually takes less than an hour.',
+    reviewNotice:
+      'Your listing is reviewed before it is published, to keep listings good. A review usually takes less than an hour.',
     send: 'Publish',
     saveDraft: 'Save as a draft',
     saveChanges: 'Save the changes',
@@ -520,7 +521,8 @@ export const en = {
     toMyListings: 'My listings',
     draftRestored: 'We brought back what you were writing.',
     draftStartOver: 'Start over',
-    offlineForm: 'You are offline. What you wrote is kept on this device, and you can send it once you are back online.',
+    offlineForm:
+      'You are offline. What you wrote is kept on this device, and you can send it once you are back online.',
     waitUploads: 'Wait for the photos to finish uploading.',
     notEditable: 'This listing can no longer be edited.',
     notYours: 'This listing does not exist or is not yours.',
@@ -721,7 +723,8 @@ export const en = {
     create: 'Send the profile to review',
     status: 'Profile status',
     verifyTitle: 'The "verified" badge',
-    verifyLead: 'Send the front and the back of your ID, and people see you are verified. The photos are kept privately and deleted 30 days after the decision.',
+    verifyLead:
+      'Send the front and the back of your ID, and people see you are verified. The photos are kept privately and deleted 30 days after the decision.',
     idFront: 'Front of the ID',
     idBack: 'Back of the ID',
     holdingId: 'You holding the ID (optional)',
@@ -733,7 +736,8 @@ export const en = {
     verifyRejected: 'The verification request was refused: {reason}',
     verifiedBadge: 'Your profile is verified.',
     archiveTitle: 'Close the profile for good?',
-    archiveBody: 'It disappears, and you cannot edit it or open another profile in the app. To stop for a while, pause it.',
+    archiveBody:
+      'It disappears, and you cannot edit it or open another profile in the app. To stop for a while, pause it.',
   },
   claim: {
     title: 'This is my place',
@@ -742,7 +746,8 @@ export const en = {
     note: 'Who are you to the place?',
     notePlaceholder: 'For example: I own the pharmacy and have its commercial register.',
     proof: 'Photos of proof (1 to 3)',
-    proofHint: 'The shop’s sign with you, or the commercial register. Kept privately and deleted 30 days after the decision.',
+    proofHint:
+      'The shop’s sign with you, or the commercial register. Kept privately and deleted 30 days after the decision.',
     send: 'Send the request',
     sent: 'Your request is sent. We will tell you the decision.',
     notClaimable: 'This place already has an owner on the app.',

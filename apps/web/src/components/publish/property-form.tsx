@@ -5,7 +5,7 @@ import { useAppConfig, useMyListing, useRealEstateOptions, useSaveProperty } fro
 import { useI18n } from '@awez/i18n/react';
 import { type PropertyFormBody, type PropertyFormValues, changedFields, poundsText, propertySchema } from '@awez/logic';
 import { type ReactNode, useState } from 'react';
-import { Controller, type FieldError, useForm } from 'react-hook-form';
+import { Controller, type FieldError, useForm, useWatch } from 'react-hook-form';
 
 import { DistrictPicker } from '@/components/district-picker';
 import { ErrorNote } from '@/components/ui/notice';
@@ -176,9 +176,12 @@ function PropertyForm({
   );
   const [restoredShown, setRestoredShown] = useState(draft.opened !== null);
   const [leftover, setLeftover] = useState<string[]>([]);
-  const form = useForm<PropertyFormValues, unknown, PropertyFormBody>({ resolver: zodResolver(propertySchema), defaultValues: opened });
+  const form = useForm<PropertyFormValues, unknown, PropertyFormBody>({
+    resolver: zodResolver(propertySchema),
+    defaultValues: opened,
+  });
   const errors = form.formState.errors;
-  const chosenPurpose = form.watch('purpose');
+  const chosenPurpose = useWatch({ control: form.control, name: 'purpose' });
   const [before] = useState(() =>
     property === undefined
       ? {}
@@ -221,7 +224,10 @@ function PropertyForm({
         return;
       }
 
-      save.mutate({ id: property.id ?? '', body: change as PropertyChange }, { onSuccess: () => after('changed', 'properties'), onError });
+      save.mutate(
+        { id: property.id ?? '', body: change as PropertyChange },
+        { onSuccess: () => after('changed', 'properties'), onError },
+      );
     });
 
   const startOver = (): void => {

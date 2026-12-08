@@ -76,8 +76,16 @@ export function Verification({ provider }: { provider: MyProvider }): ReactNode 
           }
         }}
       >
-        <FileChoice label={t('providerForm.idFront')} file={files.id_front} onFile={(file) => setFiles({ ...files, id_front: file })} />
-        <FileChoice label={t('providerForm.idBack')} file={files.id_back} onFile={(file) => setFiles({ ...files, id_back: file })} />
+        <FileChoice
+          label={t('providerForm.idFront')}
+          file={files.id_front}
+          onFile={(file) => setFiles({ ...files, id_front: file })}
+        />
+        <FileChoice
+          label={t('providerForm.idBack')}
+          file={files.id_back}
+          onFile={(file) => setFiles({ ...files, id_back: file })}
+        />
         <FileChoice
           label={t('providerForm.holdingId')}
           file={files.holding_id}
@@ -132,7 +140,12 @@ export function FileChoice({
           event.target.value = '';
         }}
       />
-      <Button look="outline" className="shrink-0 px-3.5 text-sm" aria-describedby={id} onClick={() => input.current?.click()}>
+      <Button
+        look="outline"
+        className="shrink-0 px-3.5 text-sm"
+        aria-describedby={id}
+        onClick={() => input.current?.click()}
+      >
         {t(file ? 'providerForm.changeFile' : 'providerForm.chooseFile')}
       </Button>
     </div>

@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
-import { ListTabs, MyListings, tabOf } from '@/components/publish/my-listings';
+import { ListTabs, MyListings } from '@/components/publish/my-listings';
+import { tabOf } from '@/lib/publish/tabs';
 import { SignedInScreen, screenMetadata } from '@/components/publish/signed-in-screen';
 
 export function generateMetadata(): Promise<Metadata> {

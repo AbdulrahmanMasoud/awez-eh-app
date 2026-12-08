@@ -12,7 +12,7 @@ import {
   placeSchema,
 } from '@awez/logic';
 import { type ReactNode, useState } from 'react';
-import { Controller, type FieldError, useForm } from 'react-hook-form';
+import { Controller, type FieldError, useForm, useWatch } from 'react-hook-form';
 
 import { DistrictPicker } from '@/components/district-picker';
 import { Button } from '@/components/ui/button';
@@ -176,22 +176,16 @@ export function EditPlace({ id }: { id: string }): ReactNode {
   );
 }
 
-function PlaceForm({
-  options,
-  limit,
-  place,
-}: {
-  options: PlacesOptions;
-  limit: number;
-  place?: PlacePage;
-}): ReactNode {
+function PlaceForm({ options, limit, place }: { options: PlacesOptions; limit: number; place?: PlacePage }): ReactNode {
   const { t, locale } = useI18n();
   const session = useSession();
   const message = useFieldMessage();
   const save = useSavePlace();
   const after = useAfterSave();
   const creating = place === undefined;
-  const draft = useDraft<Values>(creating && session.data?.user?.id ? `awez.draft.${session.data.user.id}.place` : null);
+  const draft = useDraft<Values>(
+    creating && session.data?.user?.id ? `awez.draft.${session.data.user.id}.place` : null,
+  );
   const opened = place === undefined ? (draft.opened?.values ?? emptyValues) : placeValues(place);
   const [photos, setPhotos] = useState<PhotoSlot[]>(() =>
     place === undefined ? [...(draft.opened?.photos.photos ?? [])] : slotsOf(place.photos),
@@ -210,7 +204,7 @@ function PlaceForm({
     defaultValues: opened,
   });
   const errors = form.formState.errors;
-  const parentId = parentOf(options, form.watch('category_id'));
+  const parentId = parentOf(options, useWatch({ control: form.control, name: 'category_id' }));
   const parent = (options.categories ?? []).find((category) => category.id === parentId);
   const [before] = useState(() =>
     place === undefined

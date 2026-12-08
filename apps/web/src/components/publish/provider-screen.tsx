@@ -1,13 +1,7 @@
 'use client';
 
 import type { ApiError, MyProvider, Photo, ProviderBody, ProviderChange, ServicesOptions } from '@awez/api';
-import {
-  useAppConfig,
-  useMyProvider,
-  useProviderAction,
-  useSaveProvider,
-  useServicesOptions,
-} from '@awez/api/react';
+import { useAppConfig, useMyProvider, useProviderAction, useSaveProvider, useServicesOptions } from '@awez/api/react';
 import { useI18n } from '@awez/i18n/react';
 import {
   type ProviderFormBody,
@@ -19,7 +13,7 @@ import {
 } from '@awez/logic';
 import { BadgeCheck, Plus, X } from 'lucide-react';
 import { type ReactNode, useMemo, useState } from 'react';
-import { Controller, type FieldError, useFieldArray, useForm } from 'react-hook-form';
+import { Controller, type FieldError, useFieldArray, useForm, useWatch } from 'react-hook-form';
 
 import { DistrictPicker } from '@/components/district-picker';
 import { Button } from '@/components/ui/button';
@@ -213,13 +207,13 @@ function ProviderForm({
   });
   const prices = useFieldArray({ control: form.control, name: 'prices' });
   const errors = form.formState.errors;
-  const tradeIds = form.watch('trade_ids');
+  const tradeIds = useWatch({ control: form.control, name: 'trade_ids' });
   const trades = choicesOf(options.trades, locale);
   const [before] = useState(() =>
     provider === undefined
       ? {}
-      : (schema.safeParse({ ...opened, work_photos: photoIds(slotsOf((provider.work_photos ?? []) as Photo[])) }).data ??
-        {}),
+      : (schema.safeParse({ ...opened, work_photos: photoIds(slotsOf((provider.work_photos ?? []) as Photo[])) })
+          .data ?? {}),
   );
 
   return (
@@ -379,7 +373,9 @@ function ProviderForm({
         ))}
         <Button
           look="outline"
-          onClick={() => prices.append({ label: '', price_from: '', price_to: '', unit: options.units?.[0]?.value ?? '' })}
+          onClick={() =>
+            prices.append({ label: '', price_from: '', price_to: '', unit: options.units?.[0]?.value ?? '' })
+          }
         >
           <Plus aria-hidden="true" className="size-4" />
           {t('providerForm.addPrice')}

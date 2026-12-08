@@ -45,7 +45,9 @@ export function StatusTag({ status }: { status: string | undefined }): ReactNode
   const label = (known as readonly string[]).includes(status) ? t(`listing.status.${status as KnownStatus}`) : status;
 
   return (
-    <span className={`self-start rounded-full px-2.5 py-0.5 text-xs font-semibold ${tones[status] ?? 'bg-line text-ink'}`}>
+    <span
+      className={`self-start rounded-full px-2.5 py-0.5 text-xs font-semibold ${tones[status] ?? 'bg-line text-ink'}`}
+    >
       {label}
     </span>
   );
@@ -101,7 +103,9 @@ export function MoveButtons({
           <Dialog.Overlay className="fixed inset-0 z-40 bg-ink/50" />
           <Dialog.Content className="fixed inset-x-4 top-1/2 z-50 mx-auto flex max-w-md -translate-y-1/2 flex-col gap-3 rounded-xl bg-card p-5">
             <Dialog.Title className="text-lg font-bold">
-              {asking === 'archive' ? (archiveTitle ?? t('listing.confirmArchiveTitle')) : t('listing.confirmFinalTitle')}
+              {asking === 'archive'
+                ? (archiveTitle ?? t('listing.confirmArchiveTitle'))
+                : t('listing.confirmFinalTitle')}
             </Dialog.Title>
             <Dialog.Description className="text-muted">
               {asking === 'archive' ? (archiveBody ?? t('listing.confirmArchiveBody')) : t('listing.confirmFinalBody')}

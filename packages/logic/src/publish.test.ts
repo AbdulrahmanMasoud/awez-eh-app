@@ -192,12 +192,27 @@ describe("a place's hours", () => {
 describe("a place's item and offer", () => {
   it('makes an item with an optional price', () => {
     expect(
-      itemSchema.parse({ name: 'بيتزا', section: 'البيتزا', description: '', price: '', is_available: true, photo: null }),
+      itemSchema.parse({
+        name: 'بيتزا',
+        section: 'البيتزا',
+        description: '',
+        price: '',
+        is_available: true,
+        photo: null,
+      }),
     ).toEqual({ name: 'بيتزا', section: 'البيتزا', is_available: true });
   });
 
   it("turns an offer's Cairo days into the API's instants: from the start of the first to the end of the last", () => {
-    expect(offerSchema.parse({ title: 'خصم 20%', description: '', starts_on: '2026-12-10', ends_on: '2026-12-12', photo: null })).toEqual({
+    expect(
+      offerSchema.parse({
+        title: 'خصم 20%',
+        description: '',
+        starts_on: '2026-12-10',
+        ends_on: '2026-12-12',
+        photo: null,
+      }),
+    ).toEqual({
       title: 'خصم 20%',
       starts_at: '2026-12-09T22:00:00Z',
       ends_at: '2026-12-12T21:59:59Z',
@@ -205,7 +220,13 @@ describe("a place's item and offer", () => {
   });
 
   it('refuses an offer that ends before it starts', () => {
-    const result = offerSchema.safeParse({ title: 'خصم', description: '', starts_on: '2026-12-12', ends_on: '2026-12-10', photo: null });
+    const result = offerSchema.safeParse({
+      title: 'خصم',
+      description: '',
+      starts_on: '2026-12-12',
+      ends_on: '2026-12-10',
+      photo: null,
+    });
 
     expect(result.error?.issues[0]).toMatchObject({ path: ['ends_on'], message: 'form.endBeforeStart' });
   });

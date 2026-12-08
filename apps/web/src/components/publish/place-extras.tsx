@@ -37,7 +37,14 @@ import { useFieldMessage } from '@/lib/use-field-message';
 import { Section, Switch } from './fields';
 import { PhotoPicker } from './photo-picker';
 
-const emptyItem: ItemFormValues = { name: '', section: '', description: '', price: '', is_available: true, photo: null };
+const emptyItem: ItemFormValues = {
+  name: '',
+  section: '',
+  description: '',
+  price: '',
+  is_available: true,
+  photo: null,
+};
 
 /** The menu or shelf of an owner's place: add, mark available or not, delete. Never reviewed. */
 export function PlaceItems({ placeId }: { placeId: string }): ReactNode {
@@ -67,7 +74,15 @@ export function PlaceItems({ placeId }: { placeId: string }): ReactNode {
               <div className="flex min-w-0 flex-1 flex-col">
                 <span className="truncate font-medium">{item.name}</span>
                 <span className="text-xs text-muted">
-                  {[item.section, item.price?.amount ? formatMoney({ amount: item.price.amount, currency: item.price.currency ?? 'EGP' }, locale === 'en' ? 'en' : 'ar') : null]
+                  {[
+                    item.section,
+                    item.price?.amount
+                      ? formatMoney(
+                          { amount: item.price.amount, currency: item.price.currency ?? 'EGP' },
+                          locale === 'en' ? 'en' : 'ar',
+                        )
+                      : null,
+                  ]
                     .filter(Boolean)
                     .join(' · ')}
                 </span>
@@ -78,7 +93,9 @@ export function PlaceItems({ placeId }: { placeId: string }): ReactNode {
                   className="size-5 accent-green"
                   checked={item.is_available ?? true}
                   disabled={update.isPending}
-                  onChange={(event) => update.mutate({ id: item.id ?? '', body: { is_available: event.target.checked } })}
+                  onChange={(event) =>
+                    update.mutate({ id: item.id ?? '', body: { is_available: event.target.checked } })
+                  }
                 />
                 {t(item.is_available === false ? 'placeForm.itemUnavailable' : 'placeForm.itemAvailable')}
               </label>
@@ -107,8 +124,7 @@ export function PlaceItems({ placeId }: { placeId: string }): ReactNode {
                 setPhoto([]);
                 announce(t('placeForm.savedOnPlace'));
               },
-              onError: (error) =>
-                setApiErrors(error, form.setError, ['name', 'section', 'description', 'price']),
+              onError: (error) => setApiErrors(error, form.setError, ['name', 'section', 'description', 'price']),
             },
           ),
         )}
@@ -139,7 +155,11 @@ export function PlaceItems({ placeId }: { placeId: string }): ReactNode {
         {add.isError && add.error.code !== 'validation_failed' ? (
           <ErrorNote>{add.error.message || t('state.errorFallback')}</ErrorNote>
         ) : null}
-        <Button type="submit" look="outline" disabled={add.isPending || photo.some((slot) => slot.state === 'uploading')}>
+        <Button
+          type="submit"
+          look="outline"
+          disabled={add.isPending || photo.some((slot) => slot.state === 'uploading')}
+        >
           {t(add.isPending ? 'state.saving' : 'placeForm.addItem')}
         </Button>
       </form>
@@ -175,7 +195,8 @@ export function PlaceOffers({ placeId }: { placeId: string }): ReactNode {
           {offers.data.map((offer) => {
             const starts = parseInstant(offer.starts_at ?? '')?.getTime() ?? 0;
             const ends = parseInstant(offer.ends_at ?? '')?.getTime() ?? 0;
-            const state = ends < now ? 'placeForm.offerEnded' : starts > now ? 'placeForm.offerUpcoming' : 'placeForm.offerRunning';
+            const state =
+              ends < now ? 'placeForm.offerEnded' : starts > now ? 'placeForm.offerUpcoming' : 'placeForm.offerRunning';
 
             return (
               <li key={offer.id} className="flex items-center gap-3 py-2">
@@ -188,7 +209,9 @@ export function PlaceOffers({ placeId }: { placeId: string }): ReactNode {
                     })}
                   </span>
                 </div>
-                <span className="rounded-full bg-green-light px-2.5 py-0.5 text-xs font-semibold text-green-dark">{t(state)}</span>
+                <span className="rounded-full bg-green-light px-2.5 py-0.5 text-xs font-semibold text-green-dark">
+                  {t(state)}
+                </span>
                 <button
                   type="button"
                   disabled={remove.isPending}
@@ -238,14 +261,28 @@ export function PlaceOffers({ placeId }: { placeId: string }): ReactNode {
           {...form.register('description')}
         />
         <div className="grid grid-cols-2 gap-3">
-          <TextField type="date" label={t('placeForm.offerStarts')} error={message(errors.starts_on)} {...form.register('starts_on')} />
-          <TextField type="date" label={t('placeForm.offerEnds')} error={message(errors.ends_on)} {...form.register('ends_on')} />
+          <TextField
+            type="date"
+            label={t('placeForm.offerStarts')}
+            error={message(errors.starts_on)}
+            {...form.register('starts_on')}
+          />
+          <TextField
+            type="date"
+            label={t('placeForm.offerEnds')}
+            error={message(errors.ends_on)}
+            {...form.register('ends_on')}
+          />
         </div>
         <PhotoPicker label={t('placeForm.offerPhoto')} limit={1} slots={photo} onChange={setPhoto} />
         {add.isError && add.error.code !== 'validation_failed' ? (
           <ErrorNote>{add.error.message || t('state.errorFallback')}</ErrorNote>
         ) : null}
-        <Button type="submit" look="outline" disabled={add.isPending || photo.some((slot) => slot.state === 'uploading')}>
+        <Button
+          type="submit"
+          look="outline"
+          disabled={add.isPending || photo.some((slot) => slot.state === 'uploading')}
+        >
           {t(add.isPending ? 'state.saving' : 'placeForm.addOffer')}
         </Button>
       </form>

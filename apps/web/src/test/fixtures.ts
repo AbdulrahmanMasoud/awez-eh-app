@@ -17,6 +17,7 @@ export const appConfig = {
   features: { urgent: true },
   support: { whatsapp: '+201000000001', whatsapp_url: 'https://wa.me/201000000001' },
   app_url: 'https://app.awezeh.com',
+  media: { max_file_size_mb: 10, photos: { property: 20, provider_work: 30, place: 20, used_item: 10, request: 3 } },
 } satisfies AppConfig;
 
 export const account = {

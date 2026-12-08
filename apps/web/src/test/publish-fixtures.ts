@@ -35,7 +35,6 @@ export const myPlace = {
   address_note: 'جنب الصيدلية',
   location: { lat: 30.38, lng: 30.52, exact: true },
   phone: '+201000000077',
-  whatsapp: null,
   delivers: false,
   photos: [],
   has_offers: false,
@@ -50,10 +49,11 @@ export const myPlace = {
 } satisfies MyPlace;
 
 /** A place nobody owns on the app yet: "this is my place" is offered. */
+const { owner_id: _owner, ...unowned } = placePage;
+
 export const claimablePlace = {
-  ...placePage,
+  ...unowned,
   id: '01a21316-8d3a-7062-97c8-c02e0635aaaa',
-  owner_id: null,
   name: 'صيدلية الشفاء',
   claimable: true,
 } satisfies PlacePage;
@@ -92,7 +92,7 @@ export const newProvider = {
   verification: { status: 'unverified', rejection_reason: null, requested_at: null, decided_at: null },
 } satisfies MyProvider;
 
-export function uploadOf(id: string): Upload {
+export function uploadOf(id: string) {
   return {
     id,
     thumb_url: 'http://localhost:8099/media/thumb.png',
@@ -101,5 +101,5 @@ export function uploadOf(id: string): Upload {
     height: 1200,
     processing: false,
     expires_at: '2026-12-09T09:00:00Z',
-  };
+  } satisfies Upload;
 }

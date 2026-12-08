@@ -57,7 +57,11 @@ function page<Row>(rows: readonly Row[]) {
 const moves: Readonly<Record<string, { status: string; allowed: (rent: boolean) => string[]; editable: boolean }>> = {
   submit: { status: 'pending_review', allowed: () => ['archive'], editable: true },
   pause: { status: 'paused', allowed: () => ['resume', 'archive'], editable: true },
-  resume: { status: 'published', allowed: (rent) => ['pause', rent ? 'mark_rented' : 'mark_sold', 'archive'], editable: true },
+  resume: {
+    status: 'published',
+    allowed: (rent) => ['pause', rent ? 'mark_rented' : 'mark_sold', 'archive'],
+    editable: true,
+  },
   sold: { status: 'sold', allowed: () => [], editable: false },
   rented: { status: 'rented', allowed: () => [], editable: false },
   archive: { status: 'archived', allowed: () => [], editable: false },
@@ -72,10 +76,12 @@ const actionOf = (path: string) => (path === 'sold' ? 'mark_sold' : path === 're
 async function partsOf(request: Request): Promise<{ name: string; value: string | null }[]> {
   const text = await request.text();
 
-  return [...text.matchAll(/name="([^"]+)"(; filename="[^"]*")?\r\n(?:[^\r\n]+\r\n)*\r\n([^]*?)\r\n--/g)].map((match) => ({
-    name: match[1] ?? '',
-    value: match[2] === undefined ? (match[3] ?? '') : null,
-  }));
+  return [...text.matchAll(/name="([^"]+)"(; filename="[^"]*")?\r\n(?:[^\r\n]+\r\n)*\r\n([^]*?)\r\n--/g)].map(
+    (match) => ({
+      name: match[1] ?? '',
+      value: match[2] === undefined ? (match[3] ?? '') : null,
+    }),
+  );
 }
 
 function money(amount: unknown) {
@@ -249,26 +255,34 @@ export function publishHandlers(
     http.get(path('/uploads/:id'), ({ params }) => HttpResponse.json({ data: uploadOf(String(params.id)) })),
     http.delete(path('/uploads/:id'), () => new HttpResponse(null, { status: 204 })),
 
-    ...kind('/properties', () => world().properties, (body, rowId) => ({
-      ...owned(body, rowId),
-      purpose: String(body.purpose ?? 'sale'),
-      type: String(body.type ?? ''),
-      title: String(body.title ?? ''),
-      description: String(body.description ?? ''),
-      price: money(body.price) ?? { amount: '0.00', currency: 'EGP' },
-      brokered: false,
-      views_count: 0,
-    })),
-    ...kind('/used-items', () => world().usedItems, (body, rowId) => ({
-      ...owned(body, rowId),
-      published_at: '',
-      category: String(body.category ?? ''),
-      title: String(body.title ?? ''),
-      description: String(body.description ?? ''),
-      price: money(body.price) ?? { amount: '0.00', currency: 'EGP' },
-      condition: String(body.condition ?? ''),
-      views_count: 0,
-    })),
+    ...kind(
+      '/properties',
+      () => world().properties,
+      (body, rowId) => ({
+        ...owned(body, rowId),
+        purpose: String(body.purpose ?? 'sale'),
+        type: String(body.type ?? ''),
+        title: String(body.title ?? ''),
+        description: String(body.description ?? ''),
+        price: money(body.price) ?? { amount: '0.00', currency: 'EGP' },
+        brokered: false,
+        views_count: 0,
+      }),
+    ),
+    ...kind(
+      '/used-items',
+      () => world().usedItems,
+      (body, rowId) => ({
+        ...owned(body, rowId),
+        published_at: '',
+        category: String(body.category ?? ''),
+        title: String(body.title ?? ''),
+        description: String(body.description ?? ''),
+        price: money(body.price) ?? { amount: '0.00', currency: 'EGP' },
+        condition: String(body.condition ?? ''),
+        views_count: 0,
+      }),
+    ),
     // The owner's place opens with what the public page of a place carries.
     http.get(path('/places/:id'), ({ params }) => {
       if (params.id === claimablePlace.id) {
@@ -281,15 +295,19 @@ export function publishHandlers(
         ? undefined
         : HttpResponse.json({ data: { ...placePage, ...row, hours: [], items: [], offers: [], claimable: false } });
     }),
-    ...kind('/places', () => world().places, (body, rowId) => ({
-      ...owned(body, rowId),
-      name: String(body.name ?? ''),
-      description: String(body.description ?? ''),
-      phone: String(body.phone ?? ''),
-      delivers: body.delivers === true,
-      has_offers: false,
-      claimable: false,
-    })),
+    ...kind(
+      '/places',
+      () => world().places,
+      (body, rowId) => ({
+        ...owned(body, rowId),
+        name: String(body.name ?? ''),
+        description: String(body.description ?? ''),
+        phone: String(body.phone ?? ''),
+        delivers: body.delivers === true,
+        has_offers: false,
+        claimable: false,
+      }),
+    ),
 
     http.get(path('/me/place-claims'), ({ request }) =>
       isSignedIn(request) ? HttpResponse.json(page(world().claims)) : guest(),
@@ -320,7 +338,10 @@ export function publishHandlers(
         decided_at: null,
       };
 
-      record(`/places/${claimablePlace.id}/claim`, { note: entry.note, proof: parts.filter((part) => part.name === 'proof[]').length });
+      record(`/places/${claimablePlace.id}/claim`, {
+        note: entry.note,
+        proof: parts.filter((part) => part.name === 'proof[]').length,
+      });
       world().claims.unshift(entry);
 
       return HttpResponse.json({ data: entry }, { status: 201 });
@@ -350,14 +371,14 @@ export function publishHandlers(
       }
 
       const body = (await request.json()) as Record<string, unknown>;
+      const price = money(body.price);
       const item: PlaceItem = {
         id: id('item'),
         name: String(body.name ?? ''),
-        section: typeof body.section === 'string' ? body.section : null,
-        description: typeof body.description === 'string' ? body.description : null,
-        price: money(body.price),
+        ...(typeof body.section === 'string' ? { section: body.section } : {}),
+        ...(typeof body.description === 'string' ? { description: body.description } : {}),
+        ...(price === null ? {} : { price }),
         is_available: body.is_available !== false,
-        photo: null,
       };
       const placeId = String(params.id);
 
@@ -395,7 +416,6 @@ export function publishHandlers(
         description: typeof body.description === 'string' ? body.description : null,
         starts_at: String(body.starts_at ?? ''),
         ends_at: String(body.ends_at ?? ''),
-        photo: null,
       };
       const placeId = String(params.id);
 

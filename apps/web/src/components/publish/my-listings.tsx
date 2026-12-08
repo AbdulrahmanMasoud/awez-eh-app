@@ -14,10 +14,9 @@ import { Button, LinkButton } from '@/components/ui/button';
 import { ErrorNote } from '@/components/ui/notice';
 import { Picture } from '@/components/ui/picture';
 
-import type { ListTab } from './kit';
-import { MoveButtons, StatusTag } from './listing-status';
+import { type ListTab, listTabs } from '@/lib/publish/tabs';
 
-export const listTabs: readonly ListTab[] = ['properties', 'used-items', 'places', 'place-claims'];
+import { MoveButtons, StatusTag } from './listing-status';
 
 const tabLabels = {
   properties: 'listing.tabProperties',
@@ -32,10 +31,6 @@ const editPaths = {
   'used-items': '/me/listings/used-items',
   places: '/me/listings/places',
 } as const satisfies Record<ListingKind, string>;
-
-export function tabOf(value: string | string[] | undefined): ListTab {
-  return listTabs.find((tab) => tab === value) ?? 'properties';
-}
 
 /** The tabs of "My listings", as links so each tab has its own address. */
 export function ListTabs({ current }: { current: ListTab }): ReactNode {
@@ -102,9 +97,7 @@ function Listings({ kind }: { kind: ListingKind }): ReactNode {
 
   return (
     <div className="flex flex-col gap-3">
-      {action.isError ? (
-        <ErrorNote>{action.error.message || t('state.errorFallback')}</ErrorNote>
-      ) : null}
+      {action.isError ? <ErrorNote>{action.error.message || t('state.errorFallback')}</ErrorNote> : null}
       <ul className="flex flex-col gap-3">
         {rows.map((row) => {
           const id = row.id ?? '';
@@ -115,7 +108,13 @@ function Listings({ kind }: { kind: ListingKind }): ReactNode {
             <li key={id} className="flex flex-col gap-3 rounded-xl bg-card p-3">
               <div className="flex gap-3">
                 {thumb ? (
-                  <Picture src={thumb} alt="" width={72} height={72} className="size-18 shrink-0 rounded-lg object-cover" />
+                  <Picture
+                    src={thumb}
+                    alt=""
+                    width={72}
+                    height={72}
+                    className="size-18 shrink-0 rounded-lg object-cover"
+                  />
                 ) : (
                   <span className="flex size-18 shrink-0 items-center justify-center rounded-lg bg-green-light text-green-dark">
                     <ImageOff aria-hidden="true" className="size-6" />
@@ -213,7 +212,13 @@ function Claims(): ReactNode {
 function More({
   list,
 }: {
-  list: { hasNextPage: boolean; isFetchingNextPage: boolean; isFetchNextPageError: boolean; error: { message: string } | null; fetchNextPage: () => unknown };
+  list: {
+    hasNextPage: boolean;
+    isFetchingNextPage: boolean;
+    isFetchNextPageError: boolean;
+    error: { message: string } | null;
+    fetchNextPage: () => unknown;
+  };
 }): ReactNode {
   const { t } = useI18n();
 

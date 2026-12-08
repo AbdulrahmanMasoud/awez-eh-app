@@ -35,7 +35,9 @@ describe('claiming a place', () => {
     const user = userEvent.setup();
 
     renderScreen(<ClaimForm placeId={claimablePlace.id} placeName={claimablePlace.name} />);
-    expect(await screen.findByText(`ابعت إثبات إنك صاحب ${claimablePlace.name}، وواحد من فريقنا هيراجعه.`)).toBeInTheDocument();
+    expect(
+      await screen.findByText(`ابعت إثبات إنك صاحب ${claimablePlace.name}، وواحد من فريقنا هيراجعه.`),
+    ).toBeInTheDocument();
 
     await user.type(screen.getByRole('textbox', { name: 'إنت مين بالنسبة للمكان؟' }), note);
     await user.upload(proofInput(), [proof('a.jpg'), proof('b.jpg'), proof('c.jpg'), proof('d.jpg')]);

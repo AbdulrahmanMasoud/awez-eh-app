@@ -48,11 +48,7 @@ const pin = z.object({ lat: z.number(), lng: z.number() });
 const required = (key: PublishMessageKey) => z.string().trim().min(1, message(key));
 
 const text = (min: number, max: number, key: PublishMessageKey) =>
-  z
-    .string()
-    .trim()
-    .min(min, message(key))
-    .max(max, message(key));
+  z.string().trim().min(min, message(key)).max(max, message(key));
 
 const optionalText = (max: number) =>
   z
@@ -65,7 +61,9 @@ const optionalText = (max: number) =>
 const MAX_POUNDS = 999_999_999_999;
 
 function cleanPounds(value: string): string {
-  return toWesternDigits(value).replace(/[\s,٬]/g, '').replace('٫', '.');
+  return toWesternDigits(value)
+    .replace(/[\s,٬]/g, '')
+    .replace('٫', '.');
 }
 
 function isPounds(value: string): boolean {
@@ -78,10 +76,7 @@ function isPounds(value: string): boolean {
   return units <= MAX_POUNDS && /[1-9]/.test(value) && Number(value) >= 1;
 }
 
-const pounds = z
-  .string()
-  .transform(cleanPounds)
-  .refine(isPounds, message('form.priceInvalid'));
+const pounds = z.string().transform(cleanPounds).refine(isPounds, message('form.priceInvalid'));
 
 const optionalPounds = z
   .string()
@@ -178,7 +173,9 @@ const mobile = z
 
 const clock = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, message('form.timeRequired'));
 
-const shifts = z.array(z.object({ weekday: z.number().int().min(0).max(6), opens_at: clock, closes_at: clock })).max(21);
+const shifts = z
+  .array(z.object({ weekday: z.number().int().min(0).max(6), opens_at: clock, closes_at: clock }))
+  .max(21);
 
 /** A place's week: shifts of Cairo wall-clock times, Sunday being 0 as in the API. */
 export const hoursSchema = z.object({ hours: shifts });
@@ -207,7 +204,6 @@ export const placeSchema = z
 
 export type PlaceFormValues = z.input<typeof placeSchema>;
 export type PlaceFormBody = z.output<typeof placeSchema>;
-
 
 export type HoursValues = z.infer<typeof hoursSchema>;
 export type Shift = HoursValues['hours'][number];

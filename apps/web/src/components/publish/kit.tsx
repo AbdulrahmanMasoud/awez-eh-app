@@ -13,6 +13,7 @@ import { Button, LinkButton } from '@/components/ui/button';
 import { ErrorNote, StatusNote } from '@/components/ui/notice';
 import { withNext } from '@/lib/next-path';
 import type { PhotoSlot } from '@/lib/publish/photos';
+import type { ListTab } from '@/lib/publish/tabs';
 import { useSession } from '@/lib/session';
 import { announce } from '@/lib/toast';
 import { useOnline } from '@/lib/use-online';
@@ -113,7 +114,9 @@ export function SendProblem({ error, leftover }: { error: ApiError | null; lefto
 
   return (
     <ErrorNote>
-      {leftover.length > 0 ? leftover.join(' ') : error.message || t(error.isNetwork ? 'state.offlineBody' : 'state.errorFallback')}
+      {leftover.length > 0
+        ? leftover.join(' ')
+        : error.message || t(error.isNetwork ? 'state.offlineBody' : 'state.errorFallback')}
     </ErrorNote>
   );
 }
@@ -161,7 +164,13 @@ export function SendButtons({
 }
 
 /** A draft brought back: said once, with a way to start again. */
-export function DraftRestored({ droppedPhotos, onStartOver }: { droppedPhotos: boolean; onStartOver: () => void }): ReactNode {
+export function DraftRestored({
+  droppedPhotos,
+  onStartOver,
+}: {
+  droppedPhotos: boolean;
+  onStartOver: () => void;
+}): ReactNode {
   const t = useT();
 
   return (
@@ -177,8 +186,6 @@ export function DraftRestored({ droppedPhotos, onStartOver }: { droppedPhotos: b
   );
 }
 
-export type ListTab = 'properties' | 'used-items' | 'places' | 'place-claims';
-
 /** After a save: what happened, said as a toast, then the owner's list of that kind. */
 export function useAfterSave(): (outcome: 'sent' | 'draft' | 'changed', tab: ListTab) => void {
   const { t } = useI18n();
@@ -186,7 +193,11 @@ export function useAfterSave(): (outcome: 'sent' | 'draft' | 'changed', tab: Lis
 
   return (outcome, tab) => {
     announce(
-      outcome === 'sent' ? t('publish.sentTitle') : outcome === 'draft' ? t('publish.draftSaved') : t('publish.changesSaved'),
+      outcome === 'sent'
+        ? t('publish.sentTitle')
+        : outcome === 'draft'
+          ? t('publish.draftSaved')
+          : t('publish.changesSaved'),
     );
     router.push(`/me/listings?kind=${tab}`);
   };

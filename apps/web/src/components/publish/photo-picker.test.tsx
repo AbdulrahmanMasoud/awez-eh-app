@@ -1,12 +1,15 @@
 import { screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { type ReactNode, useState } from 'react';
+import { type ReactNode, useEffect, useState } from 'react';
+import { http, HttpResponse } from 'msw';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { PhotoSlot } from '@/lib/publish/photos';
+import { apiError } from '@/test/fixtures';
 import { confirmPhone } from '@/test/handlers';
+import { uploadOf } from '@/test/publish-fixtures';
 import { renderScreen } from '@/test/render';
-import { browser } from '@/test/server';
+import { browser, server } from '@/test/server';
 
 import { PhotoPicker } from './photo-picker';
 
@@ -15,7 +18,9 @@ let latest: PhotoSlot[] = [];
 function Picker({ limit = 3 }: { limit?: number }): ReactNode {
   const [slots, setSlots] = useState<PhotoSlot[]>([]);
 
-  latest = slots;
+  useEffect(() => {
+    latest = slots;
+  }, [slots]);
 
   return <PhotoPicker label="الصور" limit={limit} slots={slots} onChange={setSlots} />;
 }
@@ -93,6 +98,52 @@ describe('the photo picker', () => {
     await user.click(screen.getByRole('button', { name: 'شيل الصورة 1' }));
 
     expect(latest).toHaveLength(0);
+  });
+
+  describe('a photo the API is still preparing', () => {
+    let lookedAt: string[];
+
+    beforeEach(() => {
+      lookedAt = [];
+      server.use(
+        http.post('*/api/proxy/v1/uploads', () =>
+          HttpResponse.json(
+            { data: { ...uploadOf('01a25481-3a71-709f-8f7b-b19123332adf'), processing: true } },
+            { status: 201 },
+          ),
+        ),
+        http.get('*/api/proxy/v1/uploads/:id', ({ params }) => {
+          lookedAt.push(String(params.id));
+
+          // Once a listing takes the upload, the API no longer has it.
+          return HttpResponse.json(apiError('not_found', 'مش موجود.'), { status: 404 });
+        }),
+      );
+    });
+
+    it('is not looked at again once the form is gone', async () => {
+      const user = userEvent.setup();
+      const { unmount } = renderScreen(<Picker />);
+
+      await user.upload(fileInput(), [photo('one.jpg')]);
+      await waitFor(() => expect(latest[0]?.state).toBe('processing'));
+      unmount();
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+
+      expect(lookedAt).toEqual([]);
+    }, 10_000);
+
+    it('is not looked at again once it is taken back', async () => {
+      const user = userEvent.setup();
+
+      renderScreen(<Picker />);
+      await user.upload(fileInput(), [photo('one.jpg')]);
+      await waitFor(() => expect(latest[0]?.state).toBe('processing'));
+      await user.click(screen.getByRole('button', { name: 'شيل الصورة 1' }));
+      await new Promise((resolve) => setTimeout(resolve, 2000));
+
+      expect(lookedAt).toEqual([]);
+    }, 10_000);
   });
 
   it('stops at the limit the API gives', async () => {

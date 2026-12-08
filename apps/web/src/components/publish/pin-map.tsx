@@ -122,5 +122,12 @@ export default function PinMap({
     );
   }
 
-  return <div ref={container} role="region" aria-label={label} className="h-64 overflow-hidden rounded-lg bg-green-light lg:h-80" />;
+  return (
+    <div
+      ref={container}
+      role="region"
+      aria-label={label}
+      className="h-64 overflow-hidden rounded-lg bg-green-light lg:h-80"
+    />
+  );
 }

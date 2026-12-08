@@ -378,10 +378,11 @@ export function useSaveProvider(): UseMutationResult<
   ApiError,
   { create: true; body: ProviderBody } | { create: false; body: ProviderChange }
 > {
-  return useProviderMutation(async (client, variables: { create: true; body: ProviderBody } | { create: false; body: ProviderChange }) =>
-    variables.create
-      ? dataOf(await client.POST('/api/v1/me/provider', { body: variables.body }))
-      : dataOf(await client.PATCH('/api/v1/me/provider', { body: variables.body })),
+  return useProviderMutation(
+    async (client, variables: { create: true; body: ProviderBody } | { create: false; body: ProviderChange }) =>
+      variables.create
+        ? dataOf(await client.POST('/api/v1/me/provider', { body: variables.body }))
+        : dataOf(await client.PATCH('/api/v1/me/provider', { body: variables.body })),
   );
 }
 

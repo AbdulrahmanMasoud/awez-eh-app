@@ -43,6 +43,8 @@ export function PhotoPicker({ label, limit, slots, onChange, hint }: PhotoPicker
   const remove = useDeleteUpload();
   const input = useRef<HTMLInputElement>(null);
   const files = useRef(new Map<string, File>());
+  const closed = useRef(false);
+  const takenBack = useRef(new Set<string>());
   const [problem, setProblem] = useState<FormMessageKey | null>(null);
   const hintId = useId();
   const single = limit === 1;
@@ -54,6 +56,12 @@ export function PhotoPicker({ label, limit, slots, onChange, hint }: PhotoPicker
   async function prepare(key: string, id: string): Promise<void> {
     for (const delay of looksAgainAfter) {
       await new Promise((resolve) => setTimeout(resolve, delay));
+
+      // A form sent or left, or a photo taken back, stops the looking: a listing that took the
+      // upload has made it its own, and the API no longer has it.
+      if (closed.current || takenBack.current.has(key)) {
+        return;
+      }
 
       try {
         const { data } = await client.GET('/api/v1/uploads/{id}', { params: { path: { id, upload: id } } });
@@ -163,6 +171,7 @@ export function PhotoPicker({ label, limit, slots, onChange, hint }: PhotoPicker
     }
 
     files.current.delete(slot.key);
+    takenBack.current.add(slot.key);
   }
 
   function takeBack(slot: PhotoSlot): void {
@@ -170,12 +179,17 @@ export function PhotoPicker({ label, limit, slots, onChange, hint }: PhotoPicker
     onChange((current) => current.filter((other) => other.key !== slot.key));
   }
 
-  useEffect(
-    () => () => {
-      files.current.clear();
-    },
-    [],
-  );
+  useEffect(() => {
+    // Set again on mount: React's strict mode mounts twice in development.
+    closed.current = false;
+
+    const chosen = files.current;
+
+    return () => {
+      closed.current = true;
+      chosen.clear();
+    };
+  }, []);
 
   const full = slots.length >= limit;
 

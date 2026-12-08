@@ -12,7 +12,11 @@ export default async function Page({ params }: { params: Promise<{ id: string }>
   const { id } = await params;
 
   return (
-    <SignedInScreen path={`/me/listings/used-items/${id}`} titleKey="usedForm.editTitle" back="/me/listings?kind=used-items">
+    <SignedInScreen
+      path={`/me/listings/used-items/${id}`}
+      titleKey="usedForm.editTitle"
+      back="/me/listings?kind=used-items"
+    >
       <EditUsedItem id={id} />
     </SignedInScreen>
   );

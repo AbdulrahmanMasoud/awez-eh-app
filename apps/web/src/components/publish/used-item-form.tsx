@@ -3,13 +3,7 @@
 import type { ApiError, MarketplaceOptions, UsedItem, UsedItemBody, UsedItemChange } from '@awez/api';
 import { useAppConfig, useMarketplaceOptions, useMyListing, useSaveUsedItem } from '@awez/api/react';
 import { useI18n } from '@awez/i18n/react';
-import {
-  type UsedItemFormBody,
-  type UsedItemFormValues,
-  changedFields,
-  poundsText,
-  usedItemSchema,
-} from '@awez/logic';
+import { type UsedItemFormBody, type UsedItemFormValues, changedFields, poundsText, usedItemSchema } from '@awez/logic';
 import { type ReactNode, useState } from 'react';
 import { Controller, type FieldError, useForm } from 'react-hook-form';
 

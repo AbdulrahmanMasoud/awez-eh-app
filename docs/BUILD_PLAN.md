@@ -47,7 +47,7 @@ The look, words and flows follow `docs/design/demo/index.html`.
     - Against the backend on `localhost:8020` (fake sign-in, the `log` confirmation driver): sign in, pass the onboarding and choose a district, confirm a phone with the code from the backend's log, change the name and the picture, switch a notification group off and read it back from the API, sign out, delete the account.
     - Screenshots of sign-in, onboarding, phone confirmation, account, profile and notification settings at 390 px and 1280 px in Arabic, and once in English.
 
-- [ ] **W3 Browse and search.** Home (search box with suggestions, the areas, quick chips, sections fed by the API), global search, and for each area (real estate, services, places, used): list with filters and sorts, a map view (MapLibre), "near me" (browser location with a clear permission flow), detail page server-rendered with Open Graph, photos gallery, contact reveal (non-brokered) or viewing request (brokered), share, favorite, report, block. Area and district index pages. Favorites screen.
+- [x] **W3 Browse and search.** Home (search box with suggestions, the areas, quick chips, sections fed by the API), global search, and for each area (real estate, services, places, used): list with filters and sorts, a map view (MapLibre), "near me" (browser location with a clear permission flow), detail page server-rendered with Open Graph, photos gallery, contact reveal (non-brokered) or viewing request (brokered), share, favorite, report, block. Area and district index pages. Favorites screen.
 
     **Acceptance (task 003)**
 

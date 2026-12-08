@@ -72,7 +72,10 @@ export function ClaimForm({ placeId, placeName }: { placeId: string; placeName: 
             <p className="text-xs text-muted">{t('claim.proofHint')}</p>
             <ul className="flex flex-col gap-2">
               {proof.map((file, index) => (
-                <li key={`${file.name}-${index}`} className="flex items-center justify-between gap-2 rounded-md bg-green-light px-3 text-sm">
+                <li
+                  key={`${file.name}-${index}`}
+                  className="flex items-center justify-between gap-2 rounded-md bg-green-light px-3 text-sm"
+                >
                   <span className="truncate">{file.name}</span>
                   <button
                     type="button"

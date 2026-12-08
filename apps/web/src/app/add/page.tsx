@@ -24,10 +24,32 @@ interface Choice {
  * with its own fields, so the choice comes first and opens that kind's form (DECISIONS.md).
  */
 const choices: readonly Choice[] = [
-  { href: '/requests', label: 'publish.chooseRequest', hint: 'publish.chooseRequestHint', icon: MessageSquarePlus, tone: 'bg-yellow/30 text-ink' },
-  { href: '/add/property?purpose=sale', label: 'publish.chooseSale', icon: Building2, tone: 'bg-green-light text-green-dark' },
-  { href: '/add/property?purpose=rent', label: 'publish.chooseRent', icon: Home, tone: 'bg-green-light text-green-dark' },
-  { href: '/me/provider', label: 'publish.chooseProvider', hint: 'publish.chooseProviderHint', icon: Wrench, tone: 'bg-orange-light text-orange' },
+  {
+    href: '/requests',
+    label: 'publish.chooseRequest',
+    hint: 'publish.chooseRequestHint',
+    icon: MessageSquarePlus,
+    tone: 'bg-yellow/30 text-ink',
+  },
+  {
+    href: '/add/property?purpose=sale',
+    label: 'publish.chooseSale',
+    icon: Building2,
+    tone: 'bg-green-light text-green-dark',
+  },
+  {
+    href: '/add/property?purpose=rent',
+    label: 'publish.chooseRent',
+    icon: Home,
+    tone: 'bg-green-light text-green-dark',
+  },
+  {
+    href: '/me/provider',
+    label: 'publish.chooseProvider',
+    hint: 'publish.chooseProviderHint',
+    icon: Wrench,
+    tone: 'bg-orange-light text-orange',
+  },
   { href: '/add/place', label: 'publish.choosePlace', icon: Store, tone: 'bg-orange-light text-orange' },
   { href: '/add/used', label: 'publish.chooseUsed', icon: Package, tone: 'bg-line text-ink' },
 ];

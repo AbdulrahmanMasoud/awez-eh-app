@@ -219,7 +219,7 @@ export interface paths {
             path: {
                 /**
                  * @description The ID of the upload.
-                 * @example architecto
+                 * @example 01a25463-c920-7c5e-8228-ef6e1261a4b8
                  */
                 id: string;
                 /**
@@ -592,8 +592,11 @@ export interface paths {
          * @description What the app asks before its first screen: the oldest version still supported (an older
          *     app shows "update"), how a phone number is confirmed here (`code` or `whatsapp`), the
          *     city, the feature switches (a feature that is off is also refused by the API), the support
-         *     WhatsApp number (null when there is none) and the app's own address. Cached: ask once per
-         *     app start.
+         *     WhatsApp number (null when there is none), the app's own address, and `media`: the photo
+         *     limits an admin sets, so the app can refuse a file or a photo too many before it uploads
+         *     (`max_file_size_mb` per file, `photos` the most photos of a property, a craftsman's work, a
+         *     place, a used item, and a request or an urgent visit). The API still enforces them. Cached:
+         *     ask once per app start.
          */
         get: operations["getAppConfig"];
         put?: never;
@@ -3941,7 +3944,7 @@ export interface operations {
             path: {
                 /**
                  * @description The ID of the upload.
-                 * @example architecto
+                 * @example 01a25463-c920-7c5e-8228-ef6e1261a4b8
                  */
                 id: string;
                 /**
@@ -4006,7 +4009,7 @@ export interface operations {
             path: {
                 /**
                  * @description The ID of the upload.
-                 * @example architecto
+                 * @example 01a25463-c920-7c5e-8228-ef6e1261a4b8
                  */
                 id: string;
                 /**
@@ -4055,7 +4058,7 @@ export interface operations {
                 purpose?: "sale" | "rent" | null;
                 /**
                  * @example [
-                 *       "duplex"
+                 *       "office"
                  *     ]
                  */
                 type?: ("apartment" | "villa" | "duplex" | "house" | "land" | "shop" | "office" | "warehouse" | "factory")[];
@@ -4816,7 +4819,7 @@ export interface operations {
             content: {
                 "application/json": {
                     /**
-                     * @example land
+                     * @example villa
                      * @enum {string}
                      */
                     type?: "apartment" | "villa" | "duplex" | "house" | "land" | "shop" | "office" | "warehouse" | "factory";
@@ -4855,10 +4858,10 @@ export interface operations {
                      * @example 19
                      */
                     floor?: number | null;
-                    /** @example true */
+                    /** @example false */
                     furnished?: boolean;
                     /**
-                     * @example semi_finished
+                     * @example unfinished
                      * @enum {string|null}
                      */
                     finishing?: "unfinished" | "semi_finished" | "finished" | "luxury" | null;
@@ -5243,7 +5246,13 @@ export interface operations {
     };
     getMeProperties: {
         parameters: {
-            query?: never;
+            query?: {
+                /**
+                 * @description The `next_cursor` of the previous page.
+                 * @example null
+                 */
+                cursor?: string;
+            };
             header?: {
                 /** @example ar */
                 "Accept-Language"?: string;
@@ -6155,6 +6164,22 @@ export interface operations {
                             };
                             /** @example https://app.awezeh.com */
                             app_url?: string;
+                            media?: {
+                                /** @example 10 */
+                                max_file_size_mb?: number;
+                                photos?: {
+                                    /** @example 20 */
+                                    property?: number;
+                                    /** @example 30 */
+                                    provider_work?: number;
+                                    /** @example 20 */
+                                    place?: number;
+                                    /** @example 10 */
+                                    used_item?: number;
+                                    /** @example 3 */
+                                    request?: number;
+                                };
+                            };
                         };
                     };
                 };
@@ -6163,7 +6188,13 @@ export interface operations {
     };
     getMeBlocks: {
         parameters: {
-            query?: never;
+            query?: {
+                /**
+                 * @description The `next_cursor` of the previous page.
+                 * @example null
+                 */
+                cursor?: string;
+            };
             header?: {
                 /** @example ar */
                 "Accept-Language"?: string;
@@ -9261,7 +9292,7 @@ export interface operations {
                          */
                         price_to?: string | null;
                         /**
-                         * @example square_meter
+                         * @example visit
                          * @enum {string}
                          */
                         unit?: "visit" | "hour" | "job" | "square_meter";
@@ -11418,6 +11449,11 @@ export interface operations {
                  * @example property
                  */
                 type?: "property" | "provider" | "place" | "used_item" | null;
+                /**
+                 * @description The `next_cursor` of the previous page.
+                 * @example null
+                 */
+                cursor?: string | null;
             };
             header?: {
                 /** @example ar */
@@ -11676,7 +11712,7 @@ export interface operations {
             content: {
                 "application/json": {
                     /**
-                     * @example place
+                     * @example property
                      * @enum {string}
                      */
                     type: "property" | "provider" | "place" | "used_item";
@@ -11772,7 +11808,7 @@ export interface operations {
             content: {
                 "application/json": {
                     /**
-                     * @example used_item
+                     * @example place
                      * @enum {string}
                      */
                     type: "property" | "provider" | "place" | "used_item";
@@ -11815,7 +11851,7 @@ export interface operations {
             query?: {
                 /**
                  * @example [
-                 *       "other"
+                 *       "kids"
                  *     ]
                  */
                 category?: ("furniture" | "appliances" | "electronics" | "mobiles" | "vehicles" | "clothes" | "kids" | "books" | "other")[];
@@ -12557,7 +12593,13 @@ export interface operations {
     };
     getMeUsedItems: {
         parameters: {
-            query?: never;
+            query?: {
+                /**
+                 * @description The `next_cursor` of the previous page.
+                 * @example null
+                 */
+                cursor?: string;
+            };
             header?: {
                 /** @example ar */
                 "Accept-Language"?: string;
@@ -12774,7 +12816,7 @@ export interface operations {
             content: {
                 "application/json": {
                     /**
-                     * @example kids
+                     * @example other
                      * @enum {string}
                      */
                     category?: "furniture" | "appliances" | "electronics" | "mobiles" | "vehicles" | "clothes" | "kids" | "books" | "other";
@@ -13554,7 +13596,13 @@ export interface operations {
     };
     getMeNotifications: {
         parameters: {
-            query?: never;
+            query?: {
+                /**
+                 * @description The `next_cursor` of the previous page.
+                 * @example null
+                 */
+                cursor?: string;
+            };
             header?: {
                 /** @example ar */
                 "Accept-Language"?: string;
@@ -14317,12 +14365,12 @@ export interface operations {
                         weekday: number;
                         /**
                          * @description Must be a valid date in the format <code>H:i</code>.
-                         * @example 04:34
+                         * @example 06:43
                          */
                         opens_at: string;
                         /**
                          * @description Must be a valid date in the format <code>H:i</code>.
-                         * @example 04:34
+                         * @example 06:43
                          */
                         closes_at: string;
                     } | null)[];
@@ -14977,7 +15025,7 @@ export interface operations {
                     district_id?: string;
                     /**
                      * @description Must not be greater than 255 characters.
-                     * @example nikhw
+                     * @example n
                      */
                     address_note?: string | null;
                     /**
@@ -14997,10 +15045,10 @@ export interface operations {
                     phone?: string | null;
                     /**
                      * @description Must not be greater than 32 characters.
-                     * @example k
+                     * @example h
                      */
                     whatsapp?: string | null;
-                    /** @example true */
+                    /** @example false */
                     delivers?: boolean;
                     /**
                      * @description An upload's id for a new logo (back to review), the current logo's id to keep it, or null to remove it. The same for `cover`.
@@ -15788,7 +15836,13 @@ export interface operations {
     };
     getMePlaces: {
         parameters: {
-            query?: never;
+            query?: {
+                /**
+                 * @description The `next_cursor` of the previous page.
+                 * @example null
+                 */
+                cursor?: string;
+            };
             header?: {
                 /** @example ar */
                 "Accept-Language"?: string;
@@ -16003,7 +16057,13 @@ export interface operations {
     };
     getMePlaceClaims: {
         parameters: {
-            query?: never;
+            query?: {
+                /**
+                 * @description The `next_cursor` of the previous page.
+                 * @example null
+                 */
+                cursor?: string;
+            };
             header?: {
                 /** @example ar */
                 "Accept-Language"?: string;
@@ -16666,12 +16726,12 @@ export interface operations {
                         weekday: number;
                         /**
                          * @description Must be a valid date in the format <code>H:i</code>.
-                         * @example 04:34
+                         * @example 06:43
                          */
                         opens_at: string;
                         /**
                          * @description Must be a valid date in the format <code>H:i</code>.
-                         * @example 04:34
+                         * @example 06:43
                          */
                         closes_at: string;
                     }[];
@@ -17244,7 +17304,7 @@ export interface operations {
                     description?: string | null;
                     /**
                      * @description Must be a valid date.
-                     * @example 2026-12-08T04:34:43
+                     * @example 2026-12-08T06:43:03
                      */
                     starts_at?: string;
                     /**
@@ -17479,7 +17539,13 @@ export interface operations {
     };
     getMeReports: {
         parameters: {
-            query?: never;
+            query?: {
+                /**
+                 * @description The `next_cursor` of the previous page.
+                 * @example null
+                 */
+                cursor?: string;
+            };
             header?: {
                 /** @example ar */
                 "Accept-Language"?: string;
@@ -17569,7 +17635,13 @@ export interface operations {
     };
     getMeRequests: {
         parameters: {
-            query?: never;
+            query?: {
+                /**
+                 * @description The `next_cursor` of the previous page.
+                 * @example null
+                 */
+                cursor?: string;
+            };
             header?: {
                 /** @example ar */
                 "Accept-Language"?: string;
@@ -17739,7 +17811,13 @@ export interface operations {
     };
     getMeRequestReplies: {
         parameters: {
-            query?: never;
+            query?: {
+                /**
+                 * @description The `next_cursor` of the previous page.
+                 * @example null
+                 */
+                cursor?: string;
+            };
             header?: {
                 /** @example ar */
                 "Accept-Language"?: string;
@@ -18137,7 +18215,13 @@ export interface operations {
     };
     getRequestsForMe: {
         parameters: {
-            query?: never;
+            query?: {
+                /**
+                 * @description The `next_cursor` of the previous page.
+                 * @example null
+                 */
+                cursor?: string;
+            };
             header?: {
                 /** @example ar */
                 "Accept-Language"?: string;

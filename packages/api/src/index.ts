@@ -6,4 +6,14 @@ export { type ApiClient, type ApiClientOptions, createApiClient, dataOf } from '
 export { ApiError, type FieldErrors, clientErrorCodes, isApiError } from './error';
 export { queryKeys } from './keys';
 export type { components, operations, paths } from './schema';
-export type { Account, AppConfig, DataOf } from './types';
+export type {
+  Account,
+  AppConfig,
+  BodyOf,
+  DataOf,
+  District,
+  NotificationGroups,
+  NotificationPreferences,
+  PhoneConfirmationStart,
+  ProfileChange,
+} from './types';

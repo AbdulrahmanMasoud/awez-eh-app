@@ -27,7 +27,7 @@ export default defineConfig({
     {
       name: 'desktop',
       use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } },
-      testMatch: 'home.spec.ts',
+      testMatch: ['home.spec.ts', 'account.spec.ts'],
     },
   ],
   webServer: [
@@ -40,7 +40,7 @@ export default defineConfig({
     {
       command: `pnpm exec next start --port ${appPort}`,
       url: `http://localhost:${appPort}`,
-      env: { AWEZ_API_URL: `http://localhost:${apiPort}` },
+      env: { AWEZ_API_URL: `http://localhost:${apiPort}`, AWEZ_GOOGLE_CLIENT_ID: 'e2e.apps.googleusercontent.com' },
       reuseExistingServer: !process.env.CI,
     },
   ],

@@ -54,7 +54,8 @@ describe('POST /api/auth/fake', () => {
     await expect(sent.json()).resolves.toEqual({ id_token: 'fake:mona@example.com', device_name: 'web' });
 
     expect(response.status).toBe(200);
-    expect(JSON.parse(text)).toEqual({ data: { signed_in: true, user: account, needs_phone: true } });
+    // 201 from the API: the account is new, and the app shows its onboarding.
+    expect(JSON.parse(text)).toEqual({ data: { signed_in: true, user: account, needs_phone: true, created: true } });
     expect(text).not.toContain(token);
     expect(response.headers.get('Set-Cookie') ?? '').not.toContain(token);
     expect(response.headers.get('Cache-Control')).toBe('no-store');
@@ -227,5 +228,108 @@ describe('POST /api/locale', () => {
     expect(jar.get(appConfig.localeCookie)?.value).toBe('en');
     expect((await POST(post('/api/locale', { locale: 'fr' }))).status).toBe(422);
     expect(jar.get(appConfig.localeCookie)?.value).toBe('en');
+  });
+});
+
+describe('POST /api/auth/google', () => {
+  const credential = 'eyJhbGciOiJSUzI1NiJ9.google-id-token';
+
+  beforeEach(() => vi.stubEnv('AWEZ_GOOGLE_CLIENT_ID', 'web-client.apps.googleusercontent.com'));
+
+  it('exchanges Google’s ID token at the API and keeps the Sanctum token in the cookie', async () => {
+    apiFetch.mockResolvedValue(Response.json({ data: { token, user: account, needs_phone: false } }, { status: 200 }));
+
+    const { POST } = await import('@/app/api/auth/google/route');
+    const response = await POST(post('/api/auth/google', { credential }));
+    const text = await response.text();
+
+    await expect(apiFetch.mock.calls[0]![0].json()).resolves.toEqual({ id_token: credential, device_name: 'web' });
+    expect(JSON.parse(text)).toEqual({ data: { signed_in: true, user: account, needs_phone: false } });
+    expect(text).not.toContain(token);
+    expect(jar.get(appConfig.sessionCookie)).toMatchObject({ value: token, options: { httpOnly: true } });
+  });
+
+  it('does not exist until a client id is configured', async () => {
+    vi.stubEnv('AWEZ_GOOGLE_CLIENT_ID', '');
+
+    const { POST } = await import('@/app/api/auth/google/route');
+    const response = await POST(post('/api/auth/google', { credential }));
+
+    expect(response.status).toBe(404);
+    expect(apiFetch).not.toHaveBeenCalled();
+  });
+
+  it.each([[{}], [{ credential: '' }], [{ credential: 7 }], [{ credential: 'fake:mona@example.com' }]])(
+    'refuses %j without asking the API',
+    async (body) => {
+      const { POST } = await import('@/app/api/auth/google/route');
+      const response = await POST(post('/api/auth/google', body));
+
+      expect(response.status).toBe(422);
+      expect(apiFetch).not.toHaveBeenCalled();
+    },
+  );
+
+  it('passes on a token the API does not accept, and starts no session', async () => {
+    apiFetch.mockResolvedValue(
+      Response.json({ message: 'تعذّر التحقق', code: 'invalid_identity_token', errors: {} }, { status: 401 }),
+    );
+
+    const { POST } = await import('@/app/api/auth/google/route');
+    const response = await POST(post('/api/auth/google', { credential }));
+
+    expect(response.status).toBe(401);
+    await expect(response.json()).resolves.toMatchObject({ code: 'invalid_identity_token' });
+    expect(jar.size).toBe(0);
+  });
+
+  it('refuses another site', async () => {
+    const { POST } = await import('@/app/api/auth/google/route');
+    const response = await POST(post('/api/auth/google', { credential }, { Origin: 'https://evil.example' }));
+
+    expect(response.status).toBe(403);
+    expect(apiFetch).not.toHaveBeenCalled();
+  });
+});
+
+describe('POST /api/auth/delete-account', () => {
+  it('deletes the account at the API, then the cookie', async () => {
+    jar.set(appConfig.sessionCookie, { value: token, options: {} });
+    apiFetch.mockResolvedValue(new Response(null, { status: 204 }));
+
+    const { POST } = await import('@/app/api/auth/delete-account/route');
+    const response = await POST(post('/api/auth/delete-account'));
+    const sent = apiFetch.mock.calls[0]![0];
+
+    expect(sent.method).toBe('DELETE');
+    expect(sent.url).toBe('http://api.test/api/v1/me');
+    expect(sent.headers.get('Authorization')).toBe(`Bearer ${token}`);
+    expect(jar.has(appConfig.sessionCookie)).toBe(false);
+    await expect(response.json()).resolves.toMatchObject({ data: { signed_in: false, user: null } });
+  });
+
+  it('keeps the session when the API refuses', async () => {
+    jar.set(appConfig.sessionCookie, { value: token, options: {} });
+    apiFetch.mockResolvedValue(
+      Response.json({ message: 'لازم يفضل مدير نظام واحد', code: 'last_super_admin', errors: {} }, { status: 409 }),
+    );
+
+    const { POST } = await import('@/app/api/auth/delete-account/route');
+    const response = await POST(post('/api/auth/delete-account'));
+
+    expect(response.status).toBe(409);
+    await expect(response.json()).resolves.toMatchObject({ code: 'last_super_admin' });
+    expect(jar.has(appConfig.sessionCookie)).toBe(true);
+  });
+
+  it('refuses another site', async () => {
+    jar.set(appConfig.sessionCookie, { value: token, options: {} });
+
+    const { POST } = await import('@/app/api/auth/delete-account/route');
+    const response = await POST(post('/api/auth/delete-account', undefined, { Origin: 'https://evil.example' }));
+
+    expect(response.status).toBe(403);
+    expect(apiFetch).not.toHaveBeenCalled();
+    expect(jar.has(appConfig.sessionCookie)).toBe(true);
   });
 });

@@ -2,7 +2,9 @@ import { expect, test } from '@playwright/test';
 
 import { appConfig } from '../src/config';
 import { knownToken } from '../src/test/handlers';
-import { expectAccessible, signIn } from './support';
+import { expectAccessible, resetApi, signIn } from './support';
+
+test.beforeEach(() => resetApi());
 
 test('a guest sees the sign-in prompt, and no local sign-in in a production build', async ({ page, request }) => {
   await page.goto('/me');
@@ -28,7 +30,7 @@ test('a signed-in resident sees their account; the token never reaches the page'
   });
 
   await page.goto('/me');
-  await expect(page.getByText('داخل باسم منى السيد')).toBeVisible();
+  await expect(page.getByText('منى السيد')).toBeVisible();
 
   const me = await page.evaluate(async () => (await fetch('/api/proxy/v1/me')).json());
 
@@ -91,6 +93,8 @@ test('choosing English turns the page left-to-right, and the choice is kept', as
 
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('What do you need today?');
+  // The streamed pill replaces its placeholder: for a moment both are in the document.
+  await expect(page.getByLabel('City: Sadat City')).toHaveCount(1);
   await expect(page.getByLabel('City: Sadat City')).toBeVisible();
   await expectAccessible(page);
 

@@ -30,7 +30,7 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
 
   const client = createClient<paths>({
     baseUrl: options.baseUrl,
-    fetch: (request) => platformFetch(rewritten(request, options)),
+    fetch: async (request) => platformFetch(await rewritten(request, options)),
   });
 
   client.use({
@@ -66,7 +66,12 @@ export function createApiClient(options: ApiClientOptions): ApiClient {
   return client;
 }
 
-function rewritten(request: Request, options: ApiClientOptions): Request {
+/**
+ * The same request at another path. It is rebuilt field by field: handing a `Request` with a
+ * body to the `Request` constructor loses the method or throws, depending on the platform, and
+ * a body read here (JSON, or a multipart photo) is sent whole, with the header that describes it.
+ */
+async function rewritten(request: Request, options: ApiClientOptions): Promise<Request> {
   if (options.rewritePath === undefined) {
     return request;
   }
@@ -75,7 +80,15 @@ function rewritten(request: Request, options: ApiClientOptions): Request {
 
   url.pathname = options.rewritePath(url.pathname);
 
-  return new Request(url, request);
+  const hasBody = request.method !== 'GET' && request.method !== 'HEAD' && request.body !== null;
+
+  return new Request(url, {
+    method: request.method,
+    headers: request.headers,
+    signal: request.signal,
+    credentials: request.credentials,
+    ...(hasBody ? { body: await request.arrayBuffer() } : {}),
+  });
 }
 
 /** The `data` of an answer the client already checked. */

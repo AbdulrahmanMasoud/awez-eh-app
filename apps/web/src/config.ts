@@ -21,6 +21,11 @@ export interface ServerConfig {
   readonly apiUrl: string;
   /** Whether `fake:<email>` sign-in is offered. Never in production, whatever the switch says. */
   readonly fakeSignIn: boolean;
+  /**
+   * The Google OAuth client id of the website, one of the ids the API accepts
+   * (`AWEZ_GOOGLE_CLIENT_IDS` there). Public by nature; empty switches the Google button off.
+   */
+  readonly googleClientId: string;
 }
 
 /** Read at each call on the server: the image is built once and configured where it runs. */
@@ -28,5 +33,6 @@ export function serverConfig(env: Readonly<Record<string, string | undefined>> =
   return {
     apiUrl: (env.AWEZ_API_URL ?? 'http://localhost:8020').replace(/\/+$/, ''),
     fakeSignIn: env.NODE_ENV !== 'production' && env.AWEZ_FAKE_SIGN_IN === 'true',
+    googleClientId: (env.AWEZ_GOOGLE_CLIENT_ID ?? '').trim(),
   };
 }

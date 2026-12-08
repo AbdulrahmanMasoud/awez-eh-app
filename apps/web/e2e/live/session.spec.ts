@@ -14,10 +14,13 @@ test('the real API: local sign-in, the account, the proxied call and sign-out', 
   await page.goto('/');
   await expect(page.getByLabel('المدينة: مدينة السادات')).toBeVisible();
 
-  await page.goto('/me');
+  await page.goto('/sign-in?next=/me');
   await page.getByRole('textbox', { name: 'البريد الإلكتروني' }).fill('web-live-check@example.com');
   await page.getByRole('button', { name: 'دخول' }).click();
-  await expect(page.getByText(/^داخل باسم/)).toBeVisible();
+  // A first run lands in the onboarding or the phone confirmation; the account is one step away.
+  await page.waitForURL((url) => url.pathname !== '/sign-in');
+  await page.goto('/me');
+  await expect(page.getByRole('button', { name: 'تسجيل الخروج' })).toBeVisible();
 
   const cookie = (await context.cookies()).find(({ name }) => name === appConfig.sessionCookie);
 

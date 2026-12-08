@@ -5,12 +5,16 @@ import { useI18n } from '@awez/i18n/react';
 import { useRouter } from 'next/navigation';
 import { type ReactNode, useState, useTransition } from 'react';
 
-import { appRoute, jsonBody } from '@/lib/browser-api';
+import { appRoute, jsonBody } from '@/lib/app-route';
 
 const names = { ar: 'account.arabic', en: 'account.english' } as const;
 
-/** Arabic first; English is the resident's choice, remembered in a cookie the server reads. */
-export function LanguageSwitch(): ReactNode {
+/**
+ * Arabic first; English is the resident's choice, remembered in a cookie the server reads.
+ * `beforeChange` runs first and may refuse by throwing: the account screen uses it to change
+ * the language of the account's notifications with the site's.
+ */
+export function LanguageSwitch({ beforeChange }: { beforeChange?: (chosen: Locale) => Promise<unknown> }): ReactNode {
   const { locale, t } = useI18n();
   const router = useRouter();
   const [changing, startChange] = useTransition();
@@ -19,6 +23,7 @@ export function LanguageSwitch(): ReactNode {
   function choose(chosen: Locale): void {
     startChange(async () => {
       try {
+        await beforeChange?.(chosen);
         await appRoute('/api/locale', locale, jsonBody({ locale: chosen }));
         setFailed(false);
         // The server draws the page again in the new language and direction.

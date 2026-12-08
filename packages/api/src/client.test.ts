@@ -52,6 +52,39 @@ describe('createApiClient', () => {
     expect(url.searchParams.get('q')).toBe('سباك');
   });
 
+  it('keeps the method, the body and its header when a write is sent to the proxy', async () => {
+    const fetch = fetchAnswering(() => json({ data: { name: 'منى' } }));
+    const client = createApiClient({
+      baseUrl: 'http://localhost:3020',
+      fetch,
+      rewritePath: (path) => path.replace(/^\/api\/v1/, '/api/proxy/v1'),
+    });
+
+    await client.PATCH('/api/v1/me', { body: { name: 'منى' } });
+
+    const sent = fetch.mock.calls[0]![0];
+
+    expect(sent.method).toBe('PATCH');
+    expect(new URL(sent.url).pathname).toBe('/api/proxy/v1/me');
+    expect(sent.headers.get('Content-Type')).toBe('application/json');
+    await expect(sent.json()).resolves.toEqual({ name: 'منى' });
+  });
+
+  it('keeps the facts the API puts in `errors`, such as the tries left', async () => {
+    const fetch = fetchAnswering(() =>
+      json({ message: 'كود التأكيد غير صحيح.', code: 'verification_code_invalid', errors: { attempts_left: 4 } }, 422),
+    );
+    const client = createApiClient({ baseUrl: 'http://api.test', fetch });
+
+    const error = await client
+      .POST('/api/v1/me/phone/confirm', { body: { code: '111111' } })
+      .catch((thrown: unknown) => thrown);
+
+    expect((error as ApiError).numberDetail('attempts_left')).toBe(4);
+    expect((error as ApiError).numberDetail('code')).toBeUndefined();
+    expect((error as ApiError).fieldError('attempts_left')).toBeUndefined();
+  });
+
   it('throws the API error with its code, status and field messages', async () => {
     const fetch = fetchAnswering(() =>
       json({ message: 'الاسم مطلوب', code: 'validation_failed', errors: { name: ['الاسم مطلوب'] } }, 422),

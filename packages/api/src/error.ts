@@ -20,6 +20,8 @@ export class ApiError extends Error {
     readonly status: number,
     /** Validation messages by field name. */
     readonly errors: FieldErrors = {},
+    /** The API's `errors` object as it came: some codes put facts there, not messages (`attempts_left`). */
+    readonly details: Readonly<Record<string, unknown>> = {},
   ) {
     super(message);
   }
@@ -49,6 +51,13 @@ export class ApiError extends Error {
     return this.errors[field]?.[0];
   }
 
+  /** A number the API put in `errors`, such as `attempts_left`. */
+  numberDetail(name: string): number | undefined {
+    const value = this.details[name];
+
+    return typeof value === 'number' ? value : undefined;
+  }
+
   static network(): ApiError {
     return new ApiError('', clientErrorCodes.network, 0);
   }
@@ -69,6 +78,7 @@ export class ApiError extends Error {
       body.code,
       response.status,
       fieldErrors(body.errors),
+      isRecord(body.errors) ? body.errors : {},
     );
   }
 }

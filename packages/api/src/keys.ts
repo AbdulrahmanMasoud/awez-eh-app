@@ -13,4 +13,8 @@ export const queryKeys = {
   myProvider: () => ['me', 'provider'] as const,
   placeItems: (placeId: string) => ['me', 'place', placeId, 'items'] as const,
   placeOffers: (placeId: string) => ['me', 'place', placeId, 'offers'] as const,
+  requests: () => ['requests'] as const,
+  requestList: (kind: string, filters: Readonly<Record<string, string | undefined>> = {}) =>
+    ['requests', 'list', kind, filters] as const,
+  request: (id: string) => ['requests', 'one', id] as const,
 } as const;

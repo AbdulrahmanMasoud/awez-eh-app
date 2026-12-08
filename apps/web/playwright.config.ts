@@ -27,7 +27,7 @@ export default defineConfig({
     {
       name: 'desktop',
       use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } },
-      testMatch: ['home.spec.ts', 'account.spec.ts', 'browse.spec.ts', 'publish.spec.ts'],
+      testMatch: ['home.spec.ts', 'account.spec.ts', 'browse.spec.ts', 'publish.spec.ts', 'requests.spec.ts'],
     },
   ],
   webServer: [

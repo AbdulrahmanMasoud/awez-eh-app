@@ -25,7 +25,7 @@ interface Choice {
  */
 const choices: readonly Choice[] = [
   {
-    href: '/requests',
+    href: '/requests/new',
     label: 'publish.chooseRequest',
     hint: 'publish.chooseRequestHint',
     icon: MessageSquarePlus,

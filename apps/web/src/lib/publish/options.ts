@@ -25,7 +25,7 @@ export function choicesOf(options: readonly Named[] | null | undefined, locale: 
   });
 }
 
-export type PhotoKind = 'property' | 'used_item' | 'provider_work' | 'place';
+export type PhotoKind = 'property' | 'used_item' | 'provider_work' | 'place' | 'request';
 
 /**
  * How many photos a kind takes, as the API's configuration says. Without the number the

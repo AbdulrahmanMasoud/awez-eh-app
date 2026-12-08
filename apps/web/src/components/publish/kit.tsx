@@ -42,7 +42,7 @@ export function LoadFailed({ error, retry }: { error: ApiError; retry: () => voi
  * Publishing needs a confirmed phone (the API answers `phone_required`): an account without one
  * is told before it types anything, with the way to confirm it and come back here.
  */
-export function PhoneGate({ children }: { children: ReactNode }): ReactNode {
+export function PhoneGate({ children, body }: { children: ReactNode; body?: string }): ReactNode {
   const t = useT();
   const pathname = usePathname();
   const session = useSession();
@@ -57,7 +57,9 @@ export function PhoneGate({ children }: { children: ReactNode }): ReactNode {
     return children;
   }
 
-  return <PhoneNeeded next={pathname} title={t('publish.phoneNeededTitle')} body={t('publish.phoneNeededBody')} />;
+  return (
+    <PhoneNeeded next={pathname} title={t('publish.phoneNeededTitle')} body={body ?? t('publish.phoneNeededBody')} />
+  );
 }
 
 function PhoneNeeded({ next, title, body }: { next: string; title: string; body: string }): ReactNode {

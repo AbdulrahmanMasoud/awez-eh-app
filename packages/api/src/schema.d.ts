@@ -219,7 +219,7 @@ export interface paths {
             path: {
                 /**
                  * @description The ID of the upload.
-                 * @example 01a25463-c920-7c5e-8228-ef6e1261a4b8
+                 * @example architecto
                  */
                 id: string;
                 /**
@@ -944,7 +944,7 @@ export interface paths {
             path: {
                 /**
                  * @description The ID of the provider.
-                 * @example 01a21316-8ae2-726a-9549-9080f13f2d14
+                 * @example 01a25474-2a8f-79ba-88fd-a3b4b7e42078
                  */
                 id: string;
                 /**
@@ -976,7 +976,7 @@ export interface paths {
             path: {
                 /**
                  * @description The ID of the provider.
-                 * @example 01a21316-8ae2-726a-9549-9080f13f2d14
+                 * @example 01a25474-2a8f-79ba-88fd-a3b4b7e42078
                  */
                 provider_id: string;
                 /**
@@ -1399,7 +1399,7 @@ export interface paths {
                 booking_id: string;
                 /**
                  * @description The ID of the provider.
-                 * @example 01a21316-8ae2-726a-9549-9080f13f2d14
+                 * @example 01a25474-2a8f-79ba-88fd-a3b4b7e42078
                  */
                 provider_id: string;
                 /**
@@ -1915,7 +1915,7 @@ export interface paths {
             path: {
                 /**
                  * @description The ID of the place.
-                 * @example 01a21316-8bd6-7bc6-8705-e3b73b68b480
+                 * @example 01a25482-292c-7283-8ff2-beee5477f8cd
                  */
                 id: string;
                 /**
@@ -1956,7 +1956,7 @@ export interface paths {
             path: {
                 /**
                  * @description The ID of the place.
-                 * @example 01a21316-8bd6-7bc6-8705-e3b73b68b480
+                 * @example 01a25482-292c-7283-8ff2-beee5477f8cd
                  */
                 place_id: string;
                 /**
@@ -1989,7 +1989,7 @@ export interface paths {
             path: {
                 /**
                  * @description The ID of the place.
-                 * @example 01a21316-8bd6-7bc6-8705-e3b73b68b480
+                 * @example 01a25482-292c-7283-8ff2-beee5477f8cd
                  */
                 place_id: string;
                 /**
@@ -2026,7 +2026,7 @@ export interface paths {
             path: {
                 /**
                  * @description The ID of the place.
-                 * @example 01a21316-8bd6-7bc6-8705-e3b73b68b480
+                 * @example 01a25482-292c-7283-8ff2-beee5477f8cd
                  */
                 place_id: string;
                 /**
@@ -2558,6 +2558,10 @@ export interface paths {
          *     was matched to, or any signed-in resident when it is a `marketplace` or `other` request,
          *     while it is open: the request with `my_reply`, the account's own reply only. Replies are
          *     private: a replier never sees another's. To anyone else the request does not exist.
+         *
+         *     The example shows every field either reader can get: the owner's (`replies`, the counts,
+         *     `hidden`, `allowed_actions`) and a replier's (`my_reply`), and both `trade` (a `services`
+         *     request) and `place_category` (a `places` request), of which a request has one at most.
          */
         get: operations["getRequestsServiceRequestId"];
         put?: never;
@@ -2667,7 +2671,7 @@ export interface paths {
             path: {
                 /**
                  * @description The ID of the provider.
-                 * @example 01a21316-8ae2-726a-9549-9080f13f2d14
+                 * @example 01a25474-2a8f-79ba-88fd-a3b4b7e42078
                  */
                 provider_id: string;
                 /**
@@ -3944,7 +3948,7 @@ export interface operations {
             path: {
                 /**
                  * @description The ID of the upload.
-                 * @example 01a25463-c920-7c5e-8228-ef6e1261a4b8
+                 * @example architecto
                  */
                 id: string;
                 /**
@@ -4009,7 +4013,7 @@ export interface operations {
             path: {
                 /**
                  * @description The ID of the upload.
-                 * @example 01a25463-c920-7c5e-8228-ef6e1261a4b8
+                 * @example architecto
                  */
                 id: string;
                 /**
@@ -4058,7 +4062,7 @@ export interface operations {
                 purpose?: "sale" | "rent" | null;
                 /**
                  * @example [
-                 *       "office"
+                 *       "house"
                  *     ]
                  */
                 type?: ("apartment" | "villa" | "duplex" | "house" | "land" | "shop" | "office" | "warehouse" | "factory")[];
@@ -4819,7 +4823,7 @@ export interface operations {
             content: {
                 "application/json": {
                     /**
-                     * @example villa
+                     * @example factory
                      * @enum {string}
                      */
                     type?: "apartment" | "villa" | "duplex" | "house" | "land" | "shop" | "office" | "warehouse" | "factory";
@@ -4892,7 +4896,7 @@ export interface operations {
                      */
                     photos?: string[];
                     /**
-                     * @example monthly
+                     * @example yearly
                      * @enum {string}
                      */
                     rent_period?: "monthly" | "yearly";
@@ -8338,7 +8342,7 @@ export interface operations {
             path: {
                 /**
                  * @description The ID of the provider.
-                 * @example 01a21316-8ae2-726a-9549-9080f13f2d14
+                 * @example 01a25474-2a8f-79ba-88fd-a3b4b7e42078
                  */
                 id: string;
                 /**
@@ -8550,7 +8554,7 @@ export interface operations {
             path: {
                 /**
                  * @description The ID of the provider.
-                 * @example 01a21316-8ae2-726a-9549-9080f13f2d14
+                 * @example 01a25474-2a8f-79ba-88fd-a3b4b7e42078
                  */
                 provider_id: string;
                 /**
@@ -9292,7 +9296,7 @@ export interface operations {
                          */
                         price_to?: string | null;
                         /**
-                         * @example visit
+                         * @example hour
                          * @enum {string}
                          */
                         unit?: "visit" | "hour" | "job" | "square_meter";
@@ -11282,7 +11286,7 @@ export interface operations {
                 booking_id: string;
                 /**
                  * @description The ID of the provider.
-                 * @example 01a21316-8ae2-726a-9549-9080f13f2d14
+                 * @example 01a25474-2a8f-79ba-88fd-a3b4b7e42078
                  */
                 provider_id: string;
                 /**
@@ -12816,7 +12820,7 @@ export interface operations {
             content: {
                 "application/json": {
                     /**
-                     * @example other
+                     * @example electronics
                      * @enum {string}
                      */
                     category?: "furniture" | "appliances" | "electronics" | "mobiles" | "vehicles" | "clothes" | "kids" | "books" | "other";
@@ -12841,7 +12845,7 @@ export interface operations {
                      */
                     negotiable?: boolean;
                     /**
-                     * @example new
+                     * @example like_new
                      * @enum {string}
                      */
                     condition?: "new" | "like_new" | "good" | "fair";
@@ -14365,12 +14369,12 @@ export interface operations {
                         weekday: number;
                         /**
                          * @description Must be a valid date in the format <code>H:i</code>.
-                         * @example 06:43
+                         * @example 09:18
                          */
                         opens_at: string;
                         /**
                          * @description Must be a valid date in the format <code>H:i</code>.
-                         * @example 06:43
+                         * @example 09:18
                          */
                         closes_at: string;
                     } | null)[];
@@ -14665,7 +14669,7 @@ export interface operations {
             path: {
                 /**
                  * @description The ID of the place.
-                 * @example 01a21316-8bd6-7bc6-8705-e3b73b68b480
+                 * @example 01a25482-292c-7283-8ff2-beee5477f8cd
                  */
                 id: string;
                 /**
@@ -14989,7 +14993,7 @@ export interface operations {
             path: {
                 /**
                  * @description The ID of the place.
-                 * @example 01a21316-8bd6-7bc6-8705-e3b73b68b480
+                 * @example 01a25482-292c-7283-8ff2-beee5477f8cd
                  */
                 id: string;
                 /**
@@ -15048,7 +15052,7 @@ export interface operations {
                      * @example h
                      */
                     whatsapp?: string | null;
-                    /** @example false */
+                    /** @example true */
                     delivers?: boolean;
                     /**
                      * @description An upload's id for a new logo (back to review), the current logo's id to keep it, or null to remove it. The same for `cover`.
@@ -15253,7 +15257,7 @@ export interface operations {
             path: {
                 /**
                  * @description The ID of the place.
-                 * @example 01a21316-8bd6-7bc6-8705-e3b73b68b480
+                 * @example 01a25482-292c-7283-8ff2-beee5477f8cd
                  */
                 place_id: string;
                 /**
@@ -15317,7 +15321,7 @@ export interface operations {
             path: {
                 /**
                  * @description The ID of the place.
-                 * @example 01a21316-8bd6-7bc6-8705-e3b73b68b480
+                 * @example 01a25482-292c-7283-8ff2-beee5477f8cd
                  */
                 place_id: string;
                 /**
@@ -15421,7 +15425,7 @@ export interface operations {
             path: {
                 /**
                  * @description The ID of the place.
-                 * @example 01a21316-8bd6-7bc6-8705-e3b73b68b480
+                 * @example 01a25482-292c-7283-8ff2-beee5477f8cd
                  */
                 place_id: string;
                 /**
@@ -15591,7 +15595,7 @@ export interface operations {
             path: {
                 /**
                  * @description The ID of the place.
-                 * @example 01a21316-8bd6-7bc6-8705-e3b73b68b480
+                 * @example 01a25482-292c-7283-8ff2-beee5477f8cd
                  */
                 place_id: string;
                 /**
@@ -15685,7 +15689,7 @@ export interface operations {
             path: {
                 /**
                  * @description The ID of the place.
-                 * @example 01a21316-8bd6-7bc6-8705-e3b73b68b480
+                 * @example 01a25482-292c-7283-8ff2-beee5477f8cd
                  */
                 place_id: string;
                 /**
@@ -16726,12 +16730,12 @@ export interface operations {
                         weekday: number;
                         /**
                          * @description Must be a valid date in the format <code>H:i</code>.
-                         * @example 06:43
+                         * @example 09:18
                          */
                         opens_at: string;
                         /**
                          * @description Must be a valid date in the format <code>H:i</code>.
-                         * @example 06:43
+                         * @example 09:18
                          */
                         closes_at: string;
                     }[];
@@ -17304,7 +17308,7 @@ export interface operations {
                     description?: string | null;
                     /**
                      * @description Must be a valid date.
-                     * @example 2026-12-08T06:43:03
+                     * @example 2026-12-08T09:18:57
                      */
                     starts_at?: string;
                     /**
@@ -17666,7 +17670,10 @@ export interface operations {
                          *           "id": "019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c01",
                          *           "name": "سباك"
                          *         },
-                         *         "place_category": null,
+                         *         "place_category": {
+                         *           "id": "019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c05",
+                         *           "name": "صيدليات"
+                         *         },
                          *         "body": "محتاج سباك ضروري النهاردة، فيه تسريب في الحمام.",
                          *         "budget": {
                          *           "amount": "500.00",
@@ -17683,8 +17690,18 @@ export interface operations {
                          *         },
                          *         "status": "open",
                          *         "expires_at": "2026-12-15T09:00:00Z",
-                         *         "photos": [],
+                         *         "photos": [
+                         *           {
+                         *             "id": "019ac6a2-33cc-7d44-8e55-6f77a88b9c03",
+                         *             "thumb_url": "https://media.awezeh.com/019ac6a2-33cc-7d44-8e55-6f77a88b9c03/conversions/photo-thumb.webp",
+                         *             "large_url": "https://media.awezeh.com/019ac6a2-33cc-7d44-8e55-6f77a88b9c03/conversions/photo-large.webp",
+                         *             "width": 1600,
+                         *             "height": 1200,
+                         *             "processing": false
+                         *           }
+                         *         ],
                          *         "requester": {
+                         *           "id": "019ac3a0-77aa-7b11-8c22-3d44e55f6a01",
                          *           "name": "منى إبراهيم",
                          *           "avatar_url": null,
                          *           "member_since": "2026-11-20",
@@ -17695,6 +17712,7 @@ export interface operations {
                          *         "replies_count": 1,
                          *         "views_count": 3,
                          *         "closed_at": null,
+                         *         "hidden": false,
                          *         "allowed_actions": [
                          *           "close"
                          *         ]
@@ -17712,8 +17730,12 @@ export interface operations {
                                 /** @example سباك */
                                 name?: string;
                             };
-                            /** @example null */
-                            place_category?: string | null;
+                            place_category?: {
+                                /** @example 019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c05 */
+                                id?: string;
+                                /** @example صيدليات */
+                                name?: string;
+                            };
                             /** @example محتاج سباك ضروري النهاردة، فيه تسريب في الحمام. */
                             body?: string;
                             budget?: {
@@ -17740,9 +17762,35 @@ export interface operations {
                             status?: string;
                             /** @example 2026-12-15T09:00:00Z */
                             expires_at?: string;
-                            /** @example [] */
-                            photos?: unknown[];
+                            /**
+                             * @example [
+                             *       {
+                             *         "id": "019ac6a2-33cc-7d44-8e55-6f77a88b9c03",
+                             *         "thumb_url": "https://media.awezeh.com/019ac6a2-33cc-7d44-8e55-6f77a88b9c03/conversions/photo-thumb.webp",
+                             *         "large_url": "https://media.awezeh.com/019ac6a2-33cc-7d44-8e55-6f77a88b9c03/conversions/photo-large.webp",
+                             *         "width": 1600,
+                             *         "height": 1200,
+                             *         "processing": false
+                             *       }
+                             *     ]
+                             */
+                            photos?: {
+                                /** @example 019ac6a2-33cc-7d44-8e55-6f77a88b9c03 */
+                                id?: string;
+                                /** @example https://media.awezeh.com/019ac6a2-33cc-7d44-8e55-6f77a88b9c03/conversions/photo-thumb.webp */
+                                thumb_url?: string;
+                                /** @example https://media.awezeh.com/019ac6a2-33cc-7d44-8e55-6f77a88b9c03/conversions/photo-large.webp */
+                                large_url?: string;
+                                /** @example 1600 */
+                                width?: number;
+                                /** @example 1200 */
+                                height?: number;
+                                /** @example false */
+                                processing?: boolean;
+                            }[];
                             requester?: {
+                                /** @example 019ac3a0-77aa-7b11-8c22-3d44e55f6a01 */
+                                id?: string;
                                 /** @example منى إبراهيم */
                                 name?: string;
                                 /** @example null */
@@ -17762,6 +17810,8 @@ export interface operations {
                             views_count?: number;
                             /** @example null */
                             closed_at?: string | null;
+                            /** @example false */
+                            hidden?: boolean;
                             /**
                              * @example [
                              *       "close"
@@ -17856,8 +17906,18 @@ export interface operations {
                          *         },
                          *         "status": "closed",
                          *         "expires_at": "2026-12-15T09:00:00Z",
-                         *         "photos": [],
+                         *         "photos": [
+                         *           {
+                         *             "id": "019ac6a2-33cc-7d44-8e55-6f77a88b9c03",
+                         *             "thumb_url": "https://media.awezeh.com/019ac6a2-33cc-7d44-8e55-6f77a88b9c03/conversions/photo-thumb.webp",
+                         *             "large_url": "https://media.awezeh.com/019ac6a2-33cc-7d44-8e55-6f77a88b9c03/conversions/photo-large.webp",
+                         *             "width": 1600,
+                         *             "height": 1200,
+                         *             "processing": false
+                         *           }
+                         *         ],
                          *         "requester": {
+                         *           "id": "019ac3a0-77aa-7b11-8c22-3d44e55f6a01",
                          *           "name": "منى إبراهيم",
                          *           "avatar_url": null,
                          *           "member_since": "2026-11-20",
@@ -17866,14 +17926,33 @@ export interface operations {
                          *         "mine": false,
                          *         "created_at": "2026-12-08T09:00:00Z",
                          *         "my_reply": {
-                         *           "id": "019ac6a0-22bb-7c33-9d44-5e66f77a8b02",
-                         *           "body": "عندي غسالة حالتها ممتازة.",
+                         *           "id": "019ac6a1-22bb-7c33-8d44-5e66f77a8b02",
+                         *           "request_id": "019ac6a0-11aa-7b22-8c33-4d55e66f7a01",
+                         *           "body": "أقدر أجيلك خلال ساعة، والمعاينة مجانًا.",
                          *           "offered_price": {
-                         *             "amount": "450.00",
+                         *             "amount": "350.00",
                          *             "currency": "EGP"
                          *           },
                          *           "mine": true,
-                         *           "created_at": "2026-12-08T10:00:00Z"
+                         *           "hidden": false,
+                         *           "replier": {
+                         *             "id": "019ac3a0-88bb-7c22-8d33-4e55f66a7b02",
+                         *             "name": "الأسطى محمود",
+                         *             "avatar_url": null,
+                         *             "member_since": "2026-11-21",
+                         *             "has_confirmed_phone": true,
+                         *             "provider": {
+                         *               "id": "019ac3b0-55ee-7f66-8a77-1b88c99d0e03",
+                         *               "display_name": "الأسطى محمود للسباكة",
+                         *               "verified": true
+                         *             },
+                         *             "place": {
+                         *               "id": "019ac3c0-66ff-7a77-8b88-2c99d00e1f04",
+                         *               "name": "ورشة محمود للسباكة"
+                         *             }
+                         *           },
+                         *           "created_at": "2026-12-08T09:20:00Z",
+                         *           "updated_at": "2026-12-08T09:20:00Z"
                          *         }
                          *       }
                          *     ]
@@ -17913,9 +17992,35 @@ export interface operations {
                             status?: string;
                             /** @example 2026-12-15T09:00:00Z */
                             expires_at?: string;
-                            /** @example [] */
-                            photos?: unknown[];
+                            /**
+                             * @example [
+                             *       {
+                             *         "id": "019ac6a2-33cc-7d44-8e55-6f77a88b9c03",
+                             *         "thumb_url": "https://media.awezeh.com/019ac6a2-33cc-7d44-8e55-6f77a88b9c03/conversions/photo-thumb.webp",
+                             *         "large_url": "https://media.awezeh.com/019ac6a2-33cc-7d44-8e55-6f77a88b9c03/conversions/photo-large.webp",
+                             *         "width": 1600,
+                             *         "height": 1200,
+                             *         "processing": false
+                             *       }
+                             *     ]
+                             */
+                            photos?: {
+                                /** @example 019ac6a2-33cc-7d44-8e55-6f77a88b9c03 */
+                                id?: string;
+                                /** @example https://media.awezeh.com/019ac6a2-33cc-7d44-8e55-6f77a88b9c03/conversions/photo-thumb.webp */
+                                thumb_url?: string;
+                                /** @example https://media.awezeh.com/019ac6a2-33cc-7d44-8e55-6f77a88b9c03/conversions/photo-large.webp */
+                                large_url?: string;
+                                /** @example 1600 */
+                                width?: number;
+                                /** @example 1200 */
+                                height?: number;
+                                /** @example false */
+                                processing?: boolean;
+                            }[];
                             requester?: {
+                                /** @example 019ac3a0-77aa-7b11-8c22-3d44e55f6a01 */
+                                id?: string;
                                 /** @example منى إبراهيم */
                                 name?: string;
                                 /** @example null */
@@ -17930,20 +18035,52 @@ export interface operations {
                             /** @example 2026-12-08T09:00:00Z */
                             created_at?: string;
                             my_reply?: {
-                                /** @example 019ac6a0-22bb-7c33-9d44-5e66f77a8b02 */
+                                /** @example 019ac6a1-22bb-7c33-8d44-5e66f77a8b02 */
                                 id?: string;
-                                /** @example عندي غسالة حالتها ممتازة. */
+                                /** @example 019ac6a0-11aa-7b22-8c33-4d55e66f7a01 */
+                                request_id?: string;
+                                /** @example أقدر أجيلك خلال ساعة، والمعاينة مجانًا. */
                                 body?: string;
                                 offered_price?: {
-                                    /** @example 450.00 */
+                                    /** @example 350.00 */
                                     amount?: string;
                                     /** @example EGP */
                                     currency?: string;
                                 };
                                 /** @example true */
                                 mine?: boolean;
-                                /** @example 2026-12-08T10:00:00Z */
+                                /** @example false */
+                                hidden?: boolean;
+                                replier?: {
+                                    /** @example 019ac3a0-88bb-7c22-8d33-4e55f66a7b02 */
+                                    id?: string;
+                                    /** @example الأسطى محمود */
+                                    name?: string;
+                                    /** @example null */
+                                    avatar_url?: string | null;
+                                    /** @example 2026-11-21 */
+                                    member_since?: string;
+                                    /** @example true */
+                                    has_confirmed_phone?: boolean;
+                                    provider?: {
+                                        /** @example 019ac3b0-55ee-7f66-8a77-1b88c99d0e03 */
+                                        id?: string;
+                                        /** @example الأسطى محمود للسباكة */
+                                        display_name?: string;
+                                        /** @example true */
+                                        verified?: boolean;
+                                    };
+                                    place?: {
+                                        /** @example 019ac3c0-66ff-7a77-8b88-2c99d00e1f04 */
+                                        id?: string;
+                                        /** @example ورشة محمود للسباكة */
+                                        name?: string;
+                                    };
+                                };
+                                /** @example 2026-12-08T09:20:00Z */
                                 created_at?: string;
+                                /** @example 2026-12-08T09:20:00Z */
+                                updated_at?: string;
                             };
                         }[];
                         links?: {
@@ -18067,8 +18204,12 @@ export interface operations {
                                 /** @example سباك */
                                 name?: string;
                             };
-                            /** @example null */
-                            place_category?: string | null;
+                            place_category?: {
+                                /** @example 019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c05 */
+                                id?: string;
+                                /** @example صيدليات */
+                                name?: string;
+                            };
                             /** @example محتاج سباك ضروري النهاردة، فيه تسريب في الحمام. */
                             body?: string;
                             budget?: {
@@ -18095,9 +18236,35 @@ export interface operations {
                             status?: string;
                             /** @example 2026-12-15T09:00:00Z */
                             expires_at?: string;
-                            /** @example [] */
-                            photos?: unknown[];
+                            /**
+                             * @example [
+                             *       {
+                             *         "id": "019ac6a2-33cc-7d44-8e55-6f77a88b9c03",
+                             *         "thumb_url": "https://media.awezeh.com/019ac6a2-33cc-7d44-8e55-6f77a88b9c03/conversions/photo-thumb.webp",
+                             *         "large_url": "https://media.awezeh.com/019ac6a2-33cc-7d44-8e55-6f77a88b9c03/conversions/photo-large.webp",
+                             *         "width": 1600,
+                             *         "height": 1200,
+                             *         "processing": false
+                             *       }
+                             *     ]
+                             */
+                            photos?: {
+                                /** @example 019ac6a2-33cc-7d44-8e55-6f77a88b9c03 */
+                                id?: string;
+                                /** @example https://media.awezeh.com/019ac6a2-33cc-7d44-8e55-6f77a88b9c03/conversions/photo-thumb.webp */
+                                thumb_url?: string;
+                                /** @example https://media.awezeh.com/019ac6a2-33cc-7d44-8e55-6f77a88b9c03/conversions/photo-large.webp */
+                                large_url?: string;
+                                /** @example 1600 */
+                                width?: number;
+                                /** @example 1200 */
+                                height?: number;
+                                /** @example false */
+                                processing?: boolean;
+                            }[];
                             requester?: {
+                                /** @example 019ac3a0-77aa-7b11-8c22-3d44e55f6a01 */
+                                id?: string;
                                 /** @example منى إبراهيم */
                                 name?: string;
                                 /** @example null */
@@ -18117,6 +18284,8 @@ export interface operations {
                             views_count?: number;
                             /** @example null */
                             closed_at?: string | null;
+                            /** @example false */
+                            hidden?: boolean;
                             /**
                              * @example [
                              *       "close"
@@ -18246,7 +18415,10 @@ export interface operations {
                          *           "id": "019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c01",
                          *           "name": "سباك"
                          *         },
-                         *         "place_category": null,
+                         *         "place_category": {
+                         *           "id": "019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c05",
+                         *           "name": "صيدليات"
+                         *         },
                          *         "body": "محتاج سباك ضروري النهاردة، فيه تسريب في الحمام.",
                          *         "budget": {
                          *           "amount": "500.00",
@@ -18263,8 +18435,18 @@ export interface operations {
                          *         },
                          *         "status": "open",
                          *         "expires_at": "2026-12-15T09:00:00Z",
-                         *         "photos": [],
+                         *         "photos": [
+                         *           {
+                         *             "id": "019ac6a2-33cc-7d44-8e55-6f77a88b9c03",
+                         *             "thumb_url": "https://media.awezeh.com/019ac6a2-33cc-7d44-8e55-6f77a88b9c03/conversions/photo-thumb.webp",
+                         *             "large_url": "https://media.awezeh.com/019ac6a2-33cc-7d44-8e55-6f77a88b9c03/conversions/photo-large.webp",
+                         *             "width": 1600,
+                         *             "height": 1200,
+                         *             "processing": false
+                         *           }
+                         *         ],
                          *         "requester": {
+                         *           "id": "019ac3a0-77aa-7b11-8c22-3d44e55f6a01",
                          *           "name": "منى إبراهيم",
                          *           "avatar_url": null,
                          *           "member_since": "2026-11-20",
@@ -18272,7 +18454,35 @@ export interface operations {
                          *         },
                          *         "mine": false,
                          *         "created_at": "2026-12-08T09:00:00Z",
-                         *         "my_reply": null,
+                         *         "my_reply": {
+                         *           "id": "019ac6a1-22bb-7c33-8d44-5e66f77a8b02",
+                         *           "request_id": "019ac6a0-11aa-7b22-8c33-4d55e66f7a01",
+                         *           "body": "أقدر أجيلك خلال ساعة، والمعاينة مجانًا.",
+                         *           "offered_price": {
+                         *             "amount": "350.00",
+                         *             "currency": "EGP"
+                         *           },
+                         *           "mine": true,
+                         *           "hidden": false,
+                         *           "replier": {
+                         *             "id": "019ac3a0-88bb-7c22-8d33-4e55f66a7b02",
+                         *             "name": "الأسطى محمود",
+                         *             "avatar_url": null,
+                         *             "member_since": "2026-11-21",
+                         *             "has_confirmed_phone": true,
+                         *             "provider": {
+                         *               "id": "019ac3b0-55ee-7f66-8a77-1b88c99d0e03",
+                         *               "display_name": "الأسطى محمود للسباكة",
+                         *               "verified": true
+                         *             },
+                         *             "place": {
+                         *               "id": "019ac3c0-66ff-7a77-8b88-2c99d00e1f04",
+                         *               "name": "ورشة محمود للسباكة"
+                         *             }
+                         *           },
+                         *           "created_at": "2026-12-08T09:20:00Z",
+                         *           "updated_at": "2026-12-08T09:20:00Z"
+                         *         },
                          *         "matched_at": "2026-12-08T09:00:02Z",
                          *         "new": true
                          *       }
@@ -18289,8 +18499,12 @@ export interface operations {
                                 /** @example سباك */
                                 name?: string;
                             };
-                            /** @example null */
-                            place_category?: string | null;
+                            place_category?: {
+                                /** @example 019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c05 */
+                                id?: string;
+                                /** @example صيدليات */
+                                name?: string;
+                            };
                             /** @example محتاج سباك ضروري النهاردة، فيه تسريب في الحمام. */
                             body?: string;
                             budget?: {
@@ -18317,9 +18531,35 @@ export interface operations {
                             status?: string;
                             /** @example 2026-12-15T09:00:00Z */
                             expires_at?: string;
-                            /** @example [] */
-                            photos?: unknown[];
+                            /**
+                             * @example [
+                             *       {
+                             *         "id": "019ac6a2-33cc-7d44-8e55-6f77a88b9c03",
+                             *         "thumb_url": "https://media.awezeh.com/019ac6a2-33cc-7d44-8e55-6f77a88b9c03/conversions/photo-thumb.webp",
+                             *         "large_url": "https://media.awezeh.com/019ac6a2-33cc-7d44-8e55-6f77a88b9c03/conversions/photo-large.webp",
+                             *         "width": 1600,
+                             *         "height": 1200,
+                             *         "processing": false
+                             *       }
+                             *     ]
+                             */
+                            photos?: {
+                                /** @example 019ac6a2-33cc-7d44-8e55-6f77a88b9c03 */
+                                id?: string;
+                                /** @example https://media.awezeh.com/019ac6a2-33cc-7d44-8e55-6f77a88b9c03/conversions/photo-thumb.webp */
+                                thumb_url?: string;
+                                /** @example https://media.awezeh.com/019ac6a2-33cc-7d44-8e55-6f77a88b9c03/conversions/photo-large.webp */
+                                large_url?: string;
+                                /** @example 1600 */
+                                width?: number;
+                                /** @example 1200 */
+                                height?: number;
+                                /** @example false */
+                                processing?: boolean;
+                            }[];
                             requester?: {
+                                /** @example 019ac3a0-77aa-7b11-8c22-3d44e55f6a01 */
+                                id?: string;
                                 /** @example منى إبراهيم */
                                 name?: string;
                                 /** @example null */
@@ -18333,8 +18573,54 @@ export interface operations {
                             mine?: boolean;
                             /** @example 2026-12-08T09:00:00Z */
                             created_at?: string;
-                            /** @example null */
-                            my_reply?: string | null;
+                            my_reply?: {
+                                /** @example 019ac6a1-22bb-7c33-8d44-5e66f77a8b02 */
+                                id?: string;
+                                /** @example 019ac6a0-11aa-7b22-8c33-4d55e66f7a01 */
+                                request_id?: string;
+                                /** @example أقدر أجيلك خلال ساعة، والمعاينة مجانًا. */
+                                body?: string;
+                                offered_price?: {
+                                    /** @example 350.00 */
+                                    amount?: string;
+                                    /** @example EGP */
+                                    currency?: string;
+                                };
+                                /** @example true */
+                                mine?: boolean;
+                                /** @example false */
+                                hidden?: boolean;
+                                replier?: {
+                                    /** @example 019ac3a0-88bb-7c22-8d33-4e55f66a7b02 */
+                                    id?: string;
+                                    /** @example الأسطى محمود */
+                                    name?: string;
+                                    /** @example null */
+                                    avatar_url?: string | null;
+                                    /** @example 2026-11-21 */
+                                    member_since?: string;
+                                    /** @example true */
+                                    has_confirmed_phone?: boolean;
+                                    provider?: {
+                                        /** @example 019ac3b0-55ee-7f66-8a77-1b88c99d0e03 */
+                                        id?: string;
+                                        /** @example الأسطى محمود للسباكة */
+                                        display_name?: string;
+                                        /** @example true */
+                                        verified?: boolean;
+                                    };
+                                    place?: {
+                                        /** @example 019ac3c0-66ff-7a77-8b88-2c99d00e1f04 */
+                                        id?: string;
+                                        /** @example ورشة محمود للسباكة */
+                                        name?: string;
+                                    };
+                                };
+                                /** @example 2026-12-08T09:20:00Z */
+                                created_at?: string;
+                                /** @example 2026-12-08T09:20:00Z */
+                                updated_at?: string;
+                            };
                             /** @example 2026-12-08T09:00:02Z */
                             matched_at?: string;
                             /** @example true */
@@ -18442,8 +18728,18 @@ export interface operations {
                          *         },
                          *         "status": "open",
                          *         "expires_at": "2026-12-15T09:00:00Z",
-                         *         "photos": [],
+                         *         "photos": [
+                         *           {
+                         *             "id": "019ac6a2-33cc-7d44-8e55-6f77a88b9c03",
+                         *             "thumb_url": "https://media.awezeh.com/019ac6a2-33cc-7d44-8e55-6f77a88b9c03/conversions/photo-thumb.webp",
+                         *             "large_url": "https://media.awezeh.com/019ac6a2-33cc-7d44-8e55-6f77a88b9c03/conversions/photo-large.webp",
+                         *             "width": 1600,
+                         *             "height": 1200,
+                         *             "processing": false
+                         *           }
+                         *         ],
                          *         "requester": {
+                         *           "id": "019ac3a0-77aa-7b11-8c22-3d44e55f6a01",
                          *           "name": "منى إبراهيم",
                          *           "avatar_url": null,
                          *           "member_since": "2026-11-20",
@@ -18451,7 +18747,35 @@ export interface operations {
                          *         },
                          *         "mine": false,
                          *         "created_at": "2026-12-08T09:00:00Z",
-                         *         "my_reply": null
+                         *         "my_reply": {
+                         *           "id": "019ac6a1-22bb-7c33-8d44-5e66f77a8b02",
+                         *           "request_id": "019ac6a0-11aa-7b22-8c33-4d55e66f7a01",
+                         *           "body": "أقدر أجيلك خلال ساعة، والمعاينة مجانًا.",
+                         *           "offered_price": {
+                         *             "amount": "350.00",
+                         *             "currency": "EGP"
+                         *           },
+                         *           "mine": true,
+                         *           "hidden": false,
+                         *           "replier": {
+                         *             "id": "019ac3a0-88bb-7c22-8d33-4e55f66a7b02",
+                         *             "name": "الأسطى محمود",
+                         *             "avatar_url": null,
+                         *             "member_since": "2026-11-21",
+                         *             "has_confirmed_phone": true,
+                         *             "provider": {
+                         *               "id": "019ac3b0-55ee-7f66-8a77-1b88c99d0e03",
+                         *               "display_name": "الأسطى محمود للسباكة",
+                         *               "verified": true
+                         *             },
+                         *             "place": {
+                         *               "id": "019ac3c0-66ff-7a77-8b88-2c99d00e1f04",
+                         *               "name": "ورشة محمود للسباكة"
+                         *             }
+                         *           },
+                         *           "created_at": "2026-12-08T09:20:00Z",
+                         *           "updated_at": "2026-12-08T09:20:00Z"
+                         *         }
                          *       }
                          *     ]
                          */
@@ -18490,9 +18814,35 @@ export interface operations {
                             status?: string;
                             /** @example 2026-12-15T09:00:00Z */
                             expires_at?: string;
-                            /** @example [] */
-                            photos?: unknown[];
+                            /**
+                             * @example [
+                             *       {
+                             *         "id": "019ac6a2-33cc-7d44-8e55-6f77a88b9c03",
+                             *         "thumb_url": "https://media.awezeh.com/019ac6a2-33cc-7d44-8e55-6f77a88b9c03/conversions/photo-thumb.webp",
+                             *         "large_url": "https://media.awezeh.com/019ac6a2-33cc-7d44-8e55-6f77a88b9c03/conversions/photo-large.webp",
+                             *         "width": 1600,
+                             *         "height": 1200,
+                             *         "processing": false
+                             *       }
+                             *     ]
+                             */
+                            photos?: {
+                                /** @example 019ac6a2-33cc-7d44-8e55-6f77a88b9c03 */
+                                id?: string;
+                                /** @example https://media.awezeh.com/019ac6a2-33cc-7d44-8e55-6f77a88b9c03/conversions/photo-thumb.webp */
+                                thumb_url?: string;
+                                /** @example https://media.awezeh.com/019ac6a2-33cc-7d44-8e55-6f77a88b9c03/conversions/photo-large.webp */
+                                large_url?: string;
+                                /** @example 1600 */
+                                width?: number;
+                                /** @example 1200 */
+                                height?: number;
+                                /** @example false */
+                                processing?: boolean;
+                            }[];
                             requester?: {
+                                /** @example 019ac3a0-77aa-7b11-8c22-3d44e55f6a01 */
+                                id?: string;
                                 /** @example منى إبراهيم */
                                 name?: string;
                                 /** @example null */
@@ -18506,8 +18856,54 @@ export interface operations {
                             mine?: boolean;
                             /** @example 2026-12-08T09:00:00Z */
                             created_at?: string;
-                            /** @example null */
-                            my_reply?: string | null;
+                            my_reply?: {
+                                /** @example 019ac6a1-22bb-7c33-8d44-5e66f77a8b02 */
+                                id?: string;
+                                /** @example 019ac6a0-11aa-7b22-8c33-4d55e66f7a01 */
+                                request_id?: string;
+                                /** @example أقدر أجيلك خلال ساعة، والمعاينة مجانًا. */
+                                body?: string;
+                                offered_price?: {
+                                    /** @example 350.00 */
+                                    amount?: string;
+                                    /** @example EGP */
+                                    currency?: string;
+                                };
+                                /** @example true */
+                                mine?: boolean;
+                                /** @example false */
+                                hidden?: boolean;
+                                replier?: {
+                                    /** @example 019ac3a0-88bb-7c22-8d33-4e55f66a7b02 */
+                                    id?: string;
+                                    /** @example الأسطى محمود */
+                                    name?: string;
+                                    /** @example null */
+                                    avatar_url?: string | null;
+                                    /** @example 2026-11-21 */
+                                    member_since?: string;
+                                    /** @example true */
+                                    has_confirmed_phone?: boolean;
+                                    provider?: {
+                                        /** @example 019ac3b0-55ee-7f66-8a77-1b88c99d0e03 */
+                                        id?: string;
+                                        /** @example الأسطى محمود للسباكة */
+                                        display_name?: string;
+                                        /** @example true */
+                                        verified?: boolean;
+                                    };
+                                    place?: {
+                                        /** @example 019ac3c0-66ff-7a77-8b88-2c99d00e1f04 */
+                                        id?: string;
+                                        /** @example ورشة محمود للسباكة */
+                                        name?: string;
+                                    };
+                                };
+                                /** @example 2026-12-08T09:20:00Z */
+                                created_at?: string;
+                                /** @example 2026-12-08T09:20:00Z */
+                                updated_at?: string;
+                            };
                         }[];
                         links?: {
                             /** @example null */
@@ -18589,8 +18985,12 @@ export interface operations {
                                 /** @example سباك */
                                 name?: string;
                             };
-                            /** @example null */
-                            place_category?: string | null;
+                            place_category?: {
+                                /** @example 019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c05 */
+                                id?: string;
+                                /** @example صيدليات */
+                                name?: string;
+                            };
                             /** @example محتاج سباك ضروري النهاردة، فيه تسريب في الحمام. */
                             body?: string;
                             budget?: {
@@ -18617,9 +19017,35 @@ export interface operations {
                             status?: string;
                             /** @example 2026-12-15T09:00:00Z */
                             expires_at?: string;
-                            /** @example [] */
-                            photos?: unknown[];
+                            /**
+                             * @example [
+                             *       {
+                             *         "id": "019ac6a2-33cc-7d44-8e55-6f77a88b9c03",
+                             *         "thumb_url": "https://media.awezeh.com/019ac6a2-33cc-7d44-8e55-6f77a88b9c03/conversions/photo-thumb.webp",
+                             *         "large_url": "https://media.awezeh.com/019ac6a2-33cc-7d44-8e55-6f77a88b9c03/conversions/photo-large.webp",
+                             *         "width": 1600,
+                             *         "height": 1200,
+                             *         "processing": false
+                             *       }
+                             *     ]
+                             */
+                            photos?: {
+                                /** @example 019ac6a2-33cc-7d44-8e55-6f77a88b9c03 */
+                                id?: string;
+                                /** @example https://media.awezeh.com/019ac6a2-33cc-7d44-8e55-6f77a88b9c03/conversions/photo-thumb.webp */
+                                thumb_url?: string;
+                                /** @example https://media.awezeh.com/019ac6a2-33cc-7d44-8e55-6f77a88b9c03/conversions/photo-large.webp */
+                                large_url?: string;
+                                /** @example 1600 */
+                                width?: number;
+                                /** @example 1200 */
+                                height?: number;
+                                /** @example false */
+                                processing?: boolean;
+                            }[];
                             requester?: {
+                                /** @example 019ac3a0-77aa-7b11-8c22-3d44e55f6a01 */
+                                id?: string;
                                 /** @example منى إبراهيم */
                                 name?: string;
                                 /** @example null */
@@ -18639,6 +19065,8 @@ export interface operations {
                             views_count?: number;
                             /** @example null */
                             closed_at?: string | null;
+                            /** @example false */
+                            hidden?: boolean;
                             /**
                              * @example [
                              *       "close"
@@ -18657,6 +19085,7 @@ export interface operations {
                              *         },
                              *         "mine": false,
                              *         "replier": {
+                             *           "id": "019ac3a0-88bb-7c22-8d33-4e55f66a7b02",
                              *           "name": "الأسطى محمود",
                              *           "avatar_url": null,
                              *           "member_since": "2026-11-21",
@@ -18666,7 +19095,10 @@ export interface operations {
                              *             "display_name": "الأسطى محمود للسباكة",
                              *             "verified": true
                              *           },
-                             *           "place": null
+                             *           "place": {
+                             *             "id": "019ac3c0-66ff-7a77-8b88-2c99d00e1f04",
+                             *             "name": "ورشة محمود للسباكة"
+                             *           }
                              *         },
                              *         "created_at": "2026-12-08T09:20:00Z",
                              *         "updated_at": "2026-12-08T09:20:00Z"
@@ -18689,6 +19121,8 @@ export interface operations {
                                 /** @example false */
                                 mine?: boolean;
                                 replier?: {
+                                    /** @example 019ac3a0-88bb-7c22-8d33-4e55f66a7b02 */
+                                    id?: string;
                                     /** @example الأسطى محمود */
                                     name?: string;
                                     /** @example null */
@@ -18705,14 +19139,66 @@ export interface operations {
                                         /** @example true */
                                         verified?: boolean;
                                     };
-                                    /** @example null */
-                                    place?: string | null;
+                                    place?: {
+                                        /** @example 019ac3c0-66ff-7a77-8b88-2c99d00e1f04 */
+                                        id?: string;
+                                        /** @example ورشة محمود للسباكة */
+                                        name?: string;
+                                    };
                                 };
                                 /** @example 2026-12-08T09:20:00Z */
                                 created_at?: string;
                                 /** @example 2026-12-08T09:20:00Z */
                                 updated_at?: string;
                             }[];
+                            my_reply?: {
+                                /** @example 019ac6a1-22bb-7c33-8d44-5e66f77a8b02 */
+                                id?: string;
+                                /** @example 019ac6a0-11aa-7b22-8c33-4d55e66f7a01 */
+                                request_id?: string;
+                                /** @example أقدر أجيلك خلال ساعة، والمعاينة مجانًا. */
+                                body?: string;
+                                offered_price?: {
+                                    /** @example 350.00 */
+                                    amount?: string;
+                                    /** @example EGP */
+                                    currency?: string;
+                                };
+                                /** @example true */
+                                mine?: boolean;
+                                /** @example false */
+                                hidden?: boolean;
+                                replier?: {
+                                    /** @example 019ac3a0-88bb-7c22-8d33-4e55f66a7b02 */
+                                    id?: string;
+                                    /** @example الأسطى محمود */
+                                    name?: string;
+                                    /** @example null */
+                                    avatar_url?: string | null;
+                                    /** @example 2026-11-21 */
+                                    member_since?: string;
+                                    /** @example true */
+                                    has_confirmed_phone?: boolean;
+                                    provider?: {
+                                        /** @example 019ac3b0-55ee-7f66-8a77-1b88c99d0e03 */
+                                        id?: string;
+                                        /** @example الأسطى محمود للسباكة */
+                                        display_name?: string;
+                                        /** @example true */
+                                        verified?: boolean;
+                                    };
+                                    place?: {
+                                        /** @example 019ac3c0-66ff-7a77-8b88-2c99d00e1f04 */
+                                        id?: string;
+                                        /** @example ورشة محمود للسباكة */
+                                        name?: string;
+                                    };
+                                };
+                                /** @example 2026-12-08T09:20:00Z */
+                                created_at?: string;
+                                /** @example 2026-12-08T09:20:00Z */
+                                updated_at?: string;
+                            };
                         };
                     };
                 };
@@ -18784,8 +19270,12 @@ export interface operations {
                                 /** @example سباك */
                                 name?: string;
                             };
-                            /** @example null */
-                            place_category?: string | null;
+                            place_category?: {
+                                /** @example 019ac0d2-4b1e-7c3a-8f21-5d6e7a8b9c05 */
+                                id?: string;
+                                /** @example صيدليات */
+                                name?: string;
+                            };
                             /** @example محتاج سباك ضروري النهاردة، فيه تسريب في الحمام. */
                             body?: string;
                             budget?: {
@@ -18812,9 +19302,35 @@ export interface operations {
                             status?: string;
                             /** @example 2026-12-15T09:00:00Z */
                             expires_at?: string;
-                            /** @example [] */
-                            photos?: unknown[];
+                            /**
+                             * @example [
+                             *       {
+                             *         "id": "019ac6a2-33cc-7d44-8e55-6f77a88b9c03",
+                             *         "thumb_url": "https://media.awezeh.com/019ac6a2-33cc-7d44-8e55-6f77a88b9c03/conversions/photo-thumb.webp",
+                             *         "large_url": "https://media.awezeh.com/019ac6a2-33cc-7d44-8e55-6f77a88b9c03/conversions/photo-large.webp",
+                             *         "width": 1600,
+                             *         "height": 1200,
+                             *         "processing": false
+                             *       }
+                             *     ]
+                             */
+                            photos?: {
+                                /** @example 019ac6a2-33cc-7d44-8e55-6f77a88b9c03 */
+                                id?: string;
+                                /** @example https://media.awezeh.com/019ac6a2-33cc-7d44-8e55-6f77a88b9c03/conversions/photo-thumb.webp */
+                                thumb_url?: string;
+                                /** @example https://media.awezeh.com/019ac6a2-33cc-7d44-8e55-6f77a88b9c03/conversions/photo-large.webp */
+                                large_url?: string;
+                                /** @example 1600 */
+                                width?: number;
+                                /** @example 1200 */
+                                height?: number;
+                                /** @example false */
+                                processing?: boolean;
+                            }[];
                             requester?: {
+                                /** @example 019ac3a0-77aa-7b11-8c22-3d44e55f6a01 */
+                                id?: string;
                                 /** @example منى إبراهيم */
                                 name?: string;
                                 /** @example null */
@@ -18834,6 +19350,8 @@ export interface operations {
                             views_count?: number;
                             /** @example 2026-12-08T11:00:00Z */
                             closed_at?: string;
+                            /** @example false */
+                            hidden?: boolean;
                             /** @example [] */
                             allowed_actions?: unknown[];
                         };
@@ -18956,7 +19474,11 @@ export interface operations {
                             };
                             /** @example true */
                             mine?: boolean;
+                            /** @example false */
+                            hidden?: boolean;
                             replier?: {
+                                /** @example 019ac3a0-88bb-7c22-8d33-4e55f66a7b02 */
+                                id?: string;
                                 /** @example الأسطى محمود */
                                 name?: string;
                                 /** @example null */
@@ -18973,8 +19495,12 @@ export interface operations {
                                     /** @example true */
                                     verified?: boolean;
                                 };
-                                /** @example null */
-                                place?: string | null;
+                                place?: {
+                                    /** @example 019ac3c0-66ff-7a77-8b88-2c99d00e1f04 */
+                                    id?: string;
+                                    /** @example ورشة محمود للسباكة */
+                                    name?: string;
+                                };
                             };
                             /** @example 2026-12-08T09:20:00Z */
                             created_at?: string;
@@ -19137,7 +19663,11 @@ export interface operations {
                             };
                             /** @example true */
                             mine?: boolean;
+                            /** @example false */
+                            hidden?: boolean;
                             replier?: {
+                                /** @example 019ac3a0-88bb-7c22-8d33-4e55f66a7b02 */
+                                id?: string;
                                 /** @example الأسطى محمود */
                                 name?: string;
                                 /** @example null */
@@ -19154,8 +19684,12 @@ export interface operations {
                                     /** @example true */
                                     verified?: boolean;
                                 };
-                                /** @example null */
-                                place?: string | null;
+                                place?: {
+                                    /** @example 019ac3c0-66ff-7a77-8b88-2c99d00e1f04 */
+                                    id?: string;
+                                    /** @example ورشة محمود للسباكة */
+                                    name?: string;
+                                };
                             };
                             /** @example 2026-12-08T09:20:00Z */
                             created_at?: string;
@@ -19243,7 +19777,7 @@ export interface operations {
             path: {
                 /**
                  * @description The ID of the provider.
-                 * @example 01a21316-8ae2-726a-9549-9080f13f2d14
+                 * @example 01a25474-2a8f-79ba-88fd-a3b4b7e42078
                  */
                 provider_id: string;
                 /**

@@ -81,3 +81,16 @@ Decisions taken while executing `docs/BUILD_PLAN.md`: what was chosen and why, s
 63. **Verification and claims send their photos in one multipart form,** not as uploads ahead: the API keeps them private and deletes them after the decision, so they never become public media.
 64. **"This is my place" shows on a place page only when the API marks it `claimable`;** the claim page says so for one that is not, and the API refuses a claim anyway. A sent claim shows in My listings' claims tab.
 65. **A form waits for the session before it opens:** the draft is kept per account, and a form drawn before the session would open without it, or flash before the phone gate.
+
+## W5 Requests (task 005)
+
+66. **Every requests screen is signed in and drawn on the client:** the API answers each requests endpoint to an account only, the open feed included. A guest who opens `/requests` sees what requests are, with sign-in (and back) and "write a request"; the pages are `noindex`.
+67. **Four tabs, not the demo's two:** the demo shows "الناس عاوزة إيه" and "طلباتي"; the API has four lists, so "ليك" (matched to the account) and "رديت عليها" (the account's replies) are tabs too, each an address (`?tab=`). The feed is first, as in the demo. **Review.**
+68. **The areas are the API's five:** the demo's six categories put restaurants and shops apart; the API has one `places` area with a place category, so the form asks the category (top-level categories of `GET /places/options`) after "محلات ومطاعم". A craftsman request asks the trade. **Review.**
+69. **No "urgent request" checkbox:** in the API an urgent need is a booking (`POST /bookings/urgent`, "a craftsman in 30 minutes"), not a request field, so it belongs to W6. The demo's checkbox is left out of the form.
+70. **A request's pin is shown in words, not on a map:** "about here" for others (the API rounds it), "place set" for its owner. A map would load MapLibre (about 250 KB) on a page whose point is the text. **Review.**
+71. **A request keeps a device draft like a listing (DECISIONS 53),** cleared when sent; there is no API draft for requests. After sending, the request's page opens with a toast.
+72. **Replies carry no phone or WhatsApp,** as the API sends none: a reply links to the replier's craftsman profile (with the verified mark) or place. Chat waits for its own step.
+73. **Editing a reply sends both fields:** an emptied price is sent as `null`, which takes it away; the text is checked again by the API's contact filter.
+74. **The open feed's district is a select, not chips:** the feed's filters already take a search box and two area chips, and a dozen district chips would push the requests below the fold at 390 px.
+75. **"How long ago" is measured from when the screen opened,** not ticking: a request's time is read once per visit, which keeps the render pure.

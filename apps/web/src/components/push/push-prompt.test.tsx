@@ -1,12 +1,16 @@
-import { screen, waitFor } from '@testing-library/react';
+import { act, renderHook, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type { ReactNode } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { PushConfig } from '@/config';
 import { laterFor, rememberPush } from '@/lib/push/push';
+import { useKeepPushToken } from '@/lib/push/use-push';
 import { PushConfigProvider } from '@/lib/push/config';
 import { account } from '@/test/fixtures';
+import { ApiProvider } from '@/components/api-provider';
+import { I18nProvider } from '@awez/i18n/react';
+import { dictionaries } from '@awez/i18n';
 import { renderScreen } from '@/test/render';
 import { browser } from '@/test/server';
 
@@ -142,5 +146,67 @@ describe('this device in the notification settings', () => {
     vi.unstubAllGlobals();
     withPush(<DevicePush />);
     expect(await screen.findByText(/المتصفح ده مش بيدعم الإشعارات/)).toBeInTheDocument();
+  });
+});
+
+describe('while the API sends nothing to phones (`app/config` says `push: false`)', () => {
+  beforeEach(() => {
+    browser.signedIn = true;
+    browser.world.push = false;
+    window.localStorage.clear();
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  /** Long enough for the mocked API to have answered `app/config`. */
+  async function settle(): Promise<void> {
+    await act(() => new Promise((resolve) => setTimeout(resolve, 200)));
+  }
+
+  it('never shows the card nor asks the browser', async () => {
+    const notification = stubNotification('default', 'granted');
+
+    withPush(<PushPrompt />);
+    await settle();
+
+    expect(screen.queryByText('تحب نبلغك؟')).not.toBeInTheDocument();
+    expect(notification.requestPermission).not.toHaveBeenCalled();
+  });
+
+  it('leaves "this device" out of the settings', async () => {
+    stubNotification('default');
+
+    withPush(<DevicePush />);
+    await settle();
+
+    expect(screen.queryByRole('heading', { name: 'الجهاز ده' })).not.toBeInTheDocument();
+  });
+
+  it('hands no token over, even where the browser already allows notifications', async () => {
+    stubNotification('granted');
+
+    renderHook(() => useKeepPushToken(), {
+      wrapper: ({ children }) => (
+        <I18nProvider locale="ar" dictionary={dictionaries.ar}>
+          <ApiProvider>
+            <PushConfigProvider config={fake}>{children}</PushConfigProvider>
+          </ApiProvider>
+        </I18nProvider>
+      ),
+    });
+    await settle();
+
+    expect(browser.world.notifications.deviceTokens).toEqual([]);
+  });
+
+  it('shows the card again once the API sends to phones', async () => {
+    browser.world.push = true;
+    stubNotification('default');
+
+    withPush(<PushPrompt />);
+
+    expect(await screen.findByText('تحب نبلغك؟')).toBeInTheDocument();
   });
 });

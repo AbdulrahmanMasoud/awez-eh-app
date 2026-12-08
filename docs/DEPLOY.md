@@ -14,14 +14,25 @@ It keeps nothing on disk: no volume, no database. The browser talks only to it; 
 
 ## Before the first deploy: accounts and values
 
-Each line is one thing the owner creates, and the names it fills. Only the first two are needed for the site to run; the others turn features on.
+The site can go live with the backend's minimum (its `docs/DEPLOY.md`, "The minimum now"): sign-in by mobile number with the static code the owner sets in the panel, no Google, no push. The website asks the backend which ways in are on (`GET /api/v1/app/config`, `sign_in`) and whether notifications reach phones (`push`), and shows only those: nothing here has to change when the owner turns a method on in the panel (task 009, DECISIONS 115).
 
-1. **The backend deployed** and answering on `https://<api domain>` (its `docs/DEPLOY.md`).
+### The minimum now
+
+1. **The backend deployed** and answering on `https://<api domain>`, with phone sign-in on and a static code set in إعدادات الدخول (its `docs/DEPLOY.md`).
 2. **A DNS name** `<app domain>` pointing at the same Dokploy server.
-3. **Google sign-in** (optional; without it the sign-in screen offers no Google button): Google Cloud console → APIs & Services → Credentials → OAuth client ID → **Web application**, with `https://<app domain>` as an authorized JavaScript origin → `AWEZ_GOOGLE_CLIENT_ID` here, and the same id added to the backend's `AWEZ_GOOGLE_CLIENT_IDS`.
-4. **Firebase web push** (optional; without it nothing offers push): in the backend's Firebase project → Project settings → Your apps → **Add app → Web**. Its config gives `AWEZ_FIREBASE_API_KEY`, `AWEZ_FIREBASE_PROJECT_ID`, `AWEZ_FIREBASE_APP_ID` and `AWEZ_FIREBASE_SENDER_ID` (`messagingSenderId`); Cloud Messaging → Web Push certificates → **Generate key pair** gives `AWEZ_FIREBASE_VAPID_KEY` (the public key). All five, or push stays off. The backend must send with `AWEZ_PUSH_DRIVER=fcm` (its step 4).
-5. **Sentry** (optional; without it no error report leaves the server): a **Next.js** project → its DSN → `AWEZ_SENTRY_DSN`. Only errors are sent (no tracing, replays or sessions), scrubbed of users, cookies, headers, query strings, bodies, phone numbers, e-mail addresses and tokens (DECISIONS 108).
-6. **Photos on R2** (when the backend moves them there, its step 6): the bucket's public domain (the backend's `R2_PUBLIC_URL`) → `AWEZ_MEDIA_ORIGINS`, or the browser's security policy refuses the photos.
+3. `AWEZ_API_URL` and `AWEZ_SITE_URL` (first deploy, step 4). Nothing else.
+
+These may stay unset until their step below: `AWEZ_GOOGLE_CLIENT_ID` (no Google button), the five `AWEZ_FIREBASE_*` (nothing offers push), `AWEZ_SENTRY_DSN` (no error report leaves the server), `AWEZ_MEDIA_ORIGINS` (photos come from the API itself).
+
+### Added later, in this order
+
+Each is one thing the owner creates, and the names it fills. None needs a new image: set the values and redeploy.
+
+1. **WhatsApp sign-in** (the backend's Meta WhatsApp step): nothing to set here. When the owner chooses WhatsApp in the panel, the sign-in screen offers "كمّل على واتساب" by itself.
+2. **Google sign-in:** Google Cloud console → APIs & Services → Credentials → OAuth client ID → **Web application**, with `https://<app domain>` as an authorized JavaScript origin → `AWEZ_GOOGLE_CLIENT_ID` here, and the same id added to the backend's `AWEZ_GOOGLE_CLIENT_IDS`; then turn Google on in the panel. The button shows only when both are true: the id here, and Google on at the backend.
+3. **Firebase web push:** in the backend's Firebase project → Project settings → Your apps → **Add app → Web**. Its config gives `AWEZ_FIREBASE_API_KEY`, `AWEZ_FIREBASE_PROJECT_ID`, `AWEZ_FIREBASE_APP_ID` and `AWEZ_FIREBASE_SENDER_ID` (`messagingSenderId`); Cloud Messaging → Web Push certificates → **Generate key pair** gives `AWEZ_FIREBASE_VAPID_KEY` (the public key). All five, or push stays off. The site asks residents for the permission only once the backend also sends (`AWEZ_PUSH_DRIVER=fcm` there, so `app/config` says `push: true`).
+4. **Photos on R2** (when the backend moves them there): the bucket's public domain (the backend's `R2_PUBLIC_URL`) → `AWEZ_MEDIA_ORIGINS`, or the browser's security policy refuses the photos.
+5. **Sentry:** a **Next.js** project → its DSN → `AWEZ_SENTRY_DSN`. Only errors are sent (no tracing, replays or sessions), scrubbed of users, cookies, headers, query strings, bodies, phone numbers, e-mail addresses and tokens (DECISIONS 108).
 
 ## First deploy, step by step
 
@@ -49,10 +60,10 @@ GitHub → Actions → `deploy`: the run after the latest merge to `main` must b
 | --- | --- |
 | `AWEZ_API_URL` | **Required.** `https://<api domain>`. The server refuses to start without it (DECISIONS 107). |
 | `AWEZ_SITE_URL` | **Required.** `https://<app domain>`: canonical links, the sitemap, Open Graph, and the https-only headers (HSTS, `upgrade-insecure-requests`). |
-| `AWEZ_GOOGLE_CLIENT_ID` | The web OAuth client id (step 3). Empty: no Google button. |
-| `AWEZ_FIREBASE_API_KEY`, `AWEZ_FIREBASE_PROJECT_ID`, `AWEZ_FIREBASE_APP_ID`, `AWEZ_FIREBASE_SENDER_ID`, `AWEZ_FIREBASE_VAPID_KEY` | The Firebase web app (step 4). Public by nature (the browser receives them), but set here, not built in. All five or none. |
-| `AWEZ_MEDIA_ORIGINS` | Comma separated origins photos come from besides the API (step 6). |
-| `AWEZ_SENTRY_DSN` | Sentry's DSN (step 5). Empty: no reports. |
+| `AWEZ_GOOGLE_CLIENT_ID` | The web OAuth client id (later, step 2). Empty: no Google button, whatever the backend says. |
+| `AWEZ_FIREBASE_API_KEY`, `AWEZ_FIREBASE_PROJECT_ID`, `AWEZ_FIREBASE_APP_ID`, `AWEZ_FIREBASE_SENDER_ID`, `AWEZ_FIREBASE_VAPID_KEY` | The Firebase web app (later, step 3). Public by nature (the browser receives them), but set here, not built in. All five or none. |
+| `AWEZ_MEDIA_ORIGINS` | Comma separated origins photos come from besides the API (later, step 4). |
+| `AWEZ_SENTRY_DSN` | Sentry's DSN (later, step 5). Empty: no reports. |
 | `AWEZ_SENTRY_ENVIRONMENT` | `production` (the default), or `staging` for a staging copy. |
 | `AWEZ_FAKE_SIGN_IN`, `AWEZ_PUSH_FAKE` | **Leave unset.** Local work and the test suite only. Fake sign-in never works in a production build whatever the value; fake push would make residents "turn on" a push that never comes (DECISIONS 96). |
 
@@ -66,7 +77,7 @@ In the backend's environment (its `docs/DEPLOY.md`, step 4), then redeploy it:
 | --- | --- |
 | `AWEZ_WEB_APP_ORIGINS` | `https://<app domain>` |
 | `AWEZ_WEB_APP_URL` | `https://<app domain>`: where its "open in the app" links and notifications lead. |
-| `AWEZ_GOOGLE_CLIENT_IDS` | Add the website's client id (step 3). |
+| `AWEZ_GOOGLE_CLIENT_IDS` | Later: add the website's client id (Google, step 2). |
 | `AWEZ_WEB_REDIRECT_SHARE_PAGES` | `true` once the website is live and checked: the backend's share pages `/p|c|s|u/{id}` then send visitors to the website's pages (awez-eh#43). The website answers those addresses too. |
 
 ### 6. Deploy
@@ -80,8 +91,8 @@ In a private browser window, on a phone if possible:
 1. `https://<app domain>` shows the home in Arabic; a listing, a craftsman and a place open with their photos.
 2. `curl -sI https://<app domain>/` shows `content-security-policy` with a nonce, `strict-transport-security`, `x-content-type-options: nosniff`, `x-frame-options: DENY`, and no `x-powered-by`.
 3. The browser's console shows no "Content Security Policy" error on the home, a listing, the map (`/real-estate?view=map`) and the sign-in screen.
-4. Sign in with Google; confirm the phone number; open "حسابي".
-5. With Firebase set: open a request of yours, allow notifications from "تحب نبلغك؟", and from another account reply to it: the push arrives, and a tap opens the request.
+4. Sign in with a number the static code allows and the code; open "حسابي". A number outside the list is refused ("هذا الرقم غير مسموح له بالدخول الآن."). With Google on: sign in with Google too, and confirm the phone number.
+5. Without Firebase: no "تحب نبلغك؟" card and no "الجهاز ده" row in the notification settings. With Firebase set: open a request of yours, allow notifications from "تحب نبلغك؟", and from another account reply to it: the push arrives, and a tap opens the request.
 6. `https://<app domain>/sitemap.xml` lists the published listings at `https://<app domain>/…`; `robots.txt` names it.
 7. Lighthouse (Chrome DevTools → Lighthouse → Mobile) on the home: LCP under 2.5 s.
 8. With Sentry set: in the browser's console on the home run `setTimeout(() => { throw new Error('deploy check') })`; the error appears in Sentry within a minute, with the page's path and no query string.

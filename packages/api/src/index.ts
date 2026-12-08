@@ -60,6 +60,7 @@ export type {
   NotificationsReadAnswer,
   NotificationPreferences,
   PhoneConfirmationStart,
+  PhoneSignInStart,
   ProfileChange,
   MyPlace,
   MyProperty,

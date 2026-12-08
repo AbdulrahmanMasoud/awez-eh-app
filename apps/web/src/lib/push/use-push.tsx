@@ -1,7 +1,10 @@
 'use client';
 
-import { useSaveDeviceToken } from '@awez/api/react';
+import { useAppConfig, useSaveDeviceToken } from '@awez/api/react';
+import { useI18n } from '@awez/i18n/react';
 import { useCallback, useEffect, useState } from 'react';
+
+import type { PushConfig } from '@/config';
 
 import { useSession } from '@/lib/session';
 import { useBrowserValue } from '@/lib/use-browser-value';
@@ -20,9 +23,25 @@ export interface PushOnDevice {
   readonly enable: () => Promise<EnableResult>;
 }
 
+const off: PushConfig = { mode: 'off' };
+
+/**
+ * Push as this site has it: the image's settings (Firebase's web keys), and only while the API
+ * says notifications reach phones (`app/config`'s `push`; `false` until the backend has
+ * Firebase). Off too until that answer is in: nobody is asked for a permission that would
+ * bring nothing.
+ */
+export function useSitePush(): PushConfig {
+  const config = usePushConfig();
+  const { locale } = useI18n();
+  const sends = useAppConfig(locale).data?.push === true;
+
+  return sends ? config : off;
+}
+
 /** Push on this device for the signed-in account: whether it is on, and turning it on. */
 export function usePush(): PushOnDevice {
-  const config = usePushConfig();
+  const config = useSitePush();
   const account = useSession().data?.user?.id ?? null;
   const save = useSaveDeviceToken();
   // Known only in the browser ("unsupported" on the server), read again at each draw.
@@ -66,7 +85,7 @@ export function usePush(): PushOnDevice {
  * question asked.
  */
 export function useKeepPushToken(): void {
-  const config = usePushConfig();
+  const config = useSitePush();
   const account = useSession().data?.user?.id ?? null;
   const { mutateAsync } = useSaveDeviceToken();
 

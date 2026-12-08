@@ -2,7 +2,7 @@ import { http, HttpResponse } from 'msw';
 import { setupServer } from 'msw/node';
 
 import { errors } from './fixtures';
-import { type World, apiHandlers, newWorld } from './handlers';
+import { type World, apiHandlers, newWorld, phoneSignIn } from './handlers';
 import { unreadOf } from './notification-handlers';
 
 /** The browser of a component test: whether it is signed in, and what the mocked API remembers. */
@@ -49,6 +49,32 @@ export const server = setupServer(
     return credential.includes('invalid')
       ? HttpResponse.json(errors.invalidToken, { status: 401 })
       : signIn(credential.includes('new'));
+  }),
+  // The app's phone routes, as their handlers answer the page: the session, never the token.
+  http.post('*/api/auth/phone/start', async ({ request }) => {
+    const { phone } = (await request.json()) as { phone: string };
+    const { status, body } = phoneSignIn.start(browser.world, phone);
+
+    return HttpResponse.json(body, { status: status === 201 ? 200 : status });
+  }),
+  http.post('*/api/auth/phone/verify', async ({ request }) => {
+    const { phone, code } = (await request.json()) as { phone: string; code: string };
+    const { status, body } = phoneSignIn.verify(browser.world, phone, code);
+
+    return status === 200 ? signIn() : HttpResponse.json(body, { status });
+  }),
+  http.post('*/api/auth/phone/challenge', async ({ request }) => {
+    const { challenge_id: challenge } = (await request.json()) as { challenge_id: string };
+    const { status, body } = phoneSignIn.claim(browser.world, challenge);
+
+    if (status === 202) {
+      return HttpResponse.json(
+        { data: { signed_in: false, user: null, needs_phone: false, pending: true } },
+        { status: 202 },
+      );
+    }
+
+    return status === 200 ? signIn() : HttpResponse.json(body, { status });
   }),
   http.post('*/api/auth/sign-out', () => {
     browser.signedIn = false;

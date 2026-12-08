@@ -40,8 +40,8 @@ test('a new resident signs in with Google, passes the onboarding and confirms a 
   await expect(page.getByRole('navigation')).toHaveCount(0);
   await expectAccessible(page);
 
-  // No local form in a production build: Google is the way in.
-  await expect(page.getByRole('textbox')).toHaveCount(0);
+  // No local form in a production build: Google (and the number, as the API turns it on) is the way in.
+  await expect(page.getByRole('textbox', { name: 'البريد الإلكتروني' })).toHaveCount(0);
   await page.getByRole('button', { name: 'Sign in with Google' }).click();
 
   await expect(page).toHaveURL(/\/welcome\?next=%2Fme%2Fprofile$/);

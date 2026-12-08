@@ -1,10 +1,12 @@
-import { type Account, type ApiClient, dataOf, isApiError } from '@awez/api';
+import { type Account, type ApiClient, type DataOf, dataOf, isApiError } from '@awez/api';
 
 import { errorResponse, isCrossSite, noStore } from './responses';
 import { startSession } from './session';
 
 /** The account as sign-in answers it: the same resource as `GET /me`. */
-type SignedInAccount = NonNullable<Awaited<ReturnType<typeof signInWithIdToken>>['user']>;
+export type SignedInAccount =
+  | NonNullable<Awaited<ReturnType<typeof signInWithIdToken>>['user']>
+  | NonNullable<DataOf<'postAuthPhoneVerify'>['user']>;
 
 /** What the browser learns about the session. Never the token. */
 export interface SessionAnswer {
@@ -14,6 +16,8 @@ export interface SessionAnswer {
     readonly needs_phone: boolean;
     /** True when this sign-in made the account: the app shows its onboarding once. */
     readonly created?: boolean;
+    /** A WhatsApp sign-in whose message has not arrived yet: ask again. */
+    readonly pending?: boolean;
   };
 }
 
@@ -33,7 +37,8 @@ export function sessionAnswer(
 export function apiErrorResponse(request: Request, error: unknown): Response {
   if (isApiError(error) && error.status > 0 && error.code !== 'unexpected_response') {
     return Response.json(
-      { message: error.message, code: error.code, errors: error.errors },
+      // The API's `errors` as it sent them: field messages, and facts such as `attempts_left`.
+      { message: error.message, code: error.code, errors: error.details },
       { status: error.status, headers: noStore },
     );
   }
@@ -54,17 +59,25 @@ export async function signInWithIdToken(api: ApiClient, idToken: string) {
   return { token, user, needsPhone: needsPhone ?? false, created: answer.response.status === 201 };
 }
 
+/** What a sign-in at the API gave: the token, kept apart from what the page may see. */
+export interface SignedIn {
+  readonly token: string;
+  readonly user: SignedInAccount;
+  readonly needsPhone: boolean;
+  readonly created: boolean;
+}
+
 /**
- * A sign-in route's whole work: exchange the ID token at the API, keep the Sanctum token in
+ * A sign-in route's whole work, whatever the method: ask the API, keep the Sanctum token in
  * the cookie, and answer with the account only.
  */
-export async function signInAnswer(request: Request, api: ApiClient, idToken: string): Promise<Response> {
+export async function signedInAnswer(request: Request, exchange: () => Promise<SignedIn>): Promise<Response> {
   if (isCrossSite(request)) {
     return errorResponse(request, 403, 'cross_site_request', 'state.errorFallback');
   }
 
   try {
-    const { token, user, needsPhone, created } = await signInWithIdToken(api, idToken);
+    const { token, user, needsPhone, created } = await exchange();
 
     await startSession(token, request);
 
@@ -72,4 +85,9 @@ export async function signInAnswer(request: Request, api: ApiClient, idToken: st
   } catch (error) {
     return apiErrorResponse(request, error);
   }
+}
+
+/** Sign-in with an ID token (Google, or `fake:` locally). */
+export async function signInAnswer(request: Request, api: ApiClient, idToken: string): Promise<Response> {
+  return signedInAnswer(request, () => signInWithIdToken(api, idToken));
 }

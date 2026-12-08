@@ -1,5 +1,5 @@
 import type { Account, NotificationPreferences } from '@awez/api';
-import { http, HttpResponse, type HttpHandler } from 'msw';
+import { http, HttpResponse, type HttpHandler, type JsonBodyType } from 'msw';
 
 import { type BookingWorld, bookingHandlers, newBookingWorld } from './booking-handlers.ts';
 import { type BrowseWorld, browseHandlers, newBrowseWorld } from './browse-handlers.ts';
@@ -25,6 +25,9 @@ export interface World {
   preferences: NotificationPreferences;
   /** How `POST /me/phone` answers: the way `GET /app/config` announces. */
   phoneMethod: 'code' | 'whatsapp';
+  /** The ways in `GET /app/config` turns on, and whether it says notifications reach phones. */
+  signIn: { google: boolean; apple: boolean; phone: boolean };
+  push: boolean;
   /** The number waiting to be confirmed. */
   pendingPhone: string | null;
   attemptsLeft: number;
@@ -32,6 +35,9 @@ export interface World {
   confirmationSeconds: number;
   /** After `DELETE /me` the token is no longer known. */
   deleted: boolean;
+  /** The number a phone sign-in was started for, and whether its WhatsApp message arrived. */
+  signInPhone: string | null;
+  signInAnswered: boolean;
   /** Favorites, blocks, reports and viewings (W3). */
   browse: BrowseWorld;
   /** The owner's listings, claims, profile and uploads (W4). */
@@ -49,10 +55,14 @@ export function newWorld(): World {
     account: { ...account },
     preferences: { push: { ...notificationPreferences.push } },
     phoneMethod: 'code',
+    signIn: { ...appConfig.sign_in },
+    push: appConfig.push,
     pendingPhone: null,
     attemptsLeft: 5,
     confirmationSeconds: 600,
     deleted: false,
+    signInPhone: null,
+    signInAnswered: false,
     browse: newBrowseWorld(),
     publish: newPublishWorld(),
     requests: newRequestWorld(),
@@ -70,6 +80,89 @@ export function confirmPhone(world: World): void {
     needs_phone: false,
   };
   world.pendingPhone = null;
+}
+
+/** How the mocked API answers a phone sign-in: a status and a JSON body. */
+export interface Answer {
+  readonly status: number;
+  readonly body: JsonBodyType;
+}
+
+/**
+ * The API's phone sign-in, once for both mocks: `POST auth/phone/start`, `POST auth/phone/verify`
+ * and the WhatsApp challenge. `phone.code` is the code it accepts (the static code), and
+ * `phone.notAllowed` a number it refuses. Signing in confirms the number on the account.
+ */
+export const phoneSignIn = {
+  start(world: World, number: string): Answer {
+    if (number === phone.notAllowed) {
+      return { status: 403, body: errors.phoneNotAllowed };
+    }
+
+    const expiresAt = new Date(Date.now() + world.confirmationSeconds * 1000).toISOString();
+
+    world.signInPhone = number;
+    world.signInAnswered = false;
+    world.attemptsLeft = 5;
+
+    return {
+      status: 201,
+      body: {
+        data:
+          world.phoneMethod === 'whatsapp'
+            ? {
+                method: 'whatsapp',
+                expires_at: expiresAt,
+                link: 'https://wa.me/201000000001?text=483920',
+                challenge_id: phone.challenge,
+              }
+            : { method: 'code', expires_at: expiresAt, length: phone.code.length },
+      },
+    };
+  },
+
+  verify(world: World, number: string, code: string): Answer {
+    if (code === phone.expiredCode || world.signInPhone !== number) {
+      return { status: 422, body: errors.codeExpired };
+    }
+
+    if (code !== phone.code) {
+      world.attemptsLeft -= 1;
+
+      return {
+        status: 422,
+        body: apiError('verification_code_invalid', 'كود التأكيد غير صحيح.', { attempts_left: world.attemptsLeft }),
+      };
+    }
+
+    return signedInByPhone(world);
+  },
+
+  claim(world: World, challenge: string): Answer {
+    if (challenge !== phone.challenge || world.signInPhone === null) {
+      return { status: 422, body: errors.challengeExpired };
+    }
+
+    if (!world.signInAnswered) {
+      return {
+        status: 202,
+        body: { data: { status: 'pending', expires_at: new Date(Date.now() + 60_000).toISOString() } },
+      };
+    }
+
+    return signedInByPhone(world);
+  },
+};
+
+function signedInByPhone(world: World): Answer {
+  confirmPhone(world);
+  world.deleted = false;
+  world.signInPhone = null;
+
+  return {
+    status: 200,
+    body: { data: { token: knownToken, user: world.account, needs_phone: false } },
+  };
 }
 
 export function hasKnownToken(request: Request): boolean {
@@ -96,7 +189,9 @@ export function apiHandlers(
 
   return [
     http.get(path('/app/config'), () =>
-      HttpResponse.json({ data: { ...appConfig, phone_confirmation: world().phoneMethod } }),
+      HttpResponse.json({
+        data: { ...appConfig, phone_confirmation: world().phoneMethod, sign_in: world().signIn, push: world().push },
+      }),
     ),
 
     http.post(path('/auth/google'), async ({ request }) => {
@@ -115,6 +210,23 @@ export function apiHandlers(
         { data: { token: knownToken, user: state.account, needs_phone: state.account.needs_phone } },
         { status: idToken.includes('new') ? 201 : 200 },
       );
+    }),
+    http.post(path('/auth/phone/start'), async ({ request }) => {
+      const { phone: number } = (await request.json()) as { phone: string };
+      const { status, body } = phoneSignIn.start(world(), number);
+
+      return HttpResponse.json(body, { status });
+    }),
+    http.post(path('/auth/phone/verify'), async ({ request }) => {
+      const { phone: number, code } = (await request.json()) as { phone: string; code: string };
+      const { status, body } = phoneSignIn.verify(world(), number, code);
+
+      return HttpResponse.json(body, { status });
+    }),
+    http.get(path('/auth/phone/challenges/:challenge'), ({ params }) => {
+      const { status, body } = phoneSignIn.claim(world(), String(params.challenge));
+
+      return HttpResponse.json(body, { status });
     }),
     http.post(path('/auth/sign-out'), () => new HttpResponse(null, { status: 204 })),
 

@@ -25,6 +25,8 @@ export type Account = DataOf<'getMe'>;
 export type ProfileChange = BodyOf<'patchMe'>;
 /** What to do next to confirm a number: open a WhatsApp `link`, or ask for a code of `length` digits. */
 export type PhoneConfirmationStart = DataOf<'postMePhone'>;
+/** What to do next to sign in with a number: type a code of `length` digits, or open a WhatsApp `link` and wait on `challenge_id`. */
+export type PhoneSignInStart = DataOf<'postAuthPhoneStart'>;
 export type NotificationPreferences = DataOf<'getMeNotificationPreferences'>;
 export type NotificationGroups = NonNullable<NotificationPreferences['push']>;
 export type District = NonNullable<DataOf<'getPlacesOptions'>['districts']>[number];

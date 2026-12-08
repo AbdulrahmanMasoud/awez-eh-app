@@ -34,6 +34,13 @@ describe('the bottom navigation', () => {
     expect(screen.getByRole('link', { name: 'الرئيسية' })).not.toHaveAttribute('aria-current');
   });
 
+  it.each(['/sign-in', '/welcome'])('stays out of the way on %s', (pathname) => {
+    navigation.pathname = pathname;
+    renderApp(<BottomNav />);
+
+    expect(screen.queryByRole('navigation')).not.toBeInTheDocument();
+  });
+
   it('is in English when English is chosen', () => {
     renderApp(<BottomNav />, 'en');
 

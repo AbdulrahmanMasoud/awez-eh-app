@@ -14,3 +14,12 @@ export function intlLocale(locale: AppLocale): string {
 export function formatNumber(value: number | bigint, locale: AppLocale): string {
   return new Intl.NumberFormat(intlLocale(locale)).format(value);
 }
+
+/** Arabic-Indic (٠–٩) and Persian (۰–۹) digits as 0–9: what a resident types becomes what the API reads. */
+export function toWesternDigits(text: string): string {
+  return text.replace(/[٠-٩۰-۹]/g, (digit) => {
+    const code = digit.charCodeAt(0);
+
+    return String(code >= 0x06f0 ? code - 0x06f0 : code - 0x0660);
+  });
+}

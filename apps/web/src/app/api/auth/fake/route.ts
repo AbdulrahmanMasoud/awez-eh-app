@@ -2,9 +2,8 @@ import { resolveLocale } from '@awez/i18n';
 
 import { serverConfig } from '@/config';
 import { serverApi } from '@/server/api';
-import { apiErrorResponse, sessionAnswer, signInWithIdToken } from '@/server/auth';
-import { errorResponse, isCrossSite } from '@/server/responses';
-import { startSession } from '@/server/session';
+import { signInAnswer } from '@/server/auth';
+import { errorResponse } from '@/server/responses';
 
 const email = /^[^\s@:]+@[^\s@:]+\.[^\s@:]+$/;
 
@@ -17,10 +16,6 @@ export async function POST(request: Request): Promise<Response> {
     return errorResponse(request, 404, 'not_found', 'state.notFoundTitle');
   }
 
-  if (isCrossSite(request)) {
-    return errorResponse(request, 403, 'cross_site_request', 'state.errorFallback');
-  }
-
   const body: unknown = await request.json().catch(() => null);
   const address = typeof body === 'object' && body !== null && 'email' in body ? body.email : null;
 
@@ -30,13 +25,5 @@ export async function POST(request: Request): Promise<Response> {
 
   const api = serverApi({ locale: resolveLocale(request.headers.get('accept-language')) });
 
-  try {
-    const { token, user, needsPhone } = await signInWithIdToken(api, `fake:${address}`);
-
-    await startSession(token, request);
-
-    return sessionAnswer(user, needsPhone);
-  } catch (error) {
-    return apiErrorResponse(request, error);
-  }
+  return signInAnswer(request, api, `fake:${address}`);
 }

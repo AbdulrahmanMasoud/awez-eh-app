@@ -10,6 +10,13 @@ export default defineConfig({
   workers: 1,
   reporter: 'list',
   use: { baseURL: 'http://localhost:3020', trace: 'retain-on-failure', locale: 'ar-EG', timezoneId: 'Africa/Cairo' },
-  projects: [{ name: 'phone', use: { ...devices['Pixel 7'], viewport: { width: 390, height: 844 } } }],
+  projects: [
+    { name: 'phone', use: { ...devices['Pixel 7'], viewport: { width: 390, height: 844 } } },
+    {
+      name: 'desktop',
+      testMatch: /account\.spec\.ts/,
+      use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } },
+    },
+  ],
   webServer: { command: 'pnpm dev', url: 'http://localhost:3020', reuseExistingServer: true },
 });

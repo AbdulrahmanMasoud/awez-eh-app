@@ -113,24 +113,30 @@ test('an unknown address answers 404 with a way home', async ({ page }) => {
   await expect(page).toHaveURL('/');
 });
 
-test('the first load of the home page stays under the JavaScript budget', async ({ page }, testInfo) => {
-  // Before the service worker exists, so every script comes over the network, compressed.
-  await page.goto('/', { waitUntil: 'networkidle' });
+// The pages anyone reaches signed out. Google's own script on the sign-in screen is not ours to
+// shrink and loads after the page: it is kept out of the count, and out of the test.
+for (const path of ['/', '/sign-in']) {
+  test(`the first load of ${path} stays under the JavaScript budget`, async ({ page }, testInfo) => {
+    await page.route('https://accounts.google.com/**', (route) => route.abort());
+    // Before the service worker exists, so every script comes over the network, compressed.
+    await page.goto(path, { waitUntil: 'networkidle' });
 
-  const scripts = await page.evaluate(() =>
-    performance
-      .getEntriesByType('resource')
-      .filter((entry): entry is PerformanceResourceTiming => entry instanceof PerformanceResourceTiming)
-      .filter((entry) => entry.initiatorType === 'script' || /\.js($|\?)/.test(entry.name))
-      .map((entry) => ({ name: new URL(entry.name).pathname, bytes: entry.encodedBodySize })),
-  );
-  const total = scripts.reduce((sum, script) => sum + script.bytes, 0);
+    const scripts = await page.evaluate(() =>
+      performance
+        .getEntriesByType('resource')
+        .filter((entry): entry is PerformanceResourceTiming => entry instanceof PerformanceResourceTiming)
+        .filter((entry) => entry.initiatorType === 'script' || /\.js($|\?)/.test(entry.name))
+        .filter((entry) => new URL(entry.name).origin === window.location.origin)
+        .map((entry) => ({ name: new URL(entry.name).pathname, bytes: entry.encodedBodySize })),
+    );
+    const total = scripts.reduce((sum, script) => sum + script.bytes, 0);
 
-  testInfo.annotations.push({ type: 'first-load-js', description: `${(total / 1024).toFixed(1)} KB compressed` });
-  console.log(`First-load JS of /: ${(total / 1024).toFixed(1)} KB compressed in ${scripts.length} files`);
+    testInfo.annotations.push({ type: 'first-load-js', description: `${(total / 1024).toFixed(1)} KB compressed` });
+    console.log(`First-load JS of ${path}: ${(total / 1024).toFixed(1)} KB compressed in ${scripts.length} files`);
 
-  expect(scripts.length).toBeGreaterThan(0);
-  expect(scripts.every((script) => script.bytes > 0)).toBe(true);
-  // CLAUDE.md, budgets: under 150 KB gzipped for a public page.
-  expect(total).toBeLessThan(150 * 1024);
-});
+    expect(scripts.length).toBeGreaterThan(0);
+    expect(scripts.every((script) => script.bytes > 0)).toBe(true);
+    // CLAUDE.md, budgets: under 150 KB gzipped for a public page.
+    expect(total).toBeLessThan(150 * 1024);
+  });
+}

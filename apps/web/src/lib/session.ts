@@ -10,16 +10,18 @@ import {
   useQueryClient,
 } from '@tanstack/react-query';
 
-import { appRoute, jsonBody } from './browser-api';
+import { appRoute } from './app-route';
 
 /** What `/api/auth/session` says: who is signed in. The token stays in its cookie. */
 export interface Session {
   readonly signed_in: boolean;
   readonly user: Account | null;
   readonly needs_phone: boolean;
+  /** True right after the sign-in that made the account. */
+  readonly created?: boolean;
 }
 
-const sessionKey = ['session'] as const;
+export const sessionKey = ['session'] as const;
 
 export function useSession(): UseQueryResult<Session, ApiError> {
   const { locale } = useI18n();
@@ -31,15 +33,29 @@ export function useSession(): UseQueryResult<Session, ApiError> {
   });
 }
 
-/** Local development only: the route answers 404 anywhere else. */
-export function useFakeSignIn(): UseMutationResult<Session, ApiError, string> {
+/** What a changed account does to the session the screens read. */
+export function useKeepAccount(): (account: Account) => void {
+  const queryClient = useQueryClient();
+
+  return (account) =>
+    queryClient.setQueryData<Session>(sessionKey, {
+      signed_in: true,
+      user: account,
+      needs_phone: account.needs_phone ?? false,
+    });
+}
+
+export function useDeleteAccount(): UseMutationResult<Session, ApiError, void> {
   const { locale } = useI18n();
   const queryClient = useQueryClient();
 
-  return useMutation<Session, ApiError, string>({
-    mutationFn: async (email) =>
-      (await appRoute<{ data: Session }>('/api/auth/fake', locale, jsonBody({ email }))).data,
-    onSuccess: (session) => queryClient.setQueryData(sessionKey, session),
+  return useMutation({
+    mutationFn: async () =>
+      (await appRoute<{ data: Session }>('/api/auth/delete-account', locale, { method: 'POST' })).data,
+    onSuccess: (session) => {
+      queryClient.clear();
+      queryClient.setQueryData(sessionKey, session);
+    },
   });
 }
 

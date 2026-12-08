@@ -10,13 +10,16 @@ import { createServer } from 'node:http';
 import { getResponse, http, HttpResponse, type HttpHandler } from 'msw';
 
 import { errors } from '../src/test/fixtures.ts';
-import { apiHandlers, hasKnownToken } from '../src/test/handlers.ts';
+import { type World, apiHandlers, confirmPhone, hasKnownToken, newWorld } from '../src/test/handlers.ts';
 
 const port = Number(process.env.MOCK_API_PORT ?? 8099);
 
 type Mode = 'ok' | 'error' | 'slow';
 
 const state: { config: Mode } = { config: 'ok' };
+
+/** What the stand-in remembers. `POST /__control` with `reset` starts it again. */
+let world: World = newWorld();
 
 const overrides: HttpHandler[] = [
   http.get('*/api/v1/app/config', async () => {
@@ -32,7 +35,7 @@ const overrides: HttpHandler[] = [
   }),
 ];
 
-const handlers = [...overrides, ...apiHandlers('/api/v1', hasKnownToken)];
+const handlers = [...overrides, ...apiHandlers('/api/v1', hasKnownToken, () => world)];
 
 createServer(async (incoming, outgoing) => {
   const chunks: Buffer[] = [];
@@ -45,7 +48,30 @@ createServer(async (incoming, outgoing) => {
   const body = Buffer.concat(chunks);
 
   if (incoming.url === '/__control' && incoming.method === 'POST') {
-    Object.assign(state, JSON.parse(body.toString() || '{}'));
+    const control = JSON.parse(body.toString() || '{}') as {
+      config?: Mode;
+      reset?: boolean;
+      world?: Partial<World>;
+      account?: Partial<World['account']>;
+      whatsappArrived?: boolean;
+    };
+
+    if (control.reset) {
+      world = newWorld();
+      state.config = 'ok';
+    }
+
+    if (control.config) {
+      state.config = control.config;
+    }
+
+    Object.assign(world, control.world ?? {});
+    Object.assign(world.account, control.account ?? {});
+
+    if (control.whatsappArrived) {
+      confirmPhone(world);
+    }
+
     outgoing.writeHead(204).end();
 
     return;

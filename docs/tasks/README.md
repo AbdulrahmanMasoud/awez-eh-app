@@ -9,8 +9,8 @@ The owner and Claude (on claude.ai) plan the work here. Claude Code carries it o
 
 | #   | Task | Status | PR  |
 | --- | ---- | ------ | --- |
-| 001 | W1 Foundation (BUILD_PLAN W1, [run](RUN-001-008.md)) | review | #1  |
-| 002 | W2 Sign-in and account (BUILD_PLAN W2, [run](RUN-001-008.md)) | ready |     |
+| 001 | W1 Foundation (BUILD_PLAN W1, [run](RUN-001-008.md)) | done | #1  |
+| 002 | W2 Sign-in and account (BUILD_PLAN W2, [run](RUN-001-008.md)) | review | #2  |
 | 003 | W3 Browse and search (BUILD_PLAN W3, [run](RUN-001-008.md)) | ready |     |
 | 004 | W4 Publishing (BUILD_PLAN W4, [run](RUN-001-008.md)) | ready |     |
 | 005 | W5 Requests (BUILD_PLAN W5, [run](RUN-001-008.md)) | ready |     |

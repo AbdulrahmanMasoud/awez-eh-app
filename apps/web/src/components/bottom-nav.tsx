@@ -22,6 +22,9 @@ const places: readonly Place[] = [
   { href: '/me', label: 'nav.account', icon: User },
 ];
 
+/** The demo's full-screen flows: no navigation until the resident is through them. */
+const withoutNav = ['/sign-in', '/welcome'];
+
 function isCurrent(pathname: string, href: string): boolean {
   return href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
 }
@@ -29,6 +32,10 @@ function isCurrent(pathname: string, href: string): boolean {
 export function BottomNav(): ReactNode {
   const t = useT();
   const pathname = usePathname();
+
+  if (withoutNav.includes(pathname)) {
+    return null;
+  }
 
   return (
     <nav aria-label={t('nav.label')} className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-card">

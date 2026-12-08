@@ -2,7 +2,6 @@ import { createTranslator } from '@awez/i18n';
 import { formatDate } from '@awez/logic';
 import { UserRound } from 'lucide-react';
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import type { ReactNode } from 'react';
 
 import { UnblockButton } from '@/components/browse/unblock-button';
@@ -10,6 +9,7 @@ import { ErrorState } from '@/components/error-state';
 import { PageHeader } from '@/components/ui/page-header';
 import { loadBlocks, viewer } from '@/server/browse';
 import { requireSession } from '@/server/guard';
+import { Picture } from '@/components/ui/picture';
 
 export async function generateMetadata(): Promise<Metadata> {
   const { locale } = await viewer();
@@ -37,14 +37,7 @@ export default async function BlocksPage(): Promise<ReactNode> {
           {answer.value.map((block) => (
             <li key={block.user_id} className="flex items-center gap-3 rounded-xl bg-card p-3">
               {block.avatar_url ? (
-                <Image
-                  src={block.avatar_url}
-                  alt=""
-                  width={44}
-                  height={44}
-                  unoptimized
-                  className="size-11 rounded-full"
-                />
+                <Picture src={block.avatar_url} alt="" width={44} height={44} className="size-11 rounded-full" />
               ) : (
                 <span className="flex size-11 items-center justify-center rounded-full bg-background text-muted">
                   <UserRound aria-hidden="true" className="size-5" />

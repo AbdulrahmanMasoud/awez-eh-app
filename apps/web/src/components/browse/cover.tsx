@@ -1,8 +1,8 @@
 import type { Photo } from '@awez/api';
-import Image from 'next/image';
 import type { ReactNode } from 'react';
 
 import { NamedIcon } from './named-icon';
+import { Picture } from '@/components/ui/picture';
 
 /**
  * An item's photo in a card or at the top of its page, or its area's icon when it has none
@@ -37,12 +37,11 @@ export function Cover({
   }
 
   return (
-    <Image
+    <Picture
       src={source}
       alt={alt}
       width={photo.width ?? 480}
       height={photo.height ?? 360}
-      unoptimized
       priority={priority}
       className={`object-cover ${className}`}
     />

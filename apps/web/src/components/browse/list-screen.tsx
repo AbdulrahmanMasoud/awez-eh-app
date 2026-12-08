@@ -63,6 +63,9 @@ export function ListScreen(props: ListScreenProps): ReactNode {
 
       <div className="flex flex-col gap-3 px-4.5 pt-3">
         <form
+          // Uncontrolled fields keep their first value across a client navigation: a new key
+          // for each address draws them again from it.
+          key={formKey(state.values)}
           action={path}
           role="search"
           className="flex min-h-12 items-center gap-2 rounded-xl bg-card ps-2 pe-3 shadow-sm"
@@ -170,6 +173,10 @@ function Hidden({
     .map(([name, value]) => <input key={name} type="hidden" name={name} value={value} />);
 }
 
+function formKey(values: Readonly<Record<string, string>>): string {
+  return new URLSearchParams(Object.entries(values)).toString();
+}
+
 const input = 'min-h-11 w-full rounded-md border border-line bg-card px-3 text-md';
 
 /** The filter and sort form: a disclosure, opened when something is chosen. */
@@ -184,7 +191,7 @@ function Filters({ path, state, setup, locale, fields }: ListScreenProps & { fie
         <SlidersHorizontal aria-hidden="true" className="size-4.5 text-green" />
         {t('browse.filters')}
       </summary>
-      <form action={path} className="grid grid-cols-2 gap-3 border-t border-line p-4">
+      <form key={formKey(state.values)} action={path} className="grid grid-cols-2 gap-3 border-t border-line p-4">
         {Object.entries(state.values)
           .filter(([name]) => kept.includes(name))
           .map(([name, value]) => (

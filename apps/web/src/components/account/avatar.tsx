@@ -1,5 +1,5 @@
-import Image from 'next/image';
 import type { ReactNode } from 'react';
+import { Picture } from '@/components/ui/picture';
 
 const sizes = { md: { box: 'size-15 text-2xl', pixels: 60 }, lg: { box: 'size-24 text-2xl', pixels: 96 } } as const;
 
@@ -23,12 +23,11 @@ export function Avatar({
 
   if (url) {
     return (
-      <Image
+      <Picture
         src={url}
         alt={label}
         width={pixels}
         height={pixels}
-        unoptimized
         referrerPolicy="no-referrer"
         className={`${box} shrink-0 rounded-full object-cover`}
       />

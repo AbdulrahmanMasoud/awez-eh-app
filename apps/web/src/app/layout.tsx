@@ -8,6 +8,7 @@ import type { ReactNode } from 'react';
 
 import { BottomNav } from '@/components/bottom-nav';
 import { OfflineBanner } from '@/components/offline-banner';
+import { ServiceWorker } from '@/components/service-worker';
 import { Toaster } from '@/components/toaster';
 import { serverConfig } from '@/config';
 import { currentLocale } from '@/server/locale';
@@ -58,6 +59,7 @@ export default async function RootLayout({ children }: { children: ReactNode }):
           </div>
           <BottomNav />
           <Toaster />
+          <ServiceWorker />
         </Providers>
       </body>
     </html>

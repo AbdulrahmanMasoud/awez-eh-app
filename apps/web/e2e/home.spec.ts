@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 
+import { ownerProperty, place, provider } from '../src/test/browse-fixtures';
 import { apiAnswers, expectAccessible } from './support';
 
 test.beforeEach(() => apiAnswers('ok'));
@@ -23,7 +24,7 @@ test('the home shell is Arabic, right-to-left and follows the demo', async ({ pa
 
   await expect(nav.getByRole('link')).toHaveText(['الرئيسية', 'الأقسام', 'أضف', 'الطلبات', 'حسابي']);
   await expect(nav.getByRole('link', { name: 'الرئيسية' })).toHaveAttribute('aria-current', 'page');
-  await expect(page.getByRole('heading', { name: 'الأقسام جاية في الطريق' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'طوارئ؟ صنايعي في 30 دقيقة' })).toBeVisible();
 
   // Readex Pro comes from the app itself: no request leaves for a font host.
   const fonts = await page.evaluate(() =>
@@ -60,7 +61,7 @@ test('a skeleton shows while the configuration loads', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1, name: 'عاوز إيه النهارده؟' })).toBeVisible();
 
   await expect(page.locator('[aria-busy="true"]')).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'الأقسام جاية في الطريق' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'طوارئ؟ صنايعي في 30 دقيقة' })).toBeVisible();
 });
 
 test('an API failure shows its message and a retry that works', async ({ page }) => {
@@ -75,7 +76,7 @@ test('an API failure shows its message and a retry that works', async ({ page })
   await apiAnswers('ok');
   await alert.getByRole('button', { name: 'حاول تاني' }).click();
 
-  await expect(page.getByRole('heading', { name: 'الأقسام جاية في الطريق' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'طوارئ؟ صنايعي في 30 دقيقة' })).toBeVisible();
 });
 
 test('every place of the navigation opens', async ({ page }) => {
@@ -114,8 +115,18 @@ test('an unknown address answers 404 with a way home', async ({ page }) => {
 });
 
 // The pages anyone reaches signed out. Google's own script on the sign-in screen is not ours to
-// shrink and loads after the page: it is kept out of the count, and out of the test.
-for (const path of ['/', '/sign-in']) {
+// shrink and loads after the page: it is kept out of the count, and out of the test. The map is
+// not counted either: it loads only when asked for (`?view=map`).
+for (const path of [
+  '/',
+  '/sign-in',
+  '/real-estate',
+  `/real-estate/${ownerProperty.id ?? ''}`,
+  `/services/${provider.id ?? ''}`,
+  `/places/${place.id ?? ''}`,
+  '/search?q=%D8%B3%D8%A8%D8%A7%D9%83',
+  '/categories',
+]) {
   test(`the first load of ${path} stays under the JavaScript budget`, async ({ page }, testInfo) => {
     await page.route('https://accounts.google.com/**', (route) => route.abort());
     // Before the service worker exists, so every script comes over the network, compressed.

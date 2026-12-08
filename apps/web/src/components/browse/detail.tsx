@@ -2,7 +2,6 @@ import type { Photo } from '@awez/api';
 import { type Locale, type MessageKey, createTranslator } from '@awez/i18n';
 import { formatDate, formatNumber, formatRelative } from '@awez/logic';
 import { BadgeCheck, ChevronRight, Eye, MapPin, Navigation, UserRound } from 'lucide-react';
-import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 
@@ -12,6 +11,7 @@ import { Cover } from './cover';
 import { FavoriteButton } from './favorite-button';
 import { MoreActions } from './more-actions';
 import { ShareButton } from './share-button';
+import { Picture } from '@/components/ui/picture';
 
 const round = 'flex size-11 items-center justify-center rounded-full bg-card/95 text-ink shadow-sm';
 
@@ -60,13 +60,12 @@ export function DetailTop({
         >
           {ready.map((photo, index) => (
             <li key={photo.id ?? index} className="relative w-full shrink-0 snap-center">
-              <Image
+              <Picture
                 src={photo.large_url ?? ''}
                 alt={t('browse.photoOf', { current: index + 1, total: ready.length })}
                 width={photo.width ?? 1600}
                 height={photo.height ?? 1200}
                 sizes="(max-width: 576px) 100vw, 576px"
-                unoptimized
                 priority={index === 0}
                 className="size-full object-cover"
               />
@@ -221,14 +220,7 @@ export function Person({
     <Section title={title}>
       <div className="flex items-center gap-3">
         {avatarUrl ? (
-          <Image
-            src={avatarUrl}
-            alt=""
-            width={48}
-            height={48}
-            unoptimized
-            className="size-12 rounded-full object-cover"
-          />
+          <Picture src={avatarUrl} alt="" width={48} height={48} className="size-12 rounded-full object-cover" />
         ) : (
           <span className="flex size-12 items-center justify-center rounded-full bg-green-light text-green">
             <UserRound aria-hidden="true" className="size-6" />

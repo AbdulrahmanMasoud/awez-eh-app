@@ -5,14 +5,13 @@ import {
   cairoWeekday,
   formatClock,
   formatDistance,
-  reportSchema,
   roundCoordinate,
   shortMoney,
   viewingDays,
   viewingHours,
-  viewingSchema,
   weekFromSaturday,
 } from './browse';
+import { reportSchema, viewingSchema } from './browse-forms';
 
 describe('formatDistance', () => {
   it('shows metres under a kilometre and kilometres above', () => {

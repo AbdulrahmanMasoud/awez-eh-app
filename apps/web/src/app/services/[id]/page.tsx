@@ -2,7 +2,6 @@ import { createTranslator } from '@awez/i18n';
 import { formatDate, formatMoney } from '@awez/logic';
 import { BadgeCheck, Star } from 'lucide-react';
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import type { ReactNode } from 'react';
 
 import { Rating } from '@/components/browse/cards';
@@ -21,6 +20,7 @@ import {
 import { ErrorState } from '@/components/error-state';
 import { areas, itemHref } from '@/lib/browse/areas';
 import { loadProvider, loadReviews, viewer } from '@/server/browse';
+import { Picture } from '@/components/ui/picture';
 
 interface Props {
   readonly params: Promise<{ id: string }>;
@@ -161,12 +161,11 @@ export default async function ProviderPage({ params }: Props): Promise<ReactNode
               {work.map((photo, index) => (
                 <li key={photo.id ?? index}>
                   <a href={photo.large_url ?? photo.thumb_url ?? ''} target="_blank" rel="noopener">
-                    <Image
+                    <Picture
                       src={photo.thumb_url ?? ''}
                       alt={t('browse.photoOf', { current: index + 1, total: work.length })}
                       width={photo.width ?? 480}
                       height={photo.height ?? 480}
-                      unoptimized
                       className="aspect-square rounded-lg object-cover"
                     />
                   </a>

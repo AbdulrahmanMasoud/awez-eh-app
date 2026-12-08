@@ -1,6 +1,7 @@
 import { createTranslator } from '@awez/i18n';
 import type { Metadata } from 'next';
 import { redirect } from 'next/navigation';
+import Link from 'next/link';
 import type { ReactNode } from 'react';
 
 import { SignInPanel } from '@/components/sign-in/sign-in-panel';
@@ -42,7 +43,16 @@ export default async function SignIn({
           <p className="text-muted">{t('signIn.body')}</p>
         </div>
         <SignInPanel googleClientId={googleClientId} fakeSignIn={fakeSignIn} next={next} />
-        <p className="text-center text-sm text-muted">{t('signIn.terms')}</p>
+        <p className="text-center text-sm text-muted">
+          {t('signIn.termsLead')}{' '}
+          <Link href="/terms" className="font-semibold text-green underline">
+            {t('legal.terms.title')}
+          </Link>
+          {t('signIn.termsAnd')}
+          <Link href="/privacy" className="font-semibold text-green underline">
+            {t('legal.privacy.title')}
+          </Link>
+        </p>
       </div>
     </div>
   );

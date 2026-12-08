@@ -5,10 +5,13 @@ import { useI18n } from '@awez/i18n/react';
 import { formatPhone } from '@awez/logic';
 import {
   Bell,
+  BellRing,
   CalendarDays,
   ChevronLeft,
   ClipboardList,
+  FileText,
   Heart,
+  Info,
   LayoutList,
   LogOut,
   type LucideIcon,
@@ -104,6 +107,7 @@ export function AccountPanel(): ReactNode {
             </div>
           ) : null}
           <Menu title={t('account.myAccount')}>
+            <MenuLink href="/notifications" icon={BellRing} label={t('account.menuInbox')} />
             <MenuLink href="/me/profile" icon={UserRoundPen} label={t('account.menuProfile')} />
             <MenuLink href="/me/listings" icon={LayoutList} label={t('account.menuListings')} />
             <MenuLink href="/requests?tab=mine" icon={ClipboardList} label={t('account.menuRequests')} />
@@ -118,6 +122,8 @@ export function AccountPanel(): ReactNode {
       <Menu title={t('account.settings')}>
         <MenuLink href="/welcome" icon={Sparkles} label={t('account.menuWelcome')} />
         {support ? <MenuLink href={support} icon={MessageCircle} label={t('account.menuSupport')} external /> : null}
+        <MenuLink href="/about" icon={Info} label={t('account.menuAbout')} />
+        <MenuLink href="/privacy" icon={FileText} label={t('account.menuLegal')} />
       </Menu>
       {account === null ? null : (
         <>

@@ -4,6 +4,8 @@ import path from 'node:path';
 import withSerwistInit from '@serwist/next';
 import type { NextConfig } from 'next';
 
+import { siteRedirects } from './src/lib/redirects';
+
 type WebpackHook = NonNullable<NextConfig['webpack']>;
 type WebpackConfig = Parameters<WebpackHook>[0];
 type WebpackOptions = Parameters<WebpackHook>[1];
@@ -33,6 +35,8 @@ const nextConfig: NextConfig = {
   outputFileTracingRoot: path.join(import.meta.dirname, '../..'),
   // The packages are TypeScript sources, compiled with the app.
   transpilePackages: ['@awez/api', '@awez/i18n', '@awez/logic', '@awez/tokens'],
+  // The API's and the backend pages' addresses, to this site's pages (`src/lib/redirects.ts`).
+  redirects: () => Promise.resolve(siteRedirects()),
 };
 
 /**

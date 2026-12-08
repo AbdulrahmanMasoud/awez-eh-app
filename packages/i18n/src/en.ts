@@ -84,6 +84,9 @@ export const en = {
     menuProvider: 'Craftsman profile',
     menuRequests: 'My requests',
     menuBookings: 'My bookings',
+    menuInbox: 'Notifications',
+    menuAbout: 'About Awez Eh',
+    menuLegal: 'Terms and privacy policy',
   },
   signIn: {
     title: 'Sign in to your account',
@@ -93,7 +96,8 @@ export const en = {
     googleFailed: 'We could not open Google sign-in. Check your connection and try again.',
     notConfigured: 'Sign-in is not switched on here yet.',
     working: 'Signing you in…',
-    terms: 'By signing in you agree to the terms and the privacy policy',
+    termsLead: 'By signing in you agree to the',
+    termsAnd: ' and the ',
   },
   welcome: {
     skip: 'Skip',
@@ -1077,6 +1081,126 @@ export const en = {
     sendReply: 'Send the reply',
     replied: 'Your reply is published',
     hidden: 'This review is hidden',
+  },
+  notifications: {
+    title: 'Notifications',
+    fresh: 'New',
+    earlier: 'Earlier',
+    all: 'All notifications',
+    readAll: 'Mark all as read',
+    unread: 'New',
+    emptyTitle: 'No notifications yet',
+    emptyBody:
+      'You will find here the replies to your requests, every step of your bookings and the reviews of your work.',
+    more: 'Older notifications',
+    bell: {
+      zero: 'Notifications',
+      one: 'Notifications, one new',
+      two: 'Notifications, {count} new',
+      few: 'Notifications, {count} new',
+      many: 'Notifications, {count} new',
+      other: 'Notifications, {count} new',
+    },
+  },
+  push: {
+    cardTitle: 'Want us to tell you?',
+    cardBody: 'We will send a notification as soon as someone replies or a booking moves, even with the site closed.',
+    allow: 'Turn on notifications',
+    later: 'Not now',
+    working: 'Turning on…',
+    done: 'Done: notifications are on for this device.',
+    refused:
+      'The browser refuses notifications. You can allow them in the site settings of the browser (the lock next to the address).',
+    failed: 'We could not turn notifications on. Try again in a while.',
+    deviceTitle: 'This device',
+    deviceOn: 'Notifications are on for this device.',
+    deviceOff: 'Notifications are off for this device.',
+    deviceBlocked:
+      'The browser blocks notifications. Allow them in the site settings of the browser (the lock next to the address), then come back.',
+    deviceUnsupported:
+      'This browser does not support notifications. On an iPhone: add the app to the home screen first and open it from there.',
+    groupsNote: 'The kinds below decide what reaches you on all your devices.',
+  },
+  install: {
+    title: 'Install the app',
+    body: 'Open Awez Eh from your home screen like any app; it opens faster, even on a weak connection.',
+    action: 'Install',
+    iosSteps: 'On an iPhone: tap the Share button below, then "Add to Home Screen".',
+  },
+  legal: {
+    others: 'Other pages',
+    about: {
+      title: 'About Awez Eh',
+      description: 'What Awez Eh is and how it works.',
+      intro:
+        'Awez Eh is Sadat City in one place: properties for sale and rent, craftsmen and services, restaurants, shops and pharmacies, and second-hand items. If you cannot find what you need, write a request and the right people answer.',
+      s1: {
+        title: 'Everything is reviewed',
+        body: 'Every listing, craftsman profile and place is reviewed before people see it, and anyone can report something wrong from its page.',
+      },
+      s2: {
+        title: 'Properties through us',
+        body: 'For some properties we handle the contact: you ask for a viewing, we arrange it with the owner and confirm with you. The owner’s number is not shown for these.',
+      },
+      s3: {
+        title: 'A craftsman in 30 minutes',
+        body: 'In an emergency your request reaches the nearest available craftsmen, and you choose among the offers by time and price.',
+      },
+      s4: {
+        title: 'Contact us',
+        body: 'From your account, choose "Support on WhatsApp".',
+      },
+    },
+    privacy: {
+      title: 'Privacy policy',
+      description: 'What we keep about you, why, and how to delete it.',
+      intro: 'This page says what we keep about you, why, who can see it, and how to delete it.',
+      s1: {
+        title: 'What we keep',
+        body: 'Your name, email and picture from your Google account when you sign up, and your mobile number once you confirm it. What you publish yourself: your listings, requests, replies, bookings, reviews and their photos. Your location only when you choose "use my location".',
+      },
+      s2: {
+        title: 'What we do not do',
+        body: 'We use no tracking tools and no ads, and we do not sell your data. Photos lose where they were taken and the camera’s data before they are kept. Your location while you are available for emergencies is shown to no one and is deleted as soon as you stop.',
+      },
+      s3: {
+        title: 'Who sees what',
+        body: 'Your number shows only when someone taps "show number" on your listing. For the properties we handle, the owner’s number never shows. A visit’s address shows to the craftsman only once they confirm the booking.',
+      },
+      s4: {
+        title: 'Notifications',
+        body: 'If you allow notifications, we keep your device’s token to send them. You can turn them off in the notification settings or in the browser.',
+      },
+      s5: {
+        title: 'Deleting your account',
+        body: 'From your account, choose "Delete account": your account, listings, requests and favorites are deleted. Bookings and reviews stay under "deleted account" for the other side.',
+      },
+    },
+    terms: {
+      title: 'Terms',
+      description: 'The terms of using Awez Eh.',
+      intro: 'By using Awez Eh you agree to these terms.',
+      s1: {
+        title: 'Your account',
+        body: 'One account per person, and a confirmed mobile number before you publish, request or book. You are responsible for what you publish from your account.',
+      },
+      s2: {
+        title: 'What you publish',
+        body: 'Real listings with real photos and correct prices. No phone numbers or links in requests and replies, and nothing offensive or unlawful. We may remove anything that breaks these rules, and suspend an account that keeps doing it.',
+      },
+      s3: {
+        title: 'Properties we handle',
+        body: 'For properties marked "through Awez Eh", contact and viewings go through us, and a deal made through us carries a commission.',
+      },
+      s4: {
+        title: 'Craftsmen and shops',
+        body: 'Craftsmen and shops are independent of us. We show people’s reviews as they are, and the work and its price are agreed between you and them.',
+      },
+      s5: {
+        title: 'Reports',
+        body: 'If you see something wrong, report it from its page and we will review it.',
+      },
+    },
   },
   state: {
     back: 'Back',

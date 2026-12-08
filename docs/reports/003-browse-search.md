@@ -21,28 +21,28 @@
 
 Against the real backend (`localhost:8020`) and its demo city, Arabic, 390 px. Every screen also exists at 1280 px in `img/003/` (`*-1280.png`).
 
-| Home | Real estate | Filters | Map |
-| --- | --- | --- | --- |
+| Home                      | Real estate                      | Filters                                  | Map                                  |
+| ------------------------- | -------------------------------- | ---------------------------------------- | ------------------------------------ |
 | ![](img/003/home-390.png) | ![](img/003/real-estate-390.png) | ![](img/003/real-estate-filters-390.png) | ![](img/003/real-estate-map-390.png) |
 
-| Brokered property | Owner's property | Request a viewing | Viewing sent |
-| --- | --- | --- | --- |
+| Brokered property                      | Owner's property                    | Request a viewing            | Viewing sent                      |
+| -------------------------------------- | ----------------------------------- | ---------------------------- | --------------------------------- |
 | ![](img/003/property-brokered-390.png) | ![](img/003/property-owner-390.png) | ![](img/003/viewing-390.png) | ![](img/003/viewing-sent-390.png) |
 
-| Craftsmen | Craftsman | Places | Place |
-| --- | --- | --- | --- |
+| Craftsmen                     | Craftsman                     | Places                      | Place                      |
+| ----------------------------- | ----------------------------- | --------------------------- | -------------------------- |
 | ![](img/003/services-390.png) | ![](img/003/provider-390.png) | ![](img/003/places-390.png) | ![](img/003/place-390.png) |
 
-| Used | Used item | Search: suggestions | Search: results |
-| --- | --- | --- | --- |
+| Used                      | Used item                      | Search: suggestions                     | Search: results                     |
+| ------------------------- | ------------------------------ | --------------------------------------- | ----------------------------------- |
 | ![](img/003/used-390.png) | ![](img/003/used-item-390.png) | ![](img/003/search-suggestions-390.png) | ![](img/003/search-results-390.png) |
 
-| Categories | Number: confirm phone first | Number: refused by the API | Report |
-| --- | --- | --- | --- |
+| Categories                      | Number: confirm phone first                 | Number: refused by the API               | Report                      |
+| ------------------------------- | ------------------------------------------- | ---------------------------------------- | --------------------------- |
 | ![](img/003/categories-390.png) | ![](img/003/contact-phone-required-390.png) | ![](img/003/contact-unavailable-390.png) | ![](img/003/report-390.png) |
 
-| Favorites | Blocked accounts |
-| --- | --- |
+| Favorites                      | Blocked accounts            |
+| ------------------------------ | --------------------------- |
 | ![](img/003/favorites-390.png) | ![](img/003/blocks-390.png) |
 
 Desktop, 1280 px:
@@ -55,8 +55,8 @@ Desktop, 1280 px:
 
 English, left-to-right:
 
-| Real estate | Brokered property |
-| --- | --- |
+| Real estate                         | Brokered property                         |
+| ----------------------------------- | ----------------------------------------- |
 | ![](img/003/real-estate-en-390.png) | ![](img/003/property-brokered-en-390.png) |
 
 ## Decisions for the owner
@@ -90,7 +90,7 @@ All are in `DECISIONS.md` under "W3 Browse and search" (35 to 49); the ones mark
   - the list cards were drawn from rows cast `as never`; each area now binds its rows to its own card and pin, with no cast;
   - from task 002: a long name or email without spaces made `/me` wider than a phone, which pushed the delete sheet off the screen; the lines now truncate, with a test that failed before the fix;
   - two status regions (the offline banner and the new toasts) made older tests ambiguous; they now name the text they wait for.
-  Checked and clean: no token in any browser call (the actions go through the proxy; the server reads the cookie); every response type is the generated one (the interfaces added are view models); no literal string, hex colour or left/right utility (lint); money, dates, times and distances through `@awez/logic`; brokered cards and pages tested against both APIs; nothing logs a number, a code or a token; recent searches stay on the device.
+    Checked and clean: no token in any browser call (the actions go through the proxy; the server reads the cookie); every response type is the generated one (the interfaces added are view models); no literal string, hex colour or left/right utility (lint); money, dates, times and distances through `@awez/logic`; brokered cards and pages tested against both APIs; nothing logs a number, a code or a token; recent searches stay on the device.
 
 ## Not done and follow-ups
 

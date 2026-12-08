@@ -7,6 +7,22 @@ export { ApiError, type FieldErrors, clientErrorCodes, isApiError } from './erro
 export { queryKeys } from './keys';
 export type { components, operations, paths } from './schema';
 export type {
+  AvailabilityBody,
+  Booking,
+  BookingRow,
+  BookingStep,
+  IncomingBooking,
+  MoveBody,
+  RescheduleBody,
+  ReviewBody,
+  ReviewReplyBody,
+  UrgentBody,
+  UrgentJob,
+  UrgentJobOffer,
+  UrgentOffer,
+  UrgentRequest,
+  UrgentStats,
+  VisitBody,
   Account,
   Block,
   Contact,

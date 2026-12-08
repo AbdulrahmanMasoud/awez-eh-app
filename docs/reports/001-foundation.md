@@ -16,16 +16,16 @@
 
 Against the real backend and its demo city.
 
-| Home, Arabic, 390 px | Home, English, 390 px |
-| --- | --- |
+| Home, Arabic, 390 px         | Home, English, 390 px        |
+| ---------------------------- | ---------------------------- |
 | ![](img/001/home-ar-390.png) | ![](img/001/home-en-390.png) |
 
 Home, Arabic, 1280 px:
 
 ![](img/001/home-ar-1280.png)
 
-| Account, guest | Account, signed in | Not found | Offline |
-| --- | --- | --- | --- |
+| Account, guest                        | Account, signed in                        | Not found                         | Offline                         |
+| ------------------------------------- | ----------------------------------------- | --------------------------------- | ------------------------------- |
 | ![](img/001/account-guest-ar-390.png) | ![](img/001/account-signed-in-ar-390.png) | ![](img/001/not-found-ar-390.png) | ![](img/001/offline-ar-390.png) |
 
 ## Decisions for the owner

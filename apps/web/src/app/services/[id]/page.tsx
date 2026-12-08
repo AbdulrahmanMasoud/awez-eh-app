@@ -17,6 +17,7 @@ import {
   counted,
   shareMetadata,
 } from '@/components/browse/detail';
+import { BookVisitButton } from '@/components/browse/viewing-button';
 import { ErrorState } from '@/components/error-state';
 import { areas, itemHref } from '@/lib/browse/areas';
 import { loadProvider, loadReviews, viewer } from '@/server/browse';
@@ -220,6 +221,7 @@ export default async function ProviderPage({ params }: Props): Promise<ReactNode
 
       <ActionBar>
         <ContactButton area="services" id={id} signedIn={signedIn} />
+        <BookVisitButton providerId={id} signedIn={signedIn} />
       </ActionBar>
     </article>
   );

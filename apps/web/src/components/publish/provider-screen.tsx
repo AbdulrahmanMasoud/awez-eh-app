@@ -11,12 +11,12 @@ import {
   poundsText,
   providerSchema,
 } from '@awez/logic';
-import { BadgeCheck, Plus, X } from 'lucide-react';
+import { BadgeCheck, Plus, Siren, Star, X } from 'lucide-react';
 import { type ReactNode, useMemo, useState } from 'react';
 import { Controller, type FieldError, useFieldArray, useForm, useWatch } from 'react-hook-form';
 
 import { DistrictPicker } from '@/components/district-picker';
-import { Button } from '@/components/ui/button';
+import { Button, LinkButton } from '@/components/ui/button';
 import { ErrorNote, StatusNote } from '@/components/ui/notice';
 import { TextField } from '@/components/ui/text-field';
 import { spreadApiErrors, zodResolver } from '@/lib/form';
@@ -176,6 +176,18 @@ function ProviderStatus({ provider }: { provider: MyProvider }): ReactNode {
         }}
       />
       {act.isError ? <ErrorNote>{act.error.message || t('state.errorFallback')}</ErrorNote> : null}
+      {provider.status === 'published' ? (
+        <div className="grid grid-cols-2 gap-2">
+          <LinkButton look="outline" href="/me/provider/urgent">
+            <Siren aria-hidden="true" className="size-4.5" />
+            {t('providerMode.link')}
+          </LinkButton>
+          <LinkButton look="outline" href="/me/provider/reviews">
+            <Star aria-hidden="true" className="size-4.5" />
+            {t('providerMode.reviewsLink')}
+          </LinkButton>
+        </div>
+      ) : null}
     </Section>
   );
 }
@@ -197,7 +209,9 @@ function ProviderForm({
   const schema = useMemo(() => providerSchema(limits), [limits]);
   const opened = provider === undefined ? emptyValues : providerValues(provider);
   const [avatar, setAvatar] = useState<PhotoSlot[]>(() =>
-    provider?.avatar ? [{ key: 'current', preview: provider.avatar, state: 'ready', progress: 100, fresh: false }] : [],
+    provider?.avatar?.thumb_url
+      ? [{ key: 'current', preview: provider.avatar.thumb_url, state: 'ready', progress: 100, fresh: false }]
+      : [],
   );
   const [work, setWork] = useState<PhotoSlot[]>(() => slotsOf((provider?.work_photos ?? []) as Photo[]));
   const [leftover, setLeftover] = useState<string[]>([]);

@@ -12,6 +12,7 @@
   - "رديت عليها": the requests the account answered, each with its reply.
 
   Every tab shows a skeleton, an empty text with one next step, the API's error with "try again", the offline note, and "more" by the API's cursor. The feed shows the API's hint when the search words are too short. A guest is told what requests are and is asked to sign in, or to write a request.
+
 - **Writing a request (`/requests/new`)**, from the bottom bar's "+", the home banner, search and the account screen ("طلباتي"):
   - the area as chips (the API's five); a craftsman request asks the trade and a place request asks the place category;
   - the text with a counter and the API's "no phone or link" rule, shown under the field when it refuses;
@@ -21,6 +22,7 @@
   - the API's limits (`too_many_open_requests`, `too_many_new_requests`) are shown with a link to "طلباتي".
 
   After sending, the request's page opens with a toast.
+
 - **A request's page (`/requests/[id]`)**:
   - its area, status, time, text, budget, district, views, "open until", photos, and where it is in words;
   - **its owner** sees every reply: the replier's name, picture, "member since", the offered price, and links to their craftsman profile (with the verified mark) or place. No phone and no WhatsApp. The owner can close the request after a confirmation;
@@ -32,16 +34,16 @@
 
 Against the real backend (`localhost:8020`) and its demo city, Arabic, 390 px, with two new accounts (an asker and a replier). Every screen also exists at 1280 px in `img/005/` (`*-1280.png`).
 
-| Write: empty | Refused (a number in the text) | Filled, photo uploaded | My requests |
-| --- | --- | --- | --- |
+| Write: empty                    | Refused (a number in the text)    | Filled, photo uploaded           | My requests                   |
+| ------------------------------- | --------------------------------- | -------------------------------- | ----------------------------- |
 | ![](img/005/form-empty-390.png) | ![](img/005/form-refused-390.png) | ![](img/005/form-filled-390.png) | ![](img/005/tab-mine-390.png) |
 
-| The feed (replier) | Reply form | The replier's page after editing | Replied tab |
-| --- | --- | --- | --- |
+| The feed (replier)            | Reply form                      | The replier's page after editing  | Replied tab                      |
+| ----------------------------- | ------------------------------- | --------------------------------- | -------------------------------- |
 | ![](img/005/tab-open-390.png) | ![](img/005/reply-form-390.png) | ![](img/005/replier-page-390.png) | ![](img/005/tab-replied-390.png) |
 
-| The owner's page with the reply | Closed, in the replier's "replied" |
-| --- | --- |
+| The owner's page with the reply | Closed, in the replier's "replied"  |
+| ------------------------------- | ----------------------------------- |
 | ![](img/005/owner-page-390.png) | ![](img/005/replier-closed-390.png) |
 
 Desktop, 1280 px:
@@ -54,8 +56,8 @@ Desktop, 1280 px:
 
 English, left-to-right:
 
-| My requests | The owner's page |
-| --- | --- |
+| My requests                      | The owner's page                   |
+| -------------------------------- | ---------------------------------- |
 | ![](img/005/tab-mine-en-390.png) | ![](img/005/owner-page-en-390.png) |
 
 ## Decisions for the owner

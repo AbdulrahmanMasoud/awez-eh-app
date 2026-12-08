@@ -11,7 +11,7 @@ import { browser } from '@/test/server';
 import { ContactButton } from './contact';
 import { FavoriteButton } from './favorite-button';
 import { MoreActions } from './more-actions';
-import { ViewingButton } from './viewing-button';
+import { BookVisitButton, ViewingButton } from './viewing-button';
 
 vi.mock('@/lib/browse/sign-in', () => ({ goToSignIn: vi.fn() }));
 
@@ -116,6 +116,10 @@ describe('a viewing request', () => {
     expect(await screen.findByRole('heading', { name: 'طلب المعاينة اتبعت' })).toBeInTheDocument();
     expect(dialog).toBeInTheDocument();
     expect(browser.world.browse.viewings).toBe(1);
+    expect(screen.getByRole('link', { name: 'تابع الحجز' })).toHaveAttribute(
+      'href',
+      '/bookings/019ae000-0000-7000-8000-000000000001',
+    );
   });
 
   it('says what is missing before asking the API', async () => {
@@ -160,5 +164,47 @@ describe('report and block', () => {
 
     await waitFor(() => expect(screen.getByRole('button', { name: 'بلّغ عن الإعلان' })).toBeInTheDocument());
     expect(screen.queryByRole('button', { name: 'احظر المعلن' })).toBeNull();
+  });
+});
+
+describe('booking a time with a craftsman', () => {
+  const craftsmanId = provider.id ?? '';
+
+  it('sends a guest to sign in', async () => {
+    renderApp(<BookVisitButton providerId={craftsmanId} signedIn={false} />);
+
+    await userEvent.click(screen.getByRole('button', { name: 'احجز ميعاد' }));
+
+    expect(goToSignIn).toHaveBeenCalledOnce();
+  });
+
+  it('asks where to come, then sends the day, the hour, the need and the address', async () => {
+    signedIn({ phone: true });
+    renderApp(<BookVisitButton providerId={craftsmanId} signedIn />);
+
+    await userEvent.click(screen.getByRole('button', { name: 'احجز ميعاد' }));
+
+    const day = await screen.findByLabelText('اليوم');
+
+    await userEvent.selectOptions(day, (day as HTMLSelectElement).options[1]?.value ?? '');
+    await userEvent.selectOptions(screen.getByLabelText('الساعة'), '15');
+    await userEvent.type(screen.getByLabelText('محتاج إيه؟ (اختياري)'), 'تسريب في الحوض');
+    await userEvent.click(screen.getByRole('button', { name: 'تأكيد الحجز' }));
+
+    expect(await screen.findByText('اكتب العنوان أو استخدم مكانك.')).toBeInTheDocument();
+
+    await userEvent.type(screen.getByLabelText('العنوان بالتفصيل'), 'عمارة 12، الدور التالت');
+    await userEvent.click(screen.getByRole('button', { name: 'تأكيد الحجز' }));
+
+    expect(await screen.findByRole('heading', { name: 'الحجز اتبعت' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'تابع الحجز' })).toHaveAttribute(
+      'href',
+      `/bookings/${browser.world.bookings.mine[0]?.id ?? ''}`,
+    );
+    expect(browser.world.bookings.sent.at(-1)?.body).toEqual({
+      scheduled_at: expect.stringMatching(/T13:00:00Z$/) as unknown,
+      note: 'تسريب في الحوض',
+      address_note: 'عمارة 12، الدور التالت',
+    });
   });
 });

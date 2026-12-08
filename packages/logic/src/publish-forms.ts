@@ -35,7 +35,13 @@ export type PublishMessageKey =
   | 'form.idSidesRequired'
   | 'form.phoneInvalid'
   | 'form.requestLength'
-  | 'form.replyLength';
+  | 'form.replyLength'
+  | 'form.noteTooLong'
+  | 'form.hourRequired'
+  | 'form.addressRequired'
+  | 'form.reasonLength'
+  | 'form.ratingRequired'
+  | 'form.etaInvalid';
 
 export const message = (key: PublishMessageKey): { message: PublishMessageKey } => ({ message: key });
 
@@ -47,12 +53,12 @@ export interface Pin {
 
 export const pin = z.object({ lat: z.number(), lng: z.number() });
 
-const required = (key: PublishMessageKey) => z.string().trim().min(1, message(key));
+export const required = (key: PublishMessageKey) => z.string().trim().min(1, message(key));
 
 export const text = (min: number, max: number, key: PublishMessageKey) =>
   z.string().trim().min(min, message(key)).max(max, message(key));
 
-const optionalText = (max: number) =>
+export const optionalText = (max: number) =>
   z
     .string()
     .trim()
@@ -112,7 +118,7 @@ export function located(location: Pin | null): { lat?: number; lng?: number } {
   return location === null ? {} : { lat: location.lat, lng: location.lng };
 }
 
-const requiredPin = pin.nullable().refine((value) => value !== null, message('form.locationRequired'));
+export const requiredPin = pin.nullable().refine((value) => value !== null, message('form.locationRequired'));
 
 export const propertySchema = z
   .object({

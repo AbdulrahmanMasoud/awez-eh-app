@@ -79,7 +79,6 @@ export const newProvider = {
   is_available: true,
   verified: false,
   jobs_done: 0,
-  avatar: null,
   work_photos: [],
   member_since: '2026-12-08',
   published_at: null,

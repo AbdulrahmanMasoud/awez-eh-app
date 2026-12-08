@@ -1,4 +1,4 @@
-export { type AppLocale, formatNumber, intlLocale, numberingSystem, toWesternDigits } from './digits';
+export { type AppLocale, formatBadge, formatNumber, intlLocale, numberingSystem, toWesternDigits } from './digits';
 export { type Money, formatMoney, toMinorUnits } from './money';
 export {
   cairoHour,

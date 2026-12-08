@@ -3,12 +3,10 @@ import { Siren } from 'lucide-react';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
-import { ApiProvider } from '@/components/api-provider';
-import { screenMetadata } from '@/components/publish/signed-in-screen';
-import { SignedIn } from '@/components/signed-in';
+import { screenMetadata } from '@/server/screen-metadata';
+import { NewUrgentScreen } from '@/components/signed-in-screens';
 import { LinkButton } from '@/components/ui/button';
 import { PageHeader } from '@/components/ui/page-header';
-import { NewUrgent } from '@/components/urgent/urgent-form';
 import { withNext } from '@/lib/next-path';
 import { currentLocale } from '@/server/locale';
 import { sessionToken } from '@/server/session';
@@ -31,11 +29,7 @@ export default async function Page(): Promise<ReactNode> {
       <PageHeader title={t('urgent.title')} back="/" locale={locale} />
       <div className="mx-auto flex w-full max-w-2xl flex-col gap-4 p-4.5">
         {signedIn ? (
-          <ApiProvider>
-            <SignedIn>
-              <NewUrgent />
-            </SignedIn>
-          </ApiProvider>
+          <NewUrgentScreen />
         ) : (
           <section className="flex flex-col items-center gap-3 rounded-xl bg-card p-6 text-center">
             <Siren aria-hidden="true" className="size-10 text-orange" />

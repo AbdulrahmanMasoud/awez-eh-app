@@ -11,7 +11,9 @@ import {
 } from '@tanstack/react-query';
 
 import { appRoute } from './app-route';
+import { dropOfflineCache } from './offline-cache';
 import { clearAllDrafts } from './publish/draft';
+import { forgetPush } from './push/push';
 
 /** What `/api/auth/session` says: who is signed in. The token stays in its cookie. */
 export interface Session {
@@ -46,6 +48,18 @@ export function useKeepAccount(): (account: Account) => void {
     });
 }
 
+/** The account's unread count as the API last said it (after marking some read), for the bells. */
+export function useSetUnread(): (unread: number) => void {
+  const queryClient = useQueryClient();
+
+  return (unread) =>
+    queryClient.setQueryData<Session>(sessionKey, (session) =>
+      session === undefined || session.user === null
+        ? session
+        : { ...session, user: { ...session.user, unread_notifications: unread } },
+    );
+}
+
 export function useDeleteAccount(): UseMutationResult<Session, ApiError, void> {
   const { locale } = useI18n();
   const queryClient = useQueryClient();
@@ -56,6 +70,8 @@ export function useDeleteAccount(): UseMutationResult<Session, ApiError, void> {
     onSuccess: (session) => {
       queryClient.clear();
       clearAllDrafts();
+      forgetPush();
+      dropOfflineCache();
       queryClient.setQueryData(sessionKey, session);
     },
   });
@@ -71,6 +87,8 @@ export function useSignOut(): UseMutationResult<Session, ApiError, void> {
     onSuccess: (session) => {
       queryClient.clear();
       clearAllDrafts();
+      forgetPush();
+      dropOfflineCache();
       queryClient.setQueryData(sessionKey, session);
     },
   });

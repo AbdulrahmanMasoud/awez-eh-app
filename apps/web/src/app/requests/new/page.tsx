@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
-import { SignedInScreen, screenMetadata } from '@/components/publish/signed-in-screen';
+import { SignedInScreen } from '@/components/publish/signed-in-screen';
+import { screenMetadata } from '@/server/screen-metadata';
 import { NewRequest } from '@/components/requests/request-form';
 
 export function generateMetadata(): Promise<Metadata> {

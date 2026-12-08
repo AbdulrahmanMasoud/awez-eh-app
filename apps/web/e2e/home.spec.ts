@@ -126,6 +126,10 @@ for (const path of [
   `/places/${place.id ?? ''}`,
   '/search?q=%D8%B3%D8%A8%D8%A7%D9%83',
   '/categories',
+  // Signed-in screens a guest also opens (the home's cards lead there): only their guest part.
+  '/requests',
+  '/bookings',
+  '/urgent',
 ]) {
   test(`the first load of ${path} stays under the JavaScript budget`, async ({ page }, testInfo) => {
     await page.route('https://accounts.google.com/**', (route) => route.abort());

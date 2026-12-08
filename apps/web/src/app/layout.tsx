@@ -50,7 +50,7 @@ export default async function RootLayout({ children }: { children: ReactNode }):
         >
           {t('app.skipToContent')}
         </a>
-        <Providers locale={locale} dictionary={dictionaries[locale]}>
+        <Providers locale={locale} dictionary={dictionaries[locale]} push={serverConfig().push}>
           <div className="mx-auto flex min-h-dvh w-full max-w-xl flex-col pb-24">
             <OfflineBanner />
             <main id="content" className="flex flex-1 flex-col">

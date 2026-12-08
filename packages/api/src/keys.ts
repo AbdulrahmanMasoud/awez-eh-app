@@ -6,6 +6,7 @@ export const queryKeys = {
   appConfig: () => ['app', 'config'] as const,
   me: () => ['me'] as const,
   notificationPreferences: () => ['me', 'notification-preferences'] as const,
+  notifications: () => ['me', 'notifications'] as const,
   districts: () => ['districts'] as const,
   options: (area: string) => ['options', area] as const,
   myListings: (kind: string) => ['me', 'listings', kind] as const,

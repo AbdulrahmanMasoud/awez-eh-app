@@ -23,3 +23,14 @@ export function toWesternDigits(text: string): string {
     return String(code >= 0x06f0 ? code - 0x06f0 : code - 0x0660);
   });
 }
+
+/** A badge's count: "3", or "9+" past nine; nothing at zero. */
+export function formatBadge(count: number, locale: AppLocale): string | null {
+  const most = 9;
+
+  if (count <= 0) {
+    return null;
+  }
+
+  return count > most ? `${formatNumber(most, locale)}+` : formatNumber(count, locale);
+}

@@ -40,6 +40,17 @@ describe('the account panel', () => {
     );
   });
 
+  it('leads to the notifications with how many are new, and to the about and privacy pages', async () => {
+    browser.signedIn = true;
+    renderScreen(<AccountPanel />);
+
+    const inbox = await screen.findByRole('link', { name: /^الإشعارات\s*2\s*جديد$/ });
+
+    expect(inbox).toHaveAttribute('href', '/notifications');
+    expect(inbox).toHaveTextContent('2');
+    expect(screen.getByRole('link', { name: 'عن عاوز إيه' })).toHaveAttribute('href', '/about');
+  });
+
   it('shows a confirmed number left-to-right, with no call to confirm', async () => {
     browser.signedIn = true;
     confirmPhone(browser.world);

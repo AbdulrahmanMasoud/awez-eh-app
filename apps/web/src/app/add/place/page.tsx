@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
 import { AddPlace } from '@/components/publish/place-form';
-import { SignedInScreen, screenMetadata } from '@/components/publish/signed-in-screen';
+import { SignedInScreen } from '@/components/publish/signed-in-screen';
+import { screenMetadata } from '@/server/screen-metadata';
 
 export function generateMetadata(): Promise<Metadata> {
   return screenMetadata('placeForm.addTitle');

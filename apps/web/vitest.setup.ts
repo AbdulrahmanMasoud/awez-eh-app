@@ -36,6 +36,10 @@ afterEach(() => {
   cleanup();
   server.resetHandlers();
   resetBrowser();
+  // Drafts, the offline cache and the push record belong to one test.
+  if (typeof window !== 'undefined') {
+    window.localStorage.clear();
+  }
   navigation.pathname = '/';
   vi.clearAllMocks();
 });

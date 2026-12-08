@@ -1,5 +1,6 @@
 import { type ReactNode, Suspense } from 'react';
 
+import { BellLink, BellWithCount } from '@/components/home/bell';
 import { CityName, CityPill } from '@/components/home/city-pill';
 import { Hero } from '@/components/home/hero';
 import { HomeSections, HomeSkeleton } from '@/components/home/home-sections';
@@ -20,6 +21,11 @@ export default async function Home(): Promise<ReactNode> {
         city={
           <Suspense fallback={<CityName locale={locale} />}>
             <CityPill locale={locale} />
+          </Suspense>
+        }
+        bell={
+          <Suspense fallback={<BellLink locale={locale} />}>
+            <BellWithCount locale={locale} />
           </Suspense>
         }
       />

@@ -130,3 +130,10 @@ export type UrgentJob = RowOf<'getMeProviderUrgent'>;
 export type UrgentJobOffer = BodyOf<'postUrgentBookingIdOffer'>;
 export type UrgentStats = DataOf<'getMeProviderUrgentStats'>;
 export type AvailabilityBody = BodyOf<'putMeProviderAvailability'>;
+
+// Notifications and web push (BUILD_PLAN W7). A notification names the screen it is about by
+// the API's own path (`route`); the site maps it.
+export type AppNotification = RowOf<'getMeNotifications'>;
+export type NotificationsRead = BodyOf<'postMeNotificationsRead'>;
+export type NotificationsReadAnswer = DataOf<'postMeNotificationsRead'>;
+export type DeviceTokenBody = BodyOf<'putMeDeviceToken'>;

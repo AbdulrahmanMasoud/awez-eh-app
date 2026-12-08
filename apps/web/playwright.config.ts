@@ -34,6 +34,7 @@ export default defineConfig({
         'publish.spec.ts',
         'requests.spec.ts',
         'bookings.spec.ts',
+        'notifications.spec.ts',
       ],
     },
   ],
@@ -47,7 +48,11 @@ export default defineConfig({
     {
       command: `pnpm exec next start --port ${appPort}`,
       url: `http://localhost:${appPort}`,
-      env: { AWEZ_API_URL: `http://localhost:${apiPort}`, AWEZ_GOOGLE_CLIENT_ID: 'e2e.apps.googleusercontent.com' },
+      env: {
+        AWEZ_API_URL: `http://localhost:${apiPort}`,
+        AWEZ_GOOGLE_CLIENT_ID: 'e2e.apps.googleusercontent.com',
+        AWEZ_PUSH_FAKE: 'true',
+      },
       reuseExistingServer: !process.env.CI,
     },
   ],

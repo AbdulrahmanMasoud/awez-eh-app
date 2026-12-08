@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
 import { AddProperty } from '@/components/publish/property-form';
-import { SignedInScreen, screenMetadata } from '@/components/publish/signed-in-screen';
+import { SignedInScreen } from '@/components/publish/signed-in-screen';
+import { screenMetadata } from '@/server/screen-metadata';
 
 export function generateMetadata(): Promise<Metadata> {
   return screenMetadata('propertyForm.addTitle');

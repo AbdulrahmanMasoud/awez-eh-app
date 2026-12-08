@@ -26,6 +26,7 @@ import { Button, LinkButton } from '@/components/ui/button';
 import { ErrorNote, StatusNote } from '@/components/ui/notice';
 import { Picture } from '@/components/ui/picture';
 import { TextField } from '@/components/ui/text-field';
+import { PushPrompt } from '@/components/push/push-prompt';
 import { spreadApiErrors, zodResolver } from '@/lib/form';
 import { announce } from '@/lib/toast';
 import { useFieldMessage } from '@/lib/use-field-message';
@@ -44,7 +45,7 @@ export function RequestScreen({ id }: { id: string }): ReactNode {
     return <FormSkeleton />;
   }
 
-  if (request.isError && request.data === undefined) {
+  if (request.isError && (request.data === undefined || request.error.isGone)) {
     if (request.error.isNotFound) {
       return (
         <section className="flex flex-col items-center gap-3 rounded-xl bg-card p-6 text-center">
@@ -141,6 +142,7 @@ function RequestDetails({ request }: { request: Request }): ReactNode {
           locale={lang}
         />
       ) : null}
+      {request.mine && request.status === 'open' ? <PushPrompt /> : null}
       {request.mine ? <OwnerPart request={request} now={now} /> : <ReaderPart request={request} now={now} />}
     </div>
   );

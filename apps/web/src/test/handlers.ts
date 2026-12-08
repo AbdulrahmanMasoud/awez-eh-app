@@ -4,6 +4,12 @@ import { http, HttpResponse, type HttpHandler } from 'msw';
 import { type BookingWorld, bookingHandlers, newBookingWorld } from './booking-handlers.ts';
 import { type BrowseWorld, browseHandlers, newBrowseWorld } from './browse-handlers.ts';
 import { account, apiError, appConfig, errors, notificationPreferences, phone, pixel } from './fixtures.ts';
+import {
+  type NotificationWorld,
+  newNotificationWorld,
+  notificationHandlers,
+  unreadOf,
+} from './notification-handlers.ts';
 import { type PublishWorld, newPublishWorld, publishHandlers } from './publish-handlers.ts';
 import { type RequestWorld, newRequestWorld, requestHandlers } from './request-handlers.ts';
 
@@ -34,6 +40,8 @@ export interface World {
   requests: RequestWorld;
   /** Bookings, the urgent request, craftsman mode and reviews (W6). */
   bookings: BookingWorld;
+  /** The account's notifications and this device's push token (W7). */
+  notifications: NotificationWorld;
 }
 
 export function newWorld(): World {
@@ -49,6 +57,7 @@ export function newWorld(): World {
     publish: newPublishWorld(),
     requests: newRequestWorld(),
     bookings: newBookingWorld(),
+    notifications: newNotificationWorld(),
   };
 }
 
@@ -79,7 +88,11 @@ export function apiHandlers(
   const path = (rest: string) => `*${prefix}${rest}`;
   const guest = () => HttpResponse.json(errors.unauthenticated, { status: 401 });
   const signedIn = (request: Request) => isSignedIn(request) && !world().deleted;
-  const me = () => HttpResponse.json({ data: world().account });
+  // The account as the API answers it: with how many of its notifications are unread.
+  const me = () =>
+    HttpResponse.json({
+      data: { ...world().account, unread_notifications: unreadOf(world().notifications) },
+    });
 
   return [
     http.get(path('/app/config'), () =>
@@ -255,6 +268,8 @@ export function apiHandlers(
       () => world().bookings,
       () => world().publish,
     ),
+
+    ...notificationHandlers(prefix, signedIn, () => world().notifications),
 
     ...publishHandlers(
       prefix,

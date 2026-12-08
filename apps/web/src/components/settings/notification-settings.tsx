@@ -9,6 +9,7 @@ import { type ReactNode, useId } from 'react';
 import { ErrorState, failureOf } from '@/components/error-state';
 import { Skeleton } from '@/components/skeleton';
 import { ErrorNote } from '@/components/ui/notice';
+import { DevicePush } from '@/components/push/push-prompt';
 
 type Group = keyof NotificationGroups;
 
@@ -44,6 +45,7 @@ export function NotificationSettings(): ReactNode {
 
   return (
     <div className="flex flex-col gap-3">
+      <DevicePush />
       <p className="text-muted">{t('prefs.intro')}</p>
       {update.isError ? <ErrorNote>{update.error.message || t('state.errorFallback')}</ErrorNote> : null}
       <ul className="divide-y divide-line overflow-hidden rounded-lg bg-card">

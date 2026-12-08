@@ -1,7 +1,13 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { QueryClient } from '@tanstack/react-query';
 import { beforeEach, describe, expect, it } from 'vitest';
 
+import { queryKeys } from '@awez/api';
+
+import { saveOfflineCache } from '@/lib/offline-cache';
+import { sessionKey } from '@/lib/session';
+import { account } from '@/test/fixtures';
 import { confirmPhone } from '@/test/handlers';
 import { renderScreen } from '@/test/render';
 import { closedRequest, feedRequest, myRequest, replyToMine } from '@/test/request-fixtures';
@@ -95,6 +101,18 @@ describe("a request's page", () => {
 
     expect(await screen.findByText('الطلب ده مش موجود أو مش متاح ليك.')).toBeInTheDocument();
     expect(screen.queryByRole('textbox', { name: 'ردك' })).not.toBeInTheDocument();
+  });
+
+  it('does not show the last kept copy of a request the API now answers as not found', async () => {
+    const before = new QueryClient();
+
+    before.setQueryData(sessionKey, { signed_in: true, user: account, needs_phone: false });
+    before.setQueryData(queryKeys.request(closedRequest.id), { ...closedRequest, status: 'open' });
+    saveOfflineCache(before, Date.now());
+
+    renderScreen(<RequestScreen id={closedRequest.id} />);
+
+    expect(await screen.findByText('الطلب ده مش موجود أو مش متاح ليك.')).toBeInTheDocument();
   });
 
   it('answers a request the account may not see as not found, with a way back', async () => {

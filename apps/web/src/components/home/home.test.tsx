@@ -6,6 +6,7 @@ import { appConfig, errors } from '@/test/fixtures';
 import { renderApp } from '@/test/render';
 
 import { router } from '../../../vitest.setup';
+import { BellLink } from './bell';
 import { CityName } from './city-pill';
 import { Hero } from './hero';
 import { HomeContent, HomeSkeleton } from './home-sections';
@@ -15,7 +16,14 @@ const evening = new Date('2026-12-08T16:00:00Z'); // 18:00 in Cairo
 
 describe('the home header', () => {
   it('follows the demo: the name, the greeting, search and "write your request"', () => {
-    renderApp(<Hero locale="ar" now={morning} city={<CityName locale="ar" name="مدينة السادات" />} />);
+    renderApp(
+      <Hero
+        locale="ar"
+        now={morning}
+        city={<CityName locale="ar" name="مدينة السادات" />}
+        bell={<BellLink locale="ar" />}
+      />,
+    );
 
     const header = screen.getByRole('banner');
 
@@ -24,21 +32,38 @@ describe('the home header', () => {
     expect(within(header).getByRole('heading', { level: 1, name: 'عاوز إيه النهارده؟' })).toBeInTheDocument();
     expect(within(header).getByRole('searchbox', { name: 'بحث' })).toHaveAttribute('name', 'q');
     expect(within(header).getByRole('link', { name: /ملقتش اللي بتدور عليه؟.*اكتب طلبك/ })).toBeInTheDocument();
-    expect(within(header).getByRole('link', { name: 'الإشعارات' })).toBeInTheDocument();
+    expect(within(header).getByRole('link', { name: 'الإشعارات' })).toHaveAttribute('href', '/notifications');
     expect(within(header).getByLabelText('المدينة: مدينة السادات')).toBeInTheDocument();
   });
 
   it('greets by the hour in Cairo, not by the server clock', () => {
-    renderApp(<Hero locale="ar" now={evening} city={null} />);
+    renderApp(<Hero locale="ar" now={evening} city={null} bell={null} />);
 
     expect(screen.getByText('مساء الخير')).toBeInTheDocument();
   });
 
   it('is in English when English is chosen, and names the city before the API answers', () => {
-    renderApp(<Hero locale="en" now={morning} city={<CityName locale="en" />} />, 'en');
+    renderApp(<Hero locale="en" now={morning} city={<CityName locale="en" />} bell={null} />, 'en');
 
     expect(screen.getByText('Good morning')).toBeInTheDocument();
     expect(screen.getByLabelText('City: Sadat City')).toBeInTheDocument();
+  });
+});
+
+describe('the home bell', () => {
+  it('says how many are new, and shows "9+" past nine', () => {
+    const { rerender } = renderApp(<BellLink locale="ar" unread={2} />);
+
+    expect(screen.getByRole('link', { name: /^الإشعارات\s*2\s*جديد$/ })).toHaveTextContent('2');
+
+    rerender(<BellLink locale="ar" unread={14} />);
+    expect(screen.getByRole('link', { name: /^الإشعارات\s*9\+\s*جديد$/ })).toHaveTextContent('9+');
+  });
+
+  it('has no count when nothing is new', () => {
+    renderApp(<BellLink locale="en" />, 'en');
+
+    expect(screen.getByRole('link', { name: 'Notifications' })).not.toHaveTextContent(/\d/);
   });
 });
 

@@ -42,6 +42,14 @@ export class ApiError extends Error {
     return this.status === 404;
   }
 
+  /**
+   * The record is not there, or not for this account, any more. A screen shows this answer even
+   * when it still holds an earlier copy (kept for offline), never the copy.
+   */
+  get isGone(): boolean {
+    return this.status === 403 || this.status === 404 || this.status === 410;
+  }
+
   get isValidation(): boolean {
     return this.status === 422;
   }

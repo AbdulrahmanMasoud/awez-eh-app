@@ -174,7 +174,7 @@ The look, words and flows follow `docs/design/demo/index.html`.
   - The stand-in API: notifications read one by one and all, the bell's count, push allowed with the fake token reaching `PUT /me/device-token`, a page offline with its last data, the three pages, `sitemap.xml` and `robots.txt`, the redirects.
   - Against `localhost:8020` with two new accounts: a reply to the first one's request brings it a notification (an urgent request left unanswered takes the API's full wait, too long for the suite); the bell counts it, the screen opens it and marks it read; push allowed with the fake token is accepted by the API. Both accounts are deleted at the end.
   - Screenshots of the notifications screen (new and old), the push card, the settings' device row, the install card, a screen offline with its last data, the privacy page, at 390 px and 1280 px in Arabic, and once in English.
-- [ ] **W8 Release.** Production build in Docker for Dokploy, environment names, security headers (CSP without third-party scripts beyond Google sign-in and Firebase), Sentry (errors only, personal data scrubbed), Lighthouse and budgets measured on the production build, `docs/DEPLOY.md`.
+- [x] **W8 Release.** Production build in Docker for Dokploy, environment names, security headers (CSP without third-party scripts beyond Google sign-in and Firebase), Sentry (errors only, personal data scrubbed), Lighthouse and budgets measured on the production build, `docs/DEPLOY.md`.
 
   **Acceptance (task 008)**
 

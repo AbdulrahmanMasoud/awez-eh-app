@@ -17,4 +17,11 @@ export const queryKeys = {
   requestList: (kind: string, filters: Readonly<Record<string, string | undefined>> = {}) =>
     ['requests', 'list', kind, filters] as const,
   request: (id: string) => ['requests', 'one', id] as const,
+  bookings: () => ['bookings'] as const,
+  bookingList: (kind: string) => ['bookings', 'list', kind] as const,
+  booking: (id: string) => ['bookings', 'one', id] as const,
+  urgent: (id: string) => ['bookings', 'urgent', id] as const,
+  urgentJobs: () => ['me', 'provider', 'urgent'] as const,
+  urgentStats: () => ['me', 'provider', 'urgent-stats'] as const,
+  providerReviews: (providerId: string) => ['reviews', providerId] as const,
 } as const;

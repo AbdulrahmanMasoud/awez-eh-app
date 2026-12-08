@@ -111,3 +111,22 @@ export type RequestBody = BodyOf<'postRequests'>;
 export type ReplyBody = BodyOf<'postRequestsServiceRequestReplies'>;
 export type ReplyChange = BodyOf<'patchRequestsServiceRequestRepliesId'>;
 export type OpenRequestQuery = QueryOf<'getRequestsOpen'>;
+
+// Bookings, the urgent craftsman and reviews (BUILD_PLAN W6). A booking's moves are its
+// `allowed_actions`; an urgent request is a booking with no craftsman until one is chosen.
+export type Booking = DataOf<'getBookingsId'>;
+export type BookingRow = RowOf<'getMeBookings'>;
+export type IncomingBooking = RowOf<'getMeBookingsIncoming'>;
+export type BookingStep = NonNullable<NonNullable<Booking>['timeline']>[number];
+export type VisitBody = BodyOf<'postProvidersProviderIdBookings'>;
+export type RescheduleBody = BodyOf<'postBookingsBookingIdReschedule'>;
+export type MoveBody = BodyOf<'postBookingsBookingIdMove'>;
+export type ReviewBody = BodyOf<'postBookingsBookingIdReview'>;
+export type ReviewReplyBody = BodyOf<'postReviewsReviewIdReply'>;
+export type UrgentRequest = DataOf<'getUrgentBookingId'>;
+export type UrgentOffer = NonNullable<NonNullable<UrgentRequest>['offers']>[number];
+export type UrgentBody = BodyOf<'postUrgent'>;
+export type UrgentJob = RowOf<'getMeProviderUrgent'>;
+export type UrgentJobOffer = BodyOf<'postUrgentBookingIdOffer'>;
+export type UrgentStats = DataOf<'getMeProviderUrgentStats'>;
+export type AvailabilityBody = BodyOf<'putMeProviderAvailability'>;

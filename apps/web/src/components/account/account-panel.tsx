@@ -114,11 +114,6 @@ export function AccountPanel(): ReactNode {
               icon={BellRing}
               label={t('account.menuInbox')}
               badge={formatBadge(account.unread_notifications ?? 0, localeOf(locale))}
-              name={
-                account.unread_notifications
-                  ? t('notifications.bell', { count: account.unread_notifications })
-                  : undefined
-              }
             />
             <MenuLink href="/me/profile" icon={UserRoundPen} label={t('account.menuProfile')} />
             <MenuLink href="/me/listings" icon={LayoutList} label={t('account.menuListings')} />
@@ -176,30 +171,26 @@ function MenuLink({
   label,
   external = false,
   badge = null,
-  name,
 }: {
   href: string;
   icon: LucideIcon;
   label: string;
   external?: boolean;
-  /** A count beside the label (shown, not read: `name` says it). */
+  /** A count beside the label ("3 new" to a screen reader). */
   badge?: string | null;
-  /** The link's name when the label alone does not say everything. */
-  name?: string | undefined;
 }): ReactNode {
+  const { t } = useI18n();
   const className = 'flex min-h-13 items-center gap-3 px-4 font-medium';
   const content = (
     <>
       <span className="flex size-9 items-center justify-center rounded-full bg-green-light text-green">
         <Icon aria-hidden="true" className="size-5" />
       </span>
-      <span className="flex-1">{label}</span>
+      <span className="flex-1">{label}</span>{' '}
       {badge === null ? null : (
-        <span
-          aria-hidden="true"
-          className="flex h-6 min-w-6 items-center justify-center rounded-full bg-green px-1.5 text-xs font-bold text-white"
-        >
+        <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-green px-1.5 text-xs font-bold text-white">
           {badge}
+          <span className="sr-only"> {t('notifications.unread')}</span>
         </span>
       )}
       {/* Points onward: left in Arabic, right in English (turned on a span, not on the SVG). */}
@@ -214,7 +205,7 @@ function MenuLink({
       {content}
     </a>
   ) : (
-    <Link href={href} aria-label={name} className={className}>
+    <Link href={href} className={className}>
       {content}
     </Link>
   );

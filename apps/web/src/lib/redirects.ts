@@ -8,10 +8,12 @@
 
 const uuid = '[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}';
 /**
- * A district's slug in the backend's index pages (`residential-1`). It has a letter a UUID never
- * has (g to z), which keeps it apart from a place's id under `/places/`.
+ * A district's slug in the backend's index pages (`residential-1`, `industrial-zone`): words
+ * joined by a hyphen, with a letter a UUID never has (g to z), which keeps it apart from a
+ * place's id under `/places/`, and a hyphen, which keeps any other word (`/places/nope`) a
+ * "not found".
  */
-const slug = '[a-z0-9-]*[g-z][a-z0-9-]*';
+const slug = '(?:[a-z0-9]*[g-z][a-z0-9]*-[a-z0-9-]*|[a-z0-9-]*-[a-z0-9]*[g-z][a-z0-9-]*)';
 
 export interface Rule {
   /** In Next.js's path syntax: `:name` or `:name(regex)`. */

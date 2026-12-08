@@ -1092,14 +1092,6 @@ export const en = {
     emptyBody:
       'You will find here the replies to your requests, every step of your bookings and the reviews of your work.',
     more: 'Older notifications',
-    bell: {
-      zero: 'Notifications',
-      one: 'Notifications, one new',
-      two: 'Notifications, {count} new',
-      few: 'Notifications, {count} new',
-      many: 'Notifications, {count} new',
-      other: 'Notifications, {count} new',
-    },
   },
   push: {
     cardTitle: 'Want us to tell you?',

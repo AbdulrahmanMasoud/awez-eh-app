@@ -30,7 +30,7 @@ export function UrgentScreen({ id }: { id: string }): ReactNode {
     return <FormSkeleton />;
   }
 
-  if (urgent.isError && urgent.data === undefined) {
+  if (urgent.isError && (urgent.data === undefined || urgent.error.isGone)) {
     if (urgent.error.isNotFound || urgent.error.isForbidden) {
       return (
         <section className="flex flex-col items-center gap-3 rounded-xl bg-card p-6 text-center">

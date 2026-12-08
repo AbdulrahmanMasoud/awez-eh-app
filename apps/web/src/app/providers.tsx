@@ -5,7 +5,7 @@ import { I18nProvider } from '@awez/i18n/react';
 import type { ReactNode } from 'react';
 
 import type { PushConfig } from '@/config';
-import { PushConfigProvider } from '@/lib/push/use-push';
+import { PushConfigProvider } from '@/lib/push/config';
 
 /**
  * What every page needs on the client: its language and that language's texts, handed over by

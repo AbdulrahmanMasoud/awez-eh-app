@@ -3,7 +3,7 @@ import { CalendarDays } from 'lucide-react';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
-import { screenMetadata } from '@/components/publish/signed-in-screen';
+import { screenMetadata } from '@/server/screen-metadata';
 import { BookingsScreen } from '@/components/signed-in-screens';
 import { LinkButton } from '@/components/ui/button';
 import { bookingTabOf, bookingsPath } from '@/lib/bookings/tabs';

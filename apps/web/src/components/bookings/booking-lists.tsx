@@ -52,7 +52,7 @@ export function BookingList({ kind }: { kind: BookingListKind }): ReactNode {
     return <ListSkeleton />;
   }
 
-  if (list.isError && list.data === undefined) {
+  if (list.isError && (list.data === undefined || list.error.isGone)) {
     return <ErrorState failure={failureOf(list.error)} onRetry={() => void list.refetch()} />;
   }
 

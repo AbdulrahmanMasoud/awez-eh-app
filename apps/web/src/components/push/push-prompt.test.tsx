@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import type { PushConfig } from '@/config';
 import { laterFor, rememberPush } from '@/lib/push/push';
-import { PushConfigProvider } from '@/lib/push/use-push';
+import { PushConfigProvider } from '@/lib/push/config';
 import { account } from '@/test/fixtures';
 import { renderScreen } from '@/test/render';
 import { browser } from '@/test/server';

@@ -4,7 +4,8 @@ import type { ReactNode } from 'react';
 
 import { ErrorState } from '@/components/error-state';
 import { ClaimForm } from '@/components/publish/claim-form';
-import { SignedInScreen, screenMetadata } from '@/components/publish/signed-in-screen';
+import { SignedInScreen } from '@/components/publish/signed-in-screen';
+import { screenMetadata } from '@/server/screen-metadata';
 import { StatusNote } from '@/components/ui/notice';
 import { loadPlace } from '@/server/browse';
 import { currentLocale } from '@/server/locale';

@@ -44,7 +44,7 @@ describe('the account panel', () => {
     browser.signedIn = true;
     renderScreen(<AccountPanel />);
 
-    const inbox = await screen.findByRole('link', { name: 'الإشعارات، اتنين جداد' });
+    const inbox = await screen.findByRole('link', { name: /^الإشعارات\s*2\s*جديد$/ });
 
     expect(inbox).toHaveAttribute('href', '/notifications');
     expect(inbox).toHaveTextContent('2');

@@ -1,9 +1,13 @@
 'use client';
 
+import dynamic from 'next/dynamic';
 import type { ReactNode } from 'react';
 
-import { ErrorState } from '@/components/error-state';
 import { useOnline } from '@/lib/use-online';
+
+// This file is in every page's first load; the error state itself is fetched only when a screen
+// fails (the service worker keeps it for offline use), so public pages stay within their budget.
+const ErrorState = dynamic(async () => (await import('@/components/error-state')).ErrorState);
 
 /**
  * A screen that failed to draw: the error state with "try again" (Next.js's `retry` asks the

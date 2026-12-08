@@ -1,24 +1,13 @@
 'use client';
 
 import { useSaveDeviceToken } from '@awez/api/react';
-import { createContext, type ReactNode, useCallback, useContext, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
-import type { PushConfig } from '@/config';
 import { useSession } from '@/lib/session';
 import { useBrowserValue } from '@/lib/use-browser-value';
 
+import { usePushConfig } from './config';
 import { type PushPermission, needsSaving, pushPermission, pushToken, rememberPush, savedPush } from './push';
-
-const PushConfigContext = createContext<PushConfig>({ mode: 'off' });
-
-/** The push settings, read on the server where the image runs and handed down by the layout. */
-export function PushConfigProvider({ config, children }: { config: PushConfig; children: ReactNode }): ReactNode {
-  return <PushConfigContext.Provider value={config}>{children}</PushConfigContext.Provider>;
-}
-
-export function usePushConfig(): PushConfig {
-  return useContext(PushConfigContext);
-}
 
 export type EnableResult = 'done' | 'refused' | 'unsupported' | 'failed';
 

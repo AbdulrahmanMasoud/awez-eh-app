@@ -142,6 +142,18 @@ describe('createApiClient', () => {
       expect(error[flag]).toBe(true);
     }
   });
+
+  it('calls a missing, forbidden or removed record gone, and nothing else', async () => {
+    for (const status of [403, 404, 410]) {
+      expect((await ApiError.fromResponse(json({ message: 'x', code: 'c' }, status))).isGone).toBe(true);
+    }
+
+    for (const status of [401, 422, 500]) {
+      expect((await ApiError.fromResponse(json({ message: 'x', code: 'c' }, status))).isGone).toBe(false);
+    }
+
+    expect(ApiError.network().isGone).toBe(false);
+  });
 });
 
 describe('dataOf', () => {

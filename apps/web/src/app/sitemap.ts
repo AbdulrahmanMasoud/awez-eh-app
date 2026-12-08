@@ -5,15 +5,20 @@ import { serverConfig } from '@/config';
 import { type Area, areas } from '@/lib/browse/areas';
 import { listingPathsOf } from '@/lib/sitemap';
 
-/** Search engines read it often; the listings in it change by the hour, not the second. */
-export const revalidate = 3600;
+/**
+ * Drawn when asked, not at build time (the build has no API to read the listings from); the
+ * backend's sitemap it reads is kept for an hour, as the listings change by the hour.
+ */
+export const dynamic = 'force-dynamic';
+
+const keptFor = 3600;
 
 const pages = ['/', '/categories', '/about', '/privacy', '/terms'];
 
 /** The backend's own sitemap: the published listings, the query it keeps for what guests read. */
 async function listings(apiUrl: string): Promise<ReturnType<typeof listingPathsOf>> {
   try {
-    const answer = await fetch(`${apiUrl}/sitemap.xml`, { next: { revalidate } });
+    const answer = await fetch(`${apiUrl}/sitemap.xml`, { next: { revalidate: keptFor } });
 
     return answer.ok ? listingPathsOf(await answer.text()) : [];
   } catch {

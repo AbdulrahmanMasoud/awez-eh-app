@@ -15,7 +15,7 @@ test.afterAll(() => resetApi());
 const shots =
   process.env.AWEZ_SHOTS === '1' ? path.resolve(import.meta.dirname, '../../../docs/reports/img/007') : null;
 
-async function shot(page: Page, name: string): Promise<void> {
+async function shot(page: Page, name: string, fullPage = true): Promise<void> {
   if (shots === null) {
     return;
   }
@@ -23,8 +23,33 @@ async function shot(page: Page, name: string): Promise<void> {
   mkdirSync(shots, { recursive: true });
   await page.screenshot({
     path: path.join(shots, `${name}-mock-${page.viewportSize()?.width ?? 0}.png`),
-    fullPage: true,
+    fullPage,
   });
+}
+
+/**
+ * The browser's notification permission, answered as told: headless Chromium reports it blocked
+ * whatever the context grants, so the question is a stand-in here (the token is the fake one,
+ * `AWEZ_PUSH_FAKE`).
+ */
+async function browserWillAllow(page: Page, answer: 'granted' | 'denied' = 'granted'): Promise<void> {
+  await page.addInitScript((given) => {
+    let permission: NotificationPermission = 'default';
+
+    Object.defineProperty(window, 'Notification', {
+      configurable: true,
+      value: {
+        get permission() {
+          return permission;
+        },
+        requestPermission: () => {
+          permission = given;
+
+          return Promise.resolve(given);
+        },
+      },
+    });
+  }, answer);
 }
 
 async function resident(page: Page): Promise<void> {
@@ -44,14 +69,18 @@ test('the notifications: the count on the bells, new and earlier, opening one, m
   await page.goto('/');
 
   // Two unread, said on the bell and shown on it.
-  const bell = page.getByRole('link', { name: 'الإشعارات، اتنين جداد' });
+  const bell = page.getByRole('link', { name: /^الإشعارات\s*2\s*جديد$/ });
 
-  await expect(bell).toHaveText('2');
+  await expect(bell).toContainText('2');
   await bell.click();
 
   await expect(page.getByRole('heading', { level: 1, name: 'الإشعارات' })).toBeVisible();
-  await expect(page.getByRole('region', { name: 'جديدة' }).getByText(offerArrived.title)).toBeVisible();
-  await expect(page.getByRole('region', { name: 'قبل كده' }).getByText(reviewReceived.title)).toBeVisible();
+  await expect(
+    page.getByRole('region', { name: 'جديدة' }).getByText(offerArrived.title, { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('region', { name: 'قبل كده' }).getByText(reviewReceived.title, { exact: true }),
+  ).toBeVisible();
   await expectAccessible(page);
   await shot(page, 'notifications');
 
@@ -60,19 +89,19 @@ test('the notifications: the count on the bells, new and earlier, opening one, m
   await expect(page).toHaveURL(`/bookings/${myVisit.id}`);
 
   await page.goto('/me');
-  await expect(page.getByRole('link', { name: 'الإشعارات، واحد جديد' })).toBeVisible();
+  await expect(page.getByRole('link', { name: /^الإشعارات\s*1\s*جديد$/ })).toBeVisible();
 
   await page.goto('/notifications');
   await page.getByRole('button', { name: 'علّم الكل كمقروء' }).click();
   await expect(page.getByRole('region', { name: 'جديدة' })).toHaveCount(0);
 
   await page.goto('/');
-  await expect(page.getByRole('link', { name: 'الإشعارات', exact: true })).toHaveText('');
+  await expect(page.getByRole('link', { name: 'الإشعارات', exact: true })).not.toContainText(/\d/);
 });
 
 test('push: turned on for this device from the settings, the token handed to the API', async ({ page }) => {
   await resident(page);
-  await page.context().grantPermissions(['notifications']);
+  await browserWillAllow(page);
   await page.goto('/me/settings/notifications');
 
   await expect(page.getByText('الإشعارات مش شغالة على الجهاز ده.')).toBeVisible();
@@ -84,6 +113,7 @@ test('push: turned on for this device from the settings, the token handed to the
 
 test('push: "not now" puts the card away', async ({ page }) => {
   await resident(page);
+  await browserWillAllow(page);
   await page.goto('/notifications');
 
   const card = page.getByRole('region', { name: 'تحب نبلغك؟' });
@@ -109,10 +139,36 @@ test('nothing yet, and the API’s error', async ({ page }) => {
     '/me/settings/notifications',
   );
   await expectAccessible(page);
+  await shot(page, 'empty');
 
   await apiControl({ notifications: { listFails: true } });
   await page.reload();
   await expect(page.getByRole('button', { name: /حاول تاني|جرّب تاني/ })).toBeVisible({ timeout: 15000 });
+  await shot(page, 'error');
+});
+
+test('on an iPhone, the account screen says how to install the app', async ({ browser }) => {
+  const context = await browser.newContext({
+    userAgent:
+      'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile Safari/604.1',
+    viewport: { width: 390, height: 844 },
+    baseURL: 'http://localhost:3021',
+  });
+  const page = await context.newPage();
+
+  await resident(page);
+  await page.goto('/me');
+
+  await expect(page.getByRole('heading', { name: 'ثبّت التطبيق' })).toBeVisible();
+  await expect(page.getByText(/إضافة إلى الشاشة الرئيسية/)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'ثبّت' })).toHaveCount(0);
+  await expectAccessible(page);
+  // The screen as seen, scrolled to the card: a full-page capture paints the fixed tab bar over it.
+  await page.evaluate(() => {
+    document.getElementById('install-title')?.scrollIntoView({ block: 'center' });
+  });
+  await shot(page, 'install-card', false);
+  await context.close();
 });
 
 test('in English, left to right', async ({ page }) => {
@@ -147,4 +203,8 @@ test('the sitemap and robots name the public pages, and old addresses move to th
   await page.goto('/terms');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
   await expectAccessible(page);
+  await page.goto('/privacy');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expectAccessible(page);
+  await shot(page, 'privacy');
 });

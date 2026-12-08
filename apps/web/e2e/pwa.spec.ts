@@ -1,4 +1,11 @@
+import { mkdirSync } from 'node:fs';
+import path from 'node:path';
+
 import { expect, test } from '@playwright/test';
+
+import { myVisit } from '../src/test/booking-fixtures';
+import { phone } from '../src/test/fixtures';
+import { apiControl, resetApi, signIn } from './support';
 
 test('the manifest carries the Arabic name, the brand colours and the icons', async ({ page, request }) => {
   await page.goto('/');
@@ -58,4 +65,39 @@ test('offline: a visited page still opens, an unvisited one gets the offline pag
   await expect(page.getByRole('heading', { level: 1, name: 'عاوز إيه النهارده؟' })).toBeVisible();
 
   await context.setOffline(false);
+});
+
+test('offline: a signed-in list shows its last data with the offline note', async ({ page, context }) => {
+  await resetApi();
+  await signIn(context);
+  await apiControl({ account: { needs_phone: false, phone: phone.confirmed } });
+
+  await page.goto('/bookings');
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready;
+  });
+  await page.waitForFunction(() => navigator.serviceWorker.controller !== null);
+  // The worker keeps the page; the screen keeps its data (saved a second after it changes).
+  await page.reload();
+  await expect(page.getByText(myVisit.subject.title).first()).toBeVisible();
+  await expect.poll(() => page.evaluate(() => window.localStorage.getItem('awez.cache') !== null)).toBe(true);
+  await page.waitForLoadState('networkidle');
+
+  await context.setOffline(true);
+  await expect(async () => {
+    await page.reload();
+    await expect(page.getByText(myVisit.subject.title).first()).toBeVisible({ timeout: 3000 });
+  }).toPass({ timeout: 20_000 });
+  await expect(page.getByText('مفيش اتصال بالإنترنت').first()).toBeVisible();
+
+  if (process.env.AWEZ_SHOTS === '1') {
+    // The report's screenshot of a kept list offline (task 007).
+    const shots = path.resolve(import.meta.dirname, '../../../docs/reports/img/007');
+
+    mkdirSync(shots, { recursive: true });
+    await page.screenshot({ path: path.join(shots, `offline-list-mock-${page.viewportSize()?.width ?? 0}.png`) });
+  }
+
+  await context.setOffline(false);
+  await resetApi();
 });

@@ -3,7 +3,7 @@ import { Siren } from 'lucide-react';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
-import { screenMetadata } from '@/components/publish/signed-in-screen';
+import { screenMetadata } from '@/server/screen-metadata';
 import { NewUrgentScreen } from '@/components/signed-in-screens';
 import { LinkButton } from '@/components/ui/button';
 import { PageHeader } from '@/components/ui/page-header';

@@ -45,7 +45,7 @@ export function RequestScreen({ id }: { id: string }): ReactNode {
     return <FormSkeleton />;
   }
 
-  if (request.isError && request.data === undefined) {
+  if (request.isError && (request.data === undefined || request.error.isGone)) {
     if (request.error.isNotFound) {
       return (
         <section className="flex flex-col items-center gap-3 rounded-xl bg-card p-6 text-center">

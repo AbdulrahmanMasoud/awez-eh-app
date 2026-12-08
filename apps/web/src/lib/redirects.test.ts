@@ -47,6 +47,9 @@ describe('the paths of the API and the backend’s pages, on this site', () => {
   it('does not take an id for a district, or a word for an id', () => {
     expect(sitePathOf('/p/not-an-id')).toBe('/p/not-an-id');
     expect(sitePathOf(`/used-items/${id}`)).toBe(`/used/${id}`);
+    // A word that is no district stays a "not found" of the site's own page.
+    expect(sitePathOf('/places/nope')).toBe('/places/nope');
+    expect(sitePathOf('/places/12-34')).toBe('/places/12-34');
   });
 
   it('gives Next.js permanent redirects', () => {

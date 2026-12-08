@@ -31,7 +31,7 @@ export function SignedIn({ children }: { children: ReactNode }): ReactNode {
   }, [signedOut, pathname, router]);
 
   // Offline, the session kept from last time lets the screen show its last data.
-  if (session.isError && session.data === undefined) {
+  if (session.isError && (session.data === undefined || session.error.isGone)) {
     return <ErrorState failure={failureOf(session.error)} onRetry={() => void session.refetch()} />;
   }
 

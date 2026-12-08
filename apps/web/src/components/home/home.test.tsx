@@ -54,16 +54,16 @@ describe('the home bell', () => {
   it('says how many are new, and shows "9+" past nine', () => {
     const { rerender } = renderApp(<BellLink locale="ar" unread={2} />);
 
-    expect(screen.getByRole('link', { name: 'الإشعارات، اتنين جداد' })).toHaveTextContent('2');
+    expect(screen.getByRole('link', { name: /^الإشعارات\s*2\s*جديد$/ })).toHaveTextContent('2');
 
     rerender(<BellLink locale="ar" unread={14} />);
-    expect(screen.getByRole('link', { name: 'الإشعارات، 14 جديد' })).toHaveTextContent('9+');
+    expect(screen.getByRole('link', { name: /^الإشعارات\s*9\+\s*جديد$/ })).toHaveTextContent('9+');
   });
 
   it('has no count when nothing is new', () => {
     renderApp(<BellLink locale="en" />, 'en');
 
-    expect(screen.getByRole('link', { name: 'Notifications' })).toHaveTextContent('');
+    expect(screen.getByRole('link', { name: 'Notifications' })).not.toHaveTextContent(/\d/);
   });
 });
 

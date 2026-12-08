@@ -46,7 +46,7 @@ export function BookingScreen({ id }: { id: string }): ReactNode {
     return <FormSkeleton />;
   }
 
-  if (booking.isError && booking.data === undefined) {
+  if (booking.isError && (booking.data === undefined || booking.error.isGone)) {
     if (booking.error.isNotFound || booking.error.isForbidden) {
       return (
         <section className="flex flex-col items-center gap-3 rounded-xl bg-card p-6 text-center">

@@ -53,7 +53,7 @@ function ReviewList({ providerId }: { providerId: string }): ReactNode {
     return <FormSkeleton />;
   }
 
-  if (list.isError && list.data === undefined) {
+  if (list.isError && (list.data === undefined || list.error.isGone)) {
     return <ErrorState failure={failureOf(list.error)} onRetry={() => void list.refetch()} />;
   }
 

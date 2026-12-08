@@ -18,16 +18,14 @@ export function BellLink({ locale, unread = 0 }: { locale: Locale; unread?: numb
   return (
     <Link
       href="/notifications"
-      aria-label={t('notifications.bell', { count: unread })}
       className="relative flex size-11 items-center justify-center rounded-full bg-white/15 focus-visible:outline-white"
     >
       <Bell aria-hidden="true" className="size-5.5" />
+      <span className="sr-only">{t('notifications.title')}</span>{' '}
       {badge === null ? null : (
-        <span
-          aria-hidden="true"
-          className="absolute -end-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-yellow px-1 text-xs font-bold text-ink"
-        >
+        <span className="absolute -end-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-yellow px-1 text-xs font-bold text-ink">
           {badge}
+          <span className="sr-only"> {t('notifications.unread')}</span>
         </span>
       )}
     </Link>

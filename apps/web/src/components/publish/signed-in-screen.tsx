@@ -1,5 +1,4 @@
 import { type MessageKey, createTranslator } from '@awez/i18n';
-import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
 import { ApiProvider } from '@/components/api-provider';
@@ -7,11 +6,6 @@ import { SignedIn } from '@/components/signed-in';
 import { PageHeader } from '@/components/ui/page-header';
 import { requireSession } from '@/server/guard';
 import { currentLocale } from '@/server/locale';
-
-/** A signed-in screen's title, kept out of search engines. */
-export async function screenMetadata(titleKey: MessageKey): Promise<Metadata> {
-  return { title: createTranslator(await currentLocale())(titleKey), robots: { index: false } };
-}
 
 /**
  * The frame of a publishing screen: the visitor must be signed in (sent to sign in and back

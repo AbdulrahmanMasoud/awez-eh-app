@@ -176,7 +176,7 @@ function Jobs({ live }: { live: boolean }): ReactNode {
     return <Skeleton className="h-40" />;
   }
 
-  if (jobs.isError && jobs.data === undefined) {
+  if (jobs.isError && (jobs.data === undefined || jobs.error.isGone)) {
     return <ErrorState failure={failureOf(jobs.error)} onRetry={() => void jobs.refetch()} />;
   }
 

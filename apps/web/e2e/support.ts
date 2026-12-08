@@ -57,6 +57,9 @@ export async function signIn(context: BrowserContext): Promise<void> {
 
 /** No serious or critical accessibility violation on the page as it stands (CLAUDE.md budgets). */
 export async function expectAccessible(page: Page): Promise<void> {
+  // After a client-side move the new title can come a moment after the content: wait for it.
+  await expect(page).toHaveTitle(/\S/);
+
   const { violations } = await new AxeBuilder({ page })
     .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
     .analyze();

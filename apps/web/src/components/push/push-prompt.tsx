@@ -8,7 +8,8 @@ import { type ReactNode, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { ErrorNote, StatusNote } from '@/components/ui/notice';
 import { promptPutOff, putOffPrompt } from '@/lib/push/push';
-import { type EnableResult, usePush, usePushConfig } from '@/lib/push/use-push';
+import { usePushConfig } from '@/lib/push/config';
+import { type EnableResult, usePush } from '@/lib/push/use-push';
 import { useBrowserValue } from '@/lib/use-browser-value';
 
 const answers = {

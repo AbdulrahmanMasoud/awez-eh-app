@@ -73,7 +73,9 @@ function watch(page: Page, problems: string[]): void {
   page.on('console', (message) => {
     if (
       message.type() === 'error' &&
-      !/_next\/hmr|401 \(Unauthorized\)|422 \(Unprocessable|404 \(Not Found|409 \(Conflict|429 \(Too Many Requests/.test(message.text())
+      !/_next\/hmr|401 \(Unauthorized\)|422 \(Unprocessable|404 \(Not Found|409 \(Conflict|429 \(Too Many Requests/.test(
+        message.text(),
+      )
     ) {
       problems.push(message.text());
     }

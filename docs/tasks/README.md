@@ -12,8 +12,8 @@ The owner and Claude (on claude.ai) plan the work here. Claude Code carries it o
 | 001 | W1 Foundation (BUILD_PLAN W1, [run](RUN-001-008.md)) | done | #1  |
 | 002 | W2 Sign-in and account (BUILD_PLAN W2, [run](RUN-001-008.md)) | done | #2  |
 | 003 | W3 Browse and search (BUILD_PLAN W3, [run](RUN-001-008.md)) | done | #3  |
-| 004 | W4 Publishing (BUILD_PLAN W4, [run](RUN-001-008.md)) | review | #4  |
-| 005 | W5 Requests (BUILD_PLAN W5, [run](RUN-001-008.md)) | ready |     |
+| 004 | W4 Publishing (BUILD_PLAN W4, [run](RUN-001-008.md)) | done | #4  |
+| 005 | W5 Requests (BUILD_PLAN W5, [run](RUN-001-008.md)) | review | #5  |
 | 006 | W6 Bookings, urgent and reviews (BUILD_PLAN W6, [run](RUN-001-008.md)) | ready |     |
 | 007 | W7 Notifications and PWA polish (BUILD_PLAN W7, [run](RUN-001-008.md)) | ready |     |
 | 008 | W8 Release (BUILD_PLAN W8, [run](RUN-001-008.md)) | ready |     |

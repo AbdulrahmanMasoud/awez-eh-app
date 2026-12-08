@@ -39,7 +39,7 @@ test('an empty list says why and offers two ways on', async ({ page }) => {
 
   await expect(page.getByRole('heading', { name: 'مفيش نتايج بالمواصفات دي' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'امسح الفلاتر' }).last()).toHaveAttribute('href', '/real-estate');
-  await expect(page.getByRole('link', { name: 'اكتب طلبك' })).toHaveAttribute('href', '/requests');
+  await expect(page.getByRole('link', { name: 'اكتب طلبك' })).toHaveAttribute('href', '/requests/new');
 });
 
 test("a list the API cannot give shows the API's message and a retry", async ({ page }) => {

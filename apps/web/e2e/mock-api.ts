@@ -60,6 +60,7 @@ createServer(async (incoming, outgoing) => {
       world?: Partial<Omit<World, 'browse'>>;
       browse?: { favoritesFull?: boolean; listsFail?: boolean };
       publish?: { uploadsFail?: boolean; listsFail?: boolean };
+      requests?: { listsFail?: boolean; limit?: 'too_many_open_requests' | 'too_many_new_requests' | null };
       account?: Partial<World['account']>;
       whatsappArrived?: boolean;
     };
@@ -77,6 +78,7 @@ createServer(async (incoming, outgoing) => {
     Object.assign(world.account, control.account ?? {});
     Object.assign(world.browse, control.browse ?? {});
     Object.assign(world.publish, control.publish ?? {});
+    Object.assign(world.requests, control.requests ?? {});
 
     if (control.whatsappArrived) {
       confirmPhone(world);

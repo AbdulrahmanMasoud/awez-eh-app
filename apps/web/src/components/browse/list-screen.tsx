@@ -294,7 +294,7 @@ async function Results({ area, state, setup, locale, signedIn, path }: ListScree
               {t('browse.clear')}
             </LinkButton>
           ) : null}
-          <LinkButton href="/requests">{t('browse.writeRequest')}</LinkButton>
+          <LinkButton href="/requests/new">{t('browse.writeRequest')}</LinkButton>
         </div>
       </section>
     );

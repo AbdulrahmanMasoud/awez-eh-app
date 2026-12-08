@@ -95,3 +95,19 @@ export type PlaceItemBody = BodyOf<'postPlacesPlaceIdItems'>;
 export type PlaceItemChange = BodyOf<'patchPlacesPlaceIdItemsPlaceItem'>;
 export type PlaceOfferBody = BodyOf<'postPlacesPlaceIdOffers'>;
 export type OpeningHours = BodyOf<'putPlacesPlaceHours'>;
+
+// Requests (BUILD_PLAN W5). A request is not reviewed before it shows; its owner sees every reply,
+// a replier only their own (`my_reply`).
+export type MyRequest = RowOf<'getMeRequests'>;
+export type RepliedRequest = RowOf<'getMeRequestReplies'>;
+export type MatchedRequest = RowOf<'getRequestsForMe'>;
+export type OpenRequest = RowOf<'getRequestsOpen'>;
+/** A request's page: the owner's fields (`replies`, the counts, `allowed_actions`) or a reader's (`my_reply`). */
+export type ServiceRequest = DataOf<'getRequestsServiceRequestId'>;
+/** A reply: the owner reads every one; its author reads `my_reply`, which adds `hidden`. */
+export type RequestReply = NonNullable<NonNullable<ServiceRequest>['my_reply']>;
+export type RequestArea = BodyOf<'postRequests'>['area'];
+export type RequestBody = BodyOf<'postRequests'>;
+export type ReplyBody = BodyOf<'postRequestsServiceRequestReplies'>;
+export type ReplyChange = BodyOf<'patchRequestsServiceRequestRepliesId'>;
+export type OpenRequestQuery = QueryOf<'getRequestsOpen'>;

@@ -58,7 +58,7 @@ export function Hero({ locale, now, city }: { locale: Locale; now: Date; city: R
       </form>
 
       <Link
-        href="/requests"
+        href="/requests/new"
         className={`flex items-center justify-between gap-3 rounded-md border border-dashed border-white/45 bg-white/10 px-3.5 py-3 ${onGreen}`}
       >
         <span>

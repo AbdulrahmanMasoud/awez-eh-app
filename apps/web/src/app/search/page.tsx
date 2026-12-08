@@ -142,7 +142,7 @@ async function Results({ term }: { term: string }): Promise<ReactNode> {
         <h2 className="text-lg font-bold">{t('search.noResults', { term })}</h2>
         {found.hint ? <p className="text-muted">{found.hint}</p> : null}
         <p className="text-muted">{t('search.noResultsBody')}</p>
-        <LinkButton href="/requests">{t('browse.writeRequest')}</LinkButton>
+        <LinkButton href="/requests/new">{t('browse.writeRequest')}</LinkButton>
       </section>
     );
   }

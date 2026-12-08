@@ -33,9 +33,11 @@ export type PublishMessageKey =
   | 'form.proofRequired'
   | 'form.tooManyPhotos'
   | 'form.idSidesRequired'
-  | 'form.phoneInvalid';
+  | 'form.phoneInvalid'
+  | 'form.requestLength'
+  | 'form.replyLength';
 
-const message = (key: PublishMessageKey): { message: PublishMessageKey } => ({ message: key });
+export const message = (key: PublishMessageKey): { message: PublishMessageKey } => ({ message: key });
 
 /** The pin a map gives. */
 export interface Pin {
@@ -43,11 +45,11 @@ export interface Pin {
   readonly lng: number;
 }
 
-const pin = z.object({ lat: z.number(), lng: z.number() });
+export const pin = z.object({ lat: z.number(), lng: z.number() });
 
 const required = (key: PublishMessageKey) => z.string().trim().min(1, message(key));
 
-const text = (min: number, max: number, key: PublishMessageKey) =>
+export const text = (min: number, max: number, key: PublishMessageKey) =>
   z.string().trim().min(min, message(key)).max(max, message(key));
 
 const optionalText = (max: number) =>
@@ -78,7 +80,7 @@ function isPounds(value: string): boolean {
 
 const pounds = z.string().transform(cleanPounds).refine(isPounds, message('form.priceInvalid'));
 
-const optionalPounds = z
+export const optionalPounds = z
   .string()
   .transform(cleanPounds)
   .refine((value) => value === '' || isPounds(value), message('form.priceInvalid'));
@@ -102,11 +104,11 @@ type Defined<Body> = { [Key in keyof Body as undefined extends Body[Key] ? never
   [Key in keyof Body as undefined extends Body[Key] ? Key : never]?: Exclude<Body[Key], undefined>;
 };
 
-function defined<Body extends Record<string, unknown>>(body: Body): Defined<Body> {
+export function defined<Body extends Record<string, unknown>>(body: Body): Defined<Body> {
   return Object.fromEntries(Object.entries(body).filter(([, value]) => value !== undefined)) as Defined<Body>;
 }
 
-function located(location: Pin | null): { lat?: number; lng?: number } {
+export function located(location: Pin | null): { lat?: number; lng?: number } {
   return location === null ? {} : { lat: location.lat, lng: location.lng };
 }
 

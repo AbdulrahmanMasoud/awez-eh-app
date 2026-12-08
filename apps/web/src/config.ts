@@ -38,6 +38,46 @@ export interface ServerConfig {
   readonly googleClientId: string;
   /** The site's own public origin, for canonical addresses and Open Graph links. */
   readonly siteUrl: string;
+  /** Web push: what the browser needs to ask Firebase for a token. Public by nature. */
+  readonly push: PushConfig;
+}
+
+/** The Firebase web app's public settings (Firebase console, project settings, "Web app"). */
+export interface FirebaseWebConfig {
+  readonly apiKey: string;
+  readonly projectId: string;
+  readonly appId: string;
+  readonly senderId: string;
+  /** Cloud Messaging, "Web Push certificates": the key pair's public key. */
+  readonly vapidKey: string;
+}
+
+/**
+ * `firebase` when every Firebase value is set; otherwise `fake` when `AWEZ_PUSH_FAKE=true` (a
+ * made-up token, for local work and the end-to-end suite, which runs a production build: a fake
+ * token only makes the API's sends to this device fail, so it is allowed there, and the release
+ * checklist leaves it unset); otherwise `off`, and no screen offers push.
+ */
+export type PushConfig =
+  | { readonly mode: 'off' }
+  | { readonly mode: 'fake' }
+  | { readonly mode: 'firebase'; readonly firebase: FirebaseWebConfig };
+
+function pushConfigOf(env: Readonly<Record<string, string | undefined>>): PushConfig {
+  const value = (name: string) => (env[name] ?? '').trim();
+  const firebase = {
+    apiKey: value('AWEZ_FIREBASE_API_KEY'),
+    projectId: value('AWEZ_FIREBASE_PROJECT_ID'),
+    appId: value('AWEZ_FIREBASE_APP_ID'),
+    senderId: value('AWEZ_FIREBASE_SENDER_ID'),
+    vapidKey: value('AWEZ_FIREBASE_VAPID_KEY'),
+  };
+
+  if (Object.values(firebase).every((part) => part !== '')) {
+    return { mode: 'firebase', firebase };
+  }
+
+  return env.AWEZ_PUSH_FAKE === 'true' ? { mode: 'fake' } : { mode: 'off' };
 }
 
 /** Read at each call on the server: the image is built once and configured where it runs. */
@@ -47,5 +87,6 @@ export function serverConfig(env: Readonly<Record<string, string | undefined>> =
     fakeSignIn: env.NODE_ENV !== 'production' && env.AWEZ_FAKE_SIGN_IN === 'true',
     googleClientId: (env.AWEZ_GOOGLE_CLIENT_ID ?? '').trim(),
     siteUrl: (env.AWEZ_SITE_URL ?? 'http://localhost:3020').replace(/\/+$/, ''),
+    push: pushConfigOf(env),
   };
 }

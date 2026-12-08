@@ -10,6 +10,7 @@ import { createServer } from 'node:http';
 import { getResponse, http, HttpResponse, type HttpHandler } from 'msw';
 
 import { publishedProvider } from '../src/test/booking-fixtures.ts';
+import { brokeredProperty } from '../src/test/browse-fixtures.ts';
 import { errors, pixel } from '../src/test/fixtures.ts';
 import { type World, apiHandlers, confirmPhone, hasKnownToken, newWorld } from '../src/test/handlers.ts';
 
@@ -42,7 +43,17 @@ const media = http.get('*/media/:name', () =>
   HttpResponse.arrayBuffer(png, { headers: { 'Content-Type': 'image/png' } }),
 );
 
-const handlers = [...overrides, media, ...apiHandlers('/api/v1', hasKnownToken, () => world)];
+// The backend's sitemap (at its root, not under /api/v1): one published property.
+const sitemap = http.get(
+  '*/sitemap.xml',
+  () =>
+    new HttpResponse(
+      `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>http://localhost:${port}/p/${brokeredProperty.id}</loc><lastmod>2026-12-01T10:00:00Z</lastmod></url></urlset>`,
+      { headers: { 'Content-Type': 'application/xml' } },
+    ),
+);
+
+const handlers = [...overrides, media, sitemap, ...apiHandlers('/api/v1', hasKnownToken, () => world)];
 
 createServer(async (incoming, outgoing) => {
   const chunks: Buffer[] = [];
@@ -63,6 +74,7 @@ createServer(async (incoming, outgoing) => {
       publish?: { uploadsFail?: boolean; listsFail?: boolean };
       requests?: { listsFail?: boolean; limit?: 'too_many_open_requests' | 'too_many_new_requests' | null };
       bookings?: { listsFail?: boolean };
+      notifications?: { listFails?: boolean; none?: boolean };
       /** The account has a published craftsman profile (craftsman mode). */
       publishedProvider?: boolean;
       account?: Partial<World['account']>;
@@ -84,6 +96,12 @@ createServer(async (incoming, outgoing) => {
     Object.assign(world.publish, control.publish ?? {});
     Object.assign(world.requests, control.requests ?? {});
     Object.assign(world.bookings, control.bookings ?? {});
+    world.notifications.listFails = control.notifications?.listFails ?? world.notifications.listFails;
+
+    if (control.notifications?.none) {
+      world.notifications.rows = [];
+      world.notifications.older = [];
+    }
 
     if (control.publishedProvider) {
       world.publish.provider = structuredClone(publishedProvider);

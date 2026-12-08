@@ -3,6 +3,7 @@ import { setupServer } from 'msw/node';
 
 import { errors } from './fixtures';
 import { type World, apiHandlers, newWorld } from './handlers';
+import { unreadOf } from './notification-handlers';
 
 /** The browser of a component test: whether it is signed in, and what the mocked API remembers. */
 export const browser: { signedIn: boolean; world: World } = { signedIn: false, world: newWorld() };
@@ -19,7 +20,7 @@ const session = (created = false) => {
   return {
     data: {
       signed_in: signedIn,
-      user: signedIn ? browser.world.account : null,
+      user: signedIn ? { ...browser.world.account, unread_notifications: unreadOf(browser.world.notifications) } : null,
       needs_phone: signedIn ? (browser.world.account.needs_phone ?? false) : false,
       ...(created ? { created } : {}),
     },

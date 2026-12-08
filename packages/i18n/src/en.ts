@@ -27,7 +27,6 @@ export const en = {
     askTitle: "Didn't find what you want?",
     askSubtitle: 'Ask and get an answer',
     askAction: 'Write a request',
-    notifications: 'Notifications',
     cityLabel: 'City: {name}',
     cityFallback: 'Sadat City',
     comingTitle: 'Sections are on their way',

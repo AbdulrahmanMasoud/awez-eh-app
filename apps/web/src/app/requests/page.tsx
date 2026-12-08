@@ -3,10 +3,8 @@ import { ClipboardList, Plus } from 'lucide-react';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
-import { ApiProvider } from '@/components/api-provider';
 import { screenMetadata } from '@/components/publish/signed-in-screen';
-import { OpenFilters, RequestList, RequestTabs } from '@/components/requests/request-lists';
-import { SignedIn } from '@/components/signed-in';
+import { RequestsScreen } from '@/components/signed-in-screens';
 import { LinkButton } from '@/components/ui/button';
 import { withNext } from '@/lib/next-path';
 import { openFiltersOf, requestTabOf, requestsPath } from '@/lib/requests/tabs';
@@ -44,13 +42,7 @@ export default async function Page({
         </LinkButton>
       </header>
       {signedIn ? (
-        <ApiProvider>
-          <SignedIn>
-            <RequestTabs current={tab} />
-            {tab === 'open' ? <OpenFilters filters={filters} /> : null}
-            <RequestList kind={tab} filters={tab === 'open' ? filters : {}} />
-          </SignedIn>
-        </ApiProvider>
+        <RequestsScreen tab={tab} filters={filters} />
       ) : (
         <section className="flex flex-col items-center gap-3 rounded-xl bg-card p-6 text-center">
           <ClipboardList aria-hidden="true" className="size-10 text-green" />

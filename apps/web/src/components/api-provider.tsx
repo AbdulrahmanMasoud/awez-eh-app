@@ -4,9 +4,11 @@ import { isApiError } from '@awez/api';
 import { ApiClientProvider } from '@awez/api/react';
 import { useI18n } from '@awez/i18n/react';
 import { MutationCache, QueryCache, QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { type ReactNode, useMemo, useState } from 'react';
+import { type ReactNode, useEffect, useMemo, useState } from 'react';
 
 import { browserApi } from '@/lib/browser-api';
+import { keepOfflineCache, restoreOfflineCache } from '@/lib/offline-cache';
+import { pushMessage } from '@/lib/push/worker';
 import { sessionKey } from '@/lib/session';
 
 /** A refusal is an answer, not a glitch: only a failed connection or a server fault is asked again. */
@@ -42,6 +44,28 @@ export function ApiProvider({ children }: { children: ReactNode }): ReactNode {
     return client;
   });
   const api = useMemo(() => browserApi(() => locale), [locale]);
+
+  // The last data of the signed-in screens, for a bad connection (after the first draw, which
+  // must match the server's).
+  useEffect(() => {
+    restoreOfflineCache(queryClient, Date.now());
+
+    return keepOfflineCache(queryClient);
+  }, [queryClient]);
+
+  // A push arrived or was tapped (the service worker says so): what is on screen is read again.
+  useEffect(() => {
+    const worker = typeof navigator === 'undefined' ? undefined : navigator.serviceWorker;
+    const onMessage = (event: MessageEvent<unknown>) => {
+      if ((event.data as { type?: unknown } | null)?.type === pushMessage) {
+        void queryClient.invalidateQueries();
+      }
+    };
+
+    worker?.addEventListener('message', onMessage);
+
+    return () => worker?.removeEventListener('message', onMessage);
+  }, [queryClient]);
 
   return (
     <QueryClientProvider client={queryClient}>

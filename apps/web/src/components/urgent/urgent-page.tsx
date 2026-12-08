@@ -15,6 +15,7 @@ import { FormSkeleton } from '@/components/publish/kit';
 import { Button, LinkButton } from '@/components/ui/button';
 import { ErrorNote, StatusNote } from '@/components/ui/notice';
 import { Picture } from '@/components/ui/picture';
+import { PushPrompt } from '@/components/push/push-prompt';
 import { announce } from '@/lib/toast';
 import { useOnline } from '@/lib/use-online';
 
@@ -62,6 +63,7 @@ function UrgentStage({ urgent }: { urgent: Urgent }): ReactNode {
     <div className="flex flex-col gap-4">
       {online ? null : <StatusNote>{t('state.offlineBanner')}</StatusNote>}
       {urgent.stage === 'searching' ? <Searching urgent={urgent} /> : null}
+      {urgent.stage === 'searching' || urgent.stage === 'choosing' ? <PushPrompt /> : null}
       {urgent.stage === 'choosing' ? <Offers urgent={urgent} /> : null}
       {urgent.stage === 'unanswered' ? (
         <Ended icon={SearchX} title={t('urgent.unansweredTitle')} body={t('urgent.unanswered')} />

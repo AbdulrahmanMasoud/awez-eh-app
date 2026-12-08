@@ -7,6 +7,7 @@ import { type ReactNode, useEffect } from 'react';
 import { ErrorState, failureOf } from '@/components/error-state';
 import { Skeleton } from '@/components/skeleton';
 import { withNext } from '@/lib/next-path';
+import { useKeepPushToken } from '@/lib/push/use-push';
 import { useSession } from '@/lib/session';
 
 /**
@@ -21,13 +22,16 @@ export function SignedIn({ children }: { children: ReactNode }): ReactNode {
   const session = useSession();
   const signedOut = session.data?.signed_in === false;
 
+  useKeepPushToken();
+
   useEffect(() => {
     if (signedOut) {
       router.replace(withNext('/sign-in', pathname));
     }
   }, [signedOut, pathname, router]);
 
-  if (session.isError) {
+  // Offline, the session kept from last time lets the screen show its last data.
+  if (session.isError && session.data === undefined) {
     return <ErrorState failure={failureOf(session.error)} onRetry={() => void session.refetch()} />;
   }
 

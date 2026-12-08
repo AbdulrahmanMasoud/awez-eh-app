@@ -1,14 +1,24 @@
 import { createTranslator } from '@awez/i18n';
 import type { Locale } from '@awez/i18n';
 import { cairoHour } from '@awez/logic';
-import { Bell, Search } from 'lucide-react';
+import { Search } from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 
 const noon = 12;
 
-/** The demo's green header: the city, the name, notifications, the greeting, search and "ask". */
-export function Hero({ locale, now, city }: { locale: Locale; now: Date; city: ReactNode }): ReactNode {
+/** The demo's green header: the city, the name, the bell (`bell`, drawn by the page), the greeting, search and "ask". */
+export function Hero({
+  locale,
+  now,
+  city,
+  bell,
+}: {
+  locale: Locale;
+  now: Date;
+  city: ReactNode;
+  bell: ReactNode;
+}): ReactNode {
   const t = createTranslator(locale);
   const onGreen = 'focus-visible:outline-white';
 
@@ -20,13 +30,7 @@ export function Hero({ locale, now, city }: { locale: Locale; now: Date; city: R
           {t('app.name')}
           <span className="text-yellow">{t('app.mark')}</span>
         </p>
-        <Link
-          href="/me"
-          aria-label={t('home.notifications')}
-          className={`flex size-11 items-center justify-center rounded-full bg-white/15 ${onGreen}`}
-        >
-          <Bell aria-hidden="true" className="size-5.5" />
-        </Link>
+        {bell}
       </div>
 
       <div>

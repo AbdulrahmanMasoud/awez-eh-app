@@ -2957,6 +2957,8 @@ export interface operations {
                                 is_advertiser?: boolean;
                                 /** @example false */
                                 is_provider?: boolean;
+                                /** @example 0 */
+                                unread_notifications?: number;
                                 /** @example 2026-11-25T18:30:00Z */
                                 created_at?: string;
                             };
@@ -3090,6 +3092,8 @@ export interface operations {
                                 is_advertiser?: boolean;
                                 /** @example false */
                                 is_provider?: boolean;
+                                /** @example 0 */
+                                unread_notifications?: number;
                                 /** @example 2026-11-25T18:30:00Z */
                                 created_at?: string;
                             };
@@ -3232,6 +3236,8 @@ export interface operations {
                             is_advertiser?: boolean;
                             /** @example false */
                             is_provider?: boolean;
+                            /** @example 2 */
+                            unread_notifications?: number;
                             /** @example 2026-11-25T18:30:00Z */
                             created_at?: string;
                         };
@@ -3385,6 +3391,8 @@ export interface operations {
                             is_advertiser?: boolean;
                             /** @example false */
                             is_provider?: boolean;
+                            /** @example 2 */
+                            unread_notifications?: number;
                             /** @example 2026-11-25T18:30:00Z */
                             created_at?: string;
                         };
@@ -3576,6 +3584,8 @@ export interface operations {
                             is_advertiser?: boolean;
                             /** @example false */
                             is_provider?: boolean;
+                            /** @example 2 */
+                            unread_notifications?: number;
                             /** @example 2026-11-25T18:30:00Z */
                             created_at?: string;
                         };
@@ -3747,6 +3757,8 @@ export interface operations {
                             is_advertiser?: boolean;
                             /** @example false */
                             is_provider?: boolean;
+                            /** @example 2 */
+                            unread_notifications?: number;
                             /** @example 2026-11-25T18:30:00Z */
                             created_at?: string;
                         };
@@ -3833,6 +3845,8 @@ export interface operations {
                             is_advertiser?: boolean;
                             /** @example false */
                             is_provider?: boolean;
+                            /** @example 2 */
+                            unread_notifications?: number;
                             /** @example 2026-11-25T18:30:00Z */
                             created_at?: string;
                         };
@@ -4832,7 +4846,7 @@ export interface operations {
             content: {
                 "application/json": {
                     /**
-                     * @example shop
+                     * @example villa
                      * @enum {string}
                      */
                     type?: "apartment" | "villa" | "duplex" | "house" | "land" | "shop" | "office" | "warehouse" | "factory";
@@ -4874,7 +4888,7 @@ export interface operations {
                     /** @example false */
                     furnished?: boolean;
                     /**
-                     * @example semi_finished
+                     * @example unfinished
                      * @enum {string|null}
                      */
                     finishing?: "unfinished" | "semi_finished" | "finished" | "luxury" | null;
@@ -12274,7 +12288,7 @@ export interface operations {
             content: {
                 "application/json": {
                     /**
-                     * @example place
+                     * @example used_item
                      * @enum {string}
                      */
                     type: "property" | "provider" | "place" | "used_item";
@@ -12370,7 +12384,7 @@ export interface operations {
             content: {
                 "application/json": {
                     /**
-                     * @example provider
+                     * @example used_item
                      * @enum {string}
                      */
                     type: "property" | "provider" | "place" | "used_item";
@@ -12413,7 +12427,7 @@ export interface operations {
             query?: {
                 /**
                  * @example [
-                 *       "furniture"
+                 *       "electronics"
                  *     ]
                  */
                 category?: ("furniture" | "appliances" | "electronics" | "mobiles" | "vehicles" | "clothes" | "kids" | "books" | "other")[];
@@ -13378,7 +13392,7 @@ export interface operations {
             content: {
                 "application/json": {
                     /**
-                     * @example other
+                     * @example mobiles
                      * @enum {string}
                      */
                     category?: "furniture" | "appliances" | "electronics" | "mobiles" | "vehicles" | "clothes" | "kids" | "books" | "other";
@@ -13403,7 +13417,7 @@ export interface operations {
                      */
                     negotiable?: boolean;
                     /**
-                     * @example like_new
+                     * @example fair
                      * @enum {string}
                      */
                     condition?: "new" | "like_new" | "good" | "fair";
@@ -14927,12 +14941,12 @@ export interface operations {
                         weekday: number;
                         /**
                          * @description Must be a valid date in the format <code>H:i</code>.
-                         * @example 10:08
+                         * @example 11:03
                          */
                         opens_at: string;
                         /**
                          * @description Must be a valid date in the format <code>H:i</code>.
-                         * @example 10:08
+                         * @example 11:03
                          */
                         closes_at: string;
                     } | null)[];
@@ -17288,12 +17302,12 @@ export interface operations {
                         weekday: number;
                         /**
                          * @description Must be a valid date in the format <code>H:i</code>.
-                         * @example 10:08
+                         * @example 11:03
                          */
                         opens_at: string;
                         /**
                          * @description Must be a valid date in the format <code>H:i</code>.
-                         * @example 10:08
+                         * @example 11:03
                          */
                         closes_at: string;
                     }[];
@@ -17866,7 +17880,7 @@ export interface operations {
                     description?: string | null;
                     /**
                      * @description Must be a valid date.
-                     * @example 2026-12-08T10:08:09
+                     * @example 2026-12-08T11:03:38
                      */
                     starts_at?: string;
                     /**

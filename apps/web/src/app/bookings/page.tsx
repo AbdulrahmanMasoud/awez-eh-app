@@ -3,10 +3,8 @@ import { CalendarDays } from 'lucide-react';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 
-import { ApiProvider } from '@/components/api-provider';
-import { BookingList, BookingTabs } from '@/components/bookings/booking-lists';
 import { screenMetadata } from '@/components/publish/signed-in-screen';
-import { SignedIn } from '@/components/signed-in';
+import { BookingsScreen } from '@/components/signed-in-screens';
 import { LinkButton } from '@/components/ui/button';
 import { bookingTabOf, bookingsPath } from '@/lib/bookings/tabs';
 import { withNext } from '@/lib/next-path';
@@ -34,12 +32,7 @@ export default async function Page({
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-4 p-4.5">
       <h1 className="text-xl font-bold">{t('bookings.title')}</h1>
       {signedIn ? (
-        <ApiProvider>
-          <SignedIn>
-            <BookingTabs current={tab} />
-            <BookingList kind={tab} />
-          </SignedIn>
-        </ApiProvider>
+        <BookingsScreen tab={tab} />
       ) : (
         <section className="flex flex-col items-center gap-3 rounded-xl bg-card p-6 text-center">
           <CalendarDays aria-hidden="true" className="size-10 text-green" />

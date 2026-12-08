@@ -28,6 +28,7 @@ import { FormSkeleton, SendProblem } from '@/components/publish/kit';
 import { Button, LinkButton } from '@/components/ui/button';
 import { ErrorNote, StatusNote } from '@/components/ui/notice';
 import { Sheet } from '@/components/ui/sheet';
+import { PushPrompt } from '@/components/push/push-prompt';
 import { spreadApiErrors, zodResolver } from '@/lib/form';
 import { announce } from '@/lib/toast';
 import { useFieldMessage } from '@/lib/use-field-message';
@@ -95,6 +96,7 @@ function BookingDetails({ booking }: { booking: BookingLike }): ReactNode {
         </span>
         {status ? <p className="font-semibold text-green-dark">{t(`bookings.hero.${status}`)}</p> : null}
       </section>
+      {booking.status === 'requested' || booking.status === 'confirmed' ? <PushPrompt /> : null}
 
       <dl className="flex flex-col gap-3 rounded-xl border border-line bg-card p-4 text-sm">
         <Fact

@@ -29,7 +29,6 @@ export const ar = {
     askTitle: 'ملقتش اللي بتدور عليه؟',
     askSubtitle: 'اطلب وهيوصلك رد',
     askAction: 'اكتب طلبك',
-    notifications: 'الإشعارات',
     cityLabel: 'المدينة: {name}',
     cityFallback: 'السادات',
     comingTitle: 'الأقسام جاية في الطريق',

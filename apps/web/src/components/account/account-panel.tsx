@@ -2,7 +2,7 @@
 
 import { useAppConfig } from '@awez/api/react';
 import { useI18n } from '@awez/i18n/react';
-import { formatPhone } from '@awez/logic';
+import { formatBadge, formatPhone } from '@awez/logic';
 import {
   Bell,
   BellRing,
@@ -25,7 +25,9 @@ import {
 import Link from 'next/link';
 import type { ReactNode } from 'react';
 
+import { localeOf } from '@/components/bookings/booking-card';
 import { ErrorState, failureOf } from '@/components/error-state';
+import { InstallCard } from '@/components/install/install-card';
 import { Skeleton } from '@/components/skeleton';
 import { LinkButton } from '@/components/ui/button';
 import { ErrorNote } from '@/components/ui/notice';
@@ -107,7 +109,17 @@ export function AccountPanel(): ReactNode {
             </div>
           ) : null}
           <Menu title={t('account.myAccount')}>
-            <MenuLink href="/notifications" icon={BellRing} label={t('account.menuInbox')} />
+            <MenuLink
+              href="/notifications"
+              icon={BellRing}
+              label={t('account.menuInbox')}
+              badge={formatBadge(account.unread_notifications ?? 0, localeOf(locale))}
+              name={
+                account.unread_notifications
+                  ? t('notifications.bell', { count: account.unread_notifications })
+                  : undefined
+              }
+            />
             <MenuLink href="/me/profile" icon={UserRoundPen} label={t('account.menuProfile')} />
             <MenuLink href="/me/listings" icon={LayoutList} label={t('account.menuListings')} />
             <MenuLink href="/requests?tab=mine" icon={ClipboardList} label={t('account.menuRequests')} />
@@ -119,6 +131,7 @@ export function AccountPanel(): ReactNode {
           </Menu>
         </>
       )}
+      <InstallCard />
       <Menu title={t('account.settings')}>
         <MenuLink href="/welcome" icon={Sparkles} label={t('account.menuWelcome')} />
         {support ? <MenuLink href={support} icon={MessageCircle} label={t('account.menuSupport')} external /> : null}
@@ -162,11 +175,17 @@ function MenuLink({
   icon: Icon,
   label,
   external = false,
+  badge = null,
+  name,
 }: {
   href: string;
   icon: LucideIcon;
   label: string;
   external?: boolean;
+  /** A count beside the label (shown, not read: `name` says it). */
+  badge?: string | null;
+  /** The link's name when the label alone does not say everything. */
+  name?: string | undefined;
 }): ReactNode {
   const className = 'flex min-h-13 items-center gap-3 px-4 font-medium';
   const content = (
@@ -175,6 +194,14 @@ function MenuLink({
         <Icon aria-hidden="true" className="size-5" />
       </span>
       <span className="flex-1">{label}</span>
+      {badge === null ? null : (
+        <span
+          aria-hidden="true"
+          className="flex h-6 min-w-6 items-center justify-center rounded-full bg-green px-1.5 text-xs font-bold text-white"
+        >
+          {badge}
+        </span>
+      )}
       {/* Points onward: left in Arabic, right in English (turned on a span, not on the SVG). */}
       <span aria-hidden="true" className="flex text-muted ltr:rotate-180">
         <ChevronLeft className="size-5" />
@@ -187,7 +214,7 @@ function MenuLink({
       {content}
     </a>
   ) : (
-    <Link href={href} className={className}>
+    <Link href={href} aria-label={name} className={className}>
       {content}
     </Link>
   );

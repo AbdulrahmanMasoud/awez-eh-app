@@ -1,7 +1,8 @@
 import { createTranslator } from '@awez/i18n';
 import { cairoWeekday, formatClock, formatDate, formatMoney, weekFromSaturday } from '@awez/logic';
-import { Bike, Tag } from 'lucide-react';
+import { Bike, Store, Tag } from 'lucide-react';
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import type { ReactNode } from 'react';
 
 import { Opening } from '@/components/browse/cards';
@@ -189,6 +190,16 @@ export default async function PlacePage({ params }: Props): Promise<ReactNode> {
         ) : null}
 
         <Location district={item.district?.name} note={item.address_note} location={item.location} locale={locale} />
+
+        {item.claimable ? (
+          <Link
+            href={`/places/${id}/claim`}
+            className="flex min-h-11 items-center justify-center gap-2 rounded-xl border border-dashed border-green p-3 text-sm font-semibold text-green-dark"
+          >
+            <Store aria-hidden="true" className="size-4" />
+            {t('claim.offer')}
+          </Link>
+        ) : null}
       </Body>
 
       {item.phone || item.whatsapp_url ? (

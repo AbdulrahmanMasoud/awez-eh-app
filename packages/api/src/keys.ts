@@ -7,4 +7,10 @@ export const queryKeys = {
   me: () => ['me'] as const,
   notificationPreferences: () => ['me', 'notification-preferences'] as const,
   districts: () => ['districts'] as const,
+  options: (area: string) => ['options', area] as const,
+  myListings: (kind: string) => ['me', 'listings', kind] as const,
+  myListing: (kind: string, id: string) => ['me', 'listing', kind, id] as const,
+  myProvider: () => ['me', 'provider'] as const,
+  placeItems: (placeId: string) => ['me', 'place', placeId, 'items'] as const,
+  placeOffers: (placeId: string) => ['me', 'place', placeId, 'offers'] as const,
 } as const;

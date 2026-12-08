@@ -71,3 +71,27 @@ export type ShareData = DataOf<'getPropertiesPropertyIdShare'>;
 export type ReportBody = BodyOf<'postReports'>;
 export type ViewingBody = BodyOf<'postPropertiesPropertyIdViewings'>;
 export type Block = RowOf<'getMeBlocks'>;
+
+// Publishing (BUILD_PLAN W4). An owner's listing carries its status, the rejection reason and
+// what the owner may do next (`allowed_actions`).
+/** A photo sent ahead of the form: its sizes are ready once `processing` is false. */
+export type Upload = DataOf<'postUploads'>;
+export type MyProperty = RowOf<'getMeProperties'>;
+export type MyUsedItem = RowOf<'getMeUsedItems'>;
+export type MyPlace = RowOf<'getMePlaces'>;
+export type PlaceClaim = RowOf<'getMePlaceClaims'>;
+export type MyProvider = DataOf<'getMeProvider'>;
+export type PlaceItem = RowOf<'getPlacesPlaceIdItems'>;
+export type PlaceOffer = RowOf<'getPlacesPlaceIdOffers'>;
+export type PropertyBody = BodyOf<'postProperties'>;
+export type PropertyChange = BodyOf<'patchPropertiesId'>;
+export type UsedItemBody = BodyOf<'postUsedItems'>;
+export type UsedItemChange = BodyOf<'patchUsedItemsUsedItem'>;
+export type PlaceBody = BodyOf<'postPlaces'>;
+export type PlaceChange = BodyOf<'patchPlacesId'>;
+export type ProviderBody = BodyOf<'postMeProvider'>;
+export type ProviderChange = BodyOf<'patchMeProvider'>;
+export type PlaceItemBody = BodyOf<'postPlacesPlaceIdItems'>;
+export type PlaceItemChange = BodyOf<'patchPlacesPlaceIdItemsPlaceItem'>;
+export type PlaceOfferBody = BodyOf<'postPlacesPlaceIdOffers'>;
+export type OpeningHours = BodyOf<'putPlacesPlaceHours'>;

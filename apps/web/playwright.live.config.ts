@@ -14,7 +14,7 @@ export default defineConfig({
     { name: 'phone', use: { ...devices['Pixel 7'], viewport: { width: 390, height: 844 } } },
     {
       name: 'desktop',
-      testMatch: /(account|browse)\.spec\.ts/,
+      testMatch: /(account|browse|publish)\.spec\.ts/,
       use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } },
     },
   ],

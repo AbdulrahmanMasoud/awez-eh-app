@@ -7,6 +7,7 @@ import {
   Bell,
   ChevronLeft,
   Heart,
+  LayoutList,
   LogOut,
   type LucideIcon,
   MessageCircle,
@@ -14,6 +15,7 @@ import {
   UserRound,
   UserRoundPen,
   UserX,
+  Wrench,
 } from 'lucide-react';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
@@ -101,6 +103,8 @@ export function AccountPanel(): ReactNode {
           ) : null}
           <Menu title={t('account.myAccount')}>
             <MenuLink href="/me/profile" icon={UserRoundPen} label={t('account.menuProfile')} />
+            <MenuLink href="/me/listings" icon={LayoutList} label={t('account.menuListings')} />
+            <MenuLink href="/me/provider" icon={Wrench} label={t('account.menuProvider')} />
             <MenuLink href="/me/settings/notifications" icon={Bell} label={t('account.menuNotifications')} />
             <MenuLink href="/me/favorites" icon={Heart} label={t('account.menuFavorites')} />
             <MenuLink href="/me/blocks" icon={UserX} label={t('account.menuBlocks')} />

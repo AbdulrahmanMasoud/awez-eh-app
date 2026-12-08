@@ -11,6 +11,7 @@ import {
 } from '@tanstack/react-query';
 
 import { appRoute } from './app-route';
+import { clearAllDrafts } from './publish/draft';
 
 /** What `/api/auth/session` says: who is signed in. The token stays in its cookie. */
 export interface Session {
@@ -54,6 +55,7 @@ export function useDeleteAccount(): UseMutationResult<Session, ApiError, void> {
       (await appRoute<{ data: Session }>('/api/auth/delete-account', locale, { method: 'POST' })).data,
     onSuccess: (session) => {
       queryClient.clear();
+      clearAllDrafts();
       queryClient.setQueryData(sessionKey, session);
     },
   });
@@ -68,6 +70,7 @@ export function useSignOut(): UseMutationResult<Session, ApiError, void> {
     // Everything cached belonged to the account that left.
     onSuccess: (session) => {
       queryClient.clear();
+      clearAllDrafts();
       queryClient.setQueryData(sessionKey, session);
     },
   });

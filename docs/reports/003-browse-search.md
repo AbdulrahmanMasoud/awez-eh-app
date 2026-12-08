@@ -1,6 +1,6 @@
 # Report 003: W3 Browse and search
 
-- PR: see the index (`docs/tasks/README.md`). CI: see the PR.
+- PR: #3 (https://github.com/AbdulrahmanMasoud/awez-eh-app/pull/3). CI: see the PR (green on the last commit before the merge).
 - Branch: task/003-browse-search.
 
 ## What changed

@@ -31,7 +31,6 @@ export const en = {
     cityLabel: 'City: {name}',
     cityFallback: 'Sadat City',
     comingTitle: 'Sections are on their way',
-    comingBody: 'Real estate, craftsmen, shops and second-hand items will show here.',
     newProperties: 'New properties',
     topProviders: 'Best-rated craftsmen',
     openPlaces: 'Open now',
@@ -1093,8 +1092,6 @@ export const en = {
     notFoundTitle: 'Page not found',
     notFoundBody: 'It may have been removed, or the link is wrong.',
     backHome: 'Back to home',
-    comingBody: 'This part is still being built and opens soon.',
-    comingSoon: 'Soon',
   },
   units: {
     egp: 'EGP',

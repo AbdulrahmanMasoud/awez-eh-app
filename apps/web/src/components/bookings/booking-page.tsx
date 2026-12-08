@@ -19,7 +19,7 @@ import * as Dialog from '@radix-ui/react-dialog';
 import { CalendarClock, MapPin, Star } from 'lucide-react';
 import Link from 'next/link';
 import { type ReactNode, useMemo, useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 
 import { Person } from '@/components/browse/detail';
 import { ErrorState, failureOf } from '@/components/error-state';
@@ -381,7 +381,7 @@ function ReviewSheet({ id, name, onClose }: { id: string; name: string; onClose:
     defaultValues: { rating: 0, comment: '' },
   });
   const errors = form.formState.errors;
-  const rating = form.watch('rating');
+  const rating = useWatch({ control: form.control, name: 'rating' });
 
   const send = form.handleSubmit((body) => {
     setLeftover([]);

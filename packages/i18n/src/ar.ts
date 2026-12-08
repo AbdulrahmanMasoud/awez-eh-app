@@ -33,7 +33,6 @@ export const ar = {
     cityLabel: 'المدينة: {name}',
     cityFallback: 'السادات',
     comingTitle: 'الأقسام جاية في الطريق',
-    comingBody: 'العقارات والصنايعية والمحلات والمستعمل هتظهر هنا.',
     newProperties: 'عقارات جديدة',
     topProviders: 'صنايعية بأعلى تقييم',
     openPlaces: 'مفتوح دلوقتي',
@@ -1078,8 +1077,6 @@ export const ar = {
     notFoundTitle: 'الصفحة مش موجودة',
     notFoundBody: 'ممكن تكون اتشالت أو الرابط غلط.',
     backHome: 'ارجع للرئيسية',
-    comingBody: 'الجزء ده لسه بيتبني وهيفتح قريب.',
-    comingSoon: 'قريب',
   },
   units: {
     egp: 'ج.م',

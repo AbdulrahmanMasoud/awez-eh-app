@@ -19,20 +19,20 @@
 
 Against the real backend (`localhost:8020`) and its demo city, Arabic, 390 px. Every screen also exists at 1280 px in `img/004/` (`*-1280.png`).
 
-| Add | Phone needed first | Property, empty | Property, errors |
-| --- | --- | --- | --- |
+| Add                      | Phone needed first              | Property, empty                     | Property, errors                     |
+| ------------------------ | ------------------------------- | ----------------------------------- | ------------------------------------ |
 | ![](img/004/add-390.png) | ![](img/004/phone-gate-390.png) | ![](img/004/property-empty-390.png) | ![](img/004/property-errors-390.png) |
 
-| Property, filled (photo uploaded) | My listings | Used item, filled | Craftsman profile, new |
-| --- | --- | --- | --- |
+| Property, filled (photo uploaded)    | My listings                      | Used item, filled                | Craftsman profile, new            |
+| ------------------------------------ | -------------------------------- | -------------------------------- | --------------------------------- |
 | ![](img/004/property-filled-390.png) | ![](img/004/my-listings-390.png) | ![](img/004/used-filled-390.png) | ![](img/004/provider-new-390.png) |
 
-| Craftsman, in review | Verified badge asked | Place, filled | Place: hours, menu, offers |
-| --- | --- | --- | --- |
+| Craftsman, in review                  | Verified badge asked                       | Place, filled                     | Place: hours, menu, offers        |
+| ------------------------------------- | ------------------------------------------ | --------------------------------- | --------------------------------- |
 | ![](img/004/provider-pending-390.png) | ![](img/004/provider-verification-390.png) | ![](img/004/place-filled-390.png) | ![](img/004/place-manage-390.png) |
 
-| Claim a place | Claims tab |
-| --- | --- |
+| Claim a place              | Claims tab                  |
+| -------------------------- | --------------------------- |
 | ![](img/004/claim-390.png) | ![](img/004/claims-390.png) |
 
 Desktop, 1280 px:
@@ -45,8 +45,8 @@ Desktop, 1280 px:
 
 English, left-to-right:
 
-| Add | My listings |
-| --- | --- |
+| Add                         | My listings                         |
+| --------------------------- | ----------------------------------- |
 | ![](img/004/add-en-390.png) | ![](img/004/my-listings-en-390.png) |
 
 ## Decisions for the owner
@@ -99,16 +99,17 @@ All are in `DECISIONS.md` under "W4 Publishing" (50 to 65). These are marked Rev
 - **Performance, production build:**
   - First-load JavaScript (budget 150 KB):
 
-    | Page | KB |
-    | --- | --- |
-    | Home | 142.1 |
-    | `/add` | 139.4 |
+    | Page                             | KB    |
+    | -------------------------------- | ----- |
+    | Home                             | 142.1 |
+    | `/add`                           | 139.4 |
     | A place, with "this is my place" | 146.1 |
-    | A property | 146.5 |
-    | A used item | 146.1 |
-    | `/places` | 145.2 |
+    | A property                       | 146.5 |
+    | A used item                      | 146.1 |
+    | `/places`                        | 145.2 |
 
     The forms load Zod, React Hook Form and the map only on signed-in screens.
+
   - LCP at 4x CPU, 1.6 Mbps and 150 ms, three cold loads each (budget 2.5 s): home 0.68 to 0.71 s, `/add` 0.64 to 0.67 s, a claimable place 0.67 to 0.72 s, the claim page 0.84 to 0.86 s, a property 0.65 to 0.68 s.
 - **Self-review, as a strict reviewer.** Found and fixed:
   - **The draft was never brought back:** the form opened before the session loaded, so its draft key (per account) was empty. The phone gate now waits for the session with a skeleton. The draft test failed before the fix.
@@ -118,7 +119,7 @@ All are in `DECISIONS.md` under "W4 Publishing" (50 to 65). These are marked Rev
     - refs were written during render in the draft hook, the photo picker and the map pin;
     - `Date.now()` was called in render in the offers list;
     - `form.watch()` was used in render in three forms, which the compiler skips; it is now `useWatch`.
-    All of these moved into effects, initial state or `useWatch`, so lint is clean with no warning.
+      All of these moved into effects, initial state or `useWatch`, so lint is clean with no warning.
   - `useListingAction` declared its generics by hand. It now infers them from the mutation.
 
   Checked and clean:

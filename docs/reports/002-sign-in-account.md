@@ -18,16 +18,16 @@
 
 Against the real backend (`localhost:8020`), Arabic. Every screen also exists at 1280 px in `img/002/` (`*-1280.png`).
 
-| Sign-in (local form) | Welcome | District | Account, guest |
-| --- | --- | --- | --- |
+| Sign-in (local form)         | Welcome                            | District                              | Account, guest                     |
+| ---------------------------- | ---------------------------------- | ------------------------------------- | ---------------------------------- |
 | ![](img/002/sign-in-390.png) | ![](img/002/welcome-slide-390.png) | ![](img/002/welcome-district-390.png) | ![](img/002/account-guest-390.png) |
 
-| Phone: number | Phone: code | Phone: done | Account |
-| --- | --- | --- | --- |
+| Phone: number                    | Phone: code                     | Phone: done                     | Account                      |
+| -------------------------------- | ------------------------------- | ------------------------------- | ---------------------------- |
 | ![](img/002/phone-start-390.png) | ![](img/002/phone-code-390.png) | ![](img/002/phone-done-390.png) | ![](img/002/account-390.png) |
 
-| Profile | Notification settings | Delete account |
-| --- | --- | --- |
+| Profile                      | Notification settings                      | Delete account                      |
+| ---------------------------- | ------------------------------------------ | ----------------------------------- |
 | ![](img/002/profile-390.png) | ![](img/002/notification-settings-390.png) | ![](img/002/delete-account-390.png) |
 
 Desktop, 1280 px:
@@ -38,8 +38,8 @@ Desktop, 1280 px:
 
 English, left-to-right:
 
-| Sign-in | Welcome | Account, guest |
-| --- | --- | --- |
+| Sign-in                         | Welcome                               | Account, guest                        |
+| ------------------------------- | ------------------------------------- | ------------------------------------- |
 | ![](img/002/sign-in-en-390.png) | ![](img/002/welcome-slide-en-390.png) | ![](img/002/account-guest-en-390.png) |
 
 ## Decisions for the owner
@@ -76,7 +76,7 @@ None. The local `.env` of the backend is unchanged since task 001.
   - the browser client rebuilt a proxied request in a way that lost the method and body of a write (`PATCH` arrived as `GET`); the request is now rebuilt field by field, with tests;
   - `/sign-in` was 162 KB: it loaded the query cache and every export of the shared packages; it now uses plain state, the packages are marked free of side effects, and the budget test covers it;
   - a mirrored chevron class did nothing on an SVG, so "back" pointed the wrong way in English.
-  Checked and clean: the token is in no response body, readable cookie or storage (tested on the new routes too); every sign-in, sign-out and delete route refuses cross-site requests; no hand-written response type; no literal string, hex colour or left/right utility (lint); phone numbers through `@awez/logic`; nothing logs a number, a code or a token. No brokered screen exists yet (rule 4 starts with task 003).
+    Checked and clean: the token is in no response body, readable cookie or storage (tested on the new routes too); every sign-in, sign-out and delete route refuses cross-site requests; no hand-written response type; no literal string, hex colour or left/right utility (lint); phone numbers through `@awez/logic`; nothing logs a number, a code or a token. No brokered screen exists yet (rule 4 starts with task 003).
 
 ## Not done and follow-ups
 
